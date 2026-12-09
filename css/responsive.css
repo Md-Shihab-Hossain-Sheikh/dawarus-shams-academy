@@ -1,0 +1,100 @@
+/* ==========================================
+   RESPONSIVE DESIGN (TABLETS & MOBILES)
+========================================== */
+
+/* --- Tablets & Small Laptops (Max 992px) --- */
+@media (max-width: 992px) {
+    /* সাইডবার লুকানো এবং হ্যামবার্গার মেনু চালু */
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.open { transform: translateX(0); }
+    .main-content { margin-left: 0; }
+    .menu-toggle { display: flex; align-items: center; justify-content: center; }
+    
+    /* ড্যাশবোর্ড লেআউট ১ কলামে */
+    .dashboard-layout { grid-template-columns: 1fr; }
+    
+    /* ফুটার ২ কলামে */
+    .footer-content { grid-template-columns: 1fr 1fr; }
+}
+
+/* --- Mobile Devices (Max 768px) --- */
+@media (max-width: 768px) {
+    .main-content { padding: 15px; }
+    
+    /* টপ হেডারকে ছোট ও সাজানো */
+    .top-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 12px 15px;
+        gap: 12px;
+    }
+    
+    .header-left { width: 100%; justify-content: space-between; }
+    .header-left h1 { font-size: 18px; }
+    
+    .header-center { max-width: 100%; width: 100%; }
+    .search-input { padding: 10px 15px 10px 40px; font-size: 14px; }
+    
+    /* মোবাইলে এডমিন প্যানেল ও ল্যাঙ্গুয়েজ সুইচার */
+    .header-right { width: 100%; justify-content: space-between; }
+    .admin-name { display: none; }
+    
+    /* রানিং টেক্সট */
+    .running-text-container { flex-direction: column; align-items: stretch; }
+    .running-text-label { padding: 8px; justify-content: center; }
+    .running-text-content { padding: 8px; }
+    .marquee-text { font-size: 13px; }
+
+    /* হিরো ব্যানার */
+    .hero-banner { padding: 25px 15px; }
+    .hero-content h2 { font-size: 22px; }
+    .hero-content p { font-size: 14px; }
+    .hero-buttons { flex-direction: column; }
+    .btn { width: 100%; justify-content: center; }
+
+    /* 📌 স্ট্যাটস কার্ড (মোবাইলে ২টি করে পাশাপাশি) */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .stat-card { flex-direction: column; text-align: center; padding: 15px 10px; gap: 8px; }
+    .stat-icon { width: 40px; height: 40px; font-size: 18px; }
+    .stat-details h3 { font-size: 20px; }
+
+    /* 📌 কুইক লিংক (মোবাইলে ২টি করে পাশাপাশি) */
+    .shortcuts-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .shortcut-item { padding: 15px 10px; }
+    .shortcut-item i { font-size: 22px; }
+    .shortcut-item span { font-size: 13px; }
+
+    /* 📌 শিক্ষক কার্ড (মোবাইলে ২টি করে পাশাপাশি) */
+    .teachers-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .teacher-card { padding: 15px 10px; }
+    .teacher-avatar { width: 60px; height: 60px; font-size: 24px; margin-bottom: 10px; }
+    .teacher-card h3 { font-size: 14px; }
+    .teacher-role { font-size: 11px; padding: 3px 8px; }
+
+    /* নোটিশ বোর্ডের প্যানেল হেডার */
+    .panel-header { padding: 12px 15px; }
+    .panel-header h3 { font-size: 15px; }
+    .panel-body { padding: 15px; }
+
+    /* ফুটার (মোবাইলে ১ কলাম, সেন্টার অ্যালাইন) */
+    .footer-content { grid-template-columns: 1fr; gap: 20px; text-align: center; }
+    .footer-section h4::after { left: 50%; transform: translateX(-50%); }
+
+    /* ফর্ম স্টাইল */
+    .form-group input, .form-group select, .form-group textarea { padding: 10px; font-size: 14px; }
+}
+
+/* --- Small Mobiles (Max 480px) --- */
+@media (max-width: 480px) {
+    /* খুব ছোট ফোনের জন্য স্ট্যাটস ১ কলামে ফিরিয়ে আনা */
+    .stats-grid { grid-template-columns: 1fr; }
+    
+    .notice-list li { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .date-box {
+        width: 100%; display: flex; justify-content: flex-start; align-items: center;
+        gap: 8px; padding: 6px 12px;
+    }
+}

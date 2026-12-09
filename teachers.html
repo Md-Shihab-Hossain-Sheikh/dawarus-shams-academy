@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-bn="শিক্ষকবৃন্দ | দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Teachers | Dawarus Shams Nooraniya Model Academy">শিক্ষকবৃন্দ | দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg?v=1.0">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .teachers-container { margin-bottom: 30px; }
+        .teachers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+        .teacher-card { background: #fff; border-radius: 12px; padding: 25px 15px; text-align: center; transition: var(--transition); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); position: relative; overflow: hidden; }
+        .teacher-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 0 15px rgba(7, 132, 92, 0.4), 0 10px 30px rgba(0, 0, 0, 0.1); }
+        .teacher-avatar { width: 90px; height: 90px; margin: 0 auto 15px; background: linear-gradient(135deg, #c8e4d7, #a7f3d0); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 35px; color: var(--primary-dark); border: 3px solid #fff; box-shadow: var(--shadow-sm); overflow: hidden; }
+        .teacher-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .loader-container { text-align: center; padding: 50px 20px; background: #fff; border-radius: 12px; box-shadow: var(--shadow-sm); grid-column: 1 / -1; }
+    </style>
+</head>
+<body>
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="assets/images/logo.svg" alt="Logo" class="site-logo" onerror="this.style.display='none'">
+            <h2 data-bn="দাউয়ারুস শাম্স<br>নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams<br>Nooraniya Model Academy">দাউয়ারুস শাম্স<br>নূরানীয়া মডেল একাডেমী</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index"><i class="fa-solid fa-house"></i> <span data-bn="হোম" data-en="Home">হোম</span></a></li>
+            <li><a href="about"><i class="fa-solid fa-circle-info"></i> <span data-bn="পরিচিতি" data-en="About">পরিচিতি</span></a></li>
+            <li><a href="administration"><i class="fa-solid fa-building"></i> <span data-bn="প্রশাসন" data-en="Administration">প্রশাসন</span></a></li>
+            <li><a href="academic"><i class="fa-solid fa-book"></i> <span data-bn="একাডেমিক" data-en="Academic">একাডেমিক</span></a></li>
+            <li><a href="class-routine"><i class="fa-solid fa-clock"></i> <span data-bn="ক্লাস রুটিন" data-en="Class Routine">ক্লাস রুটিন</span></a></li>
+            <li><a href="teachers" class="active"><i class="fa-solid fa-chalkboard-user"></i> <span data-bn="শিক্ষকবৃন্দ" data-en="Teachers">শিক্ষকবৃন্দ</span></a></li>
+            <li><a href="students"><i class="fa-solid fa-user-graduate"></i> <span data-bn="শিক্ষার্থী" data-en="Students">শিক্ষার্থী</span></a></li>
+            <li><a href="results"><i class="fa-solid fa-chart-simple"></i> <span data-bn="ফলাফল" data-en="Results">ফলাফল</span></a></li>
+            <li><a href="admission"><i class="fa-solid fa-file-signature"></i> <span data-bn="ভর্তি" data-en="Admission">ভর্তি</span></a></li>
+            <li><a href="notices"><i class="fa-solid fa-bullhorn"></i> <span data-bn="নোটিশ" data-en="Notices">নোটিশ</span></a></li>
+            <li><a href="gallery"><i class="fa-solid fa-images"></i> <span data-bn="গ্যালারি" data-en="Gallery">গ্যালারি</span></a></li>
+            <li><a href="contact"><i class="fa-solid fa-phone"></i> <span data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</span></a></li>
+        </ul>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+                <h1 data-bn="আমাদের শিক্ষকমণ্ডলী" data-en="Our Teachers">আমাদের শিক্ষকমণ্ডলী</h1>
+            </div>
+            <div class="header-right">
+                <div class="language-switcher">
+                    <button class="lang-btn active" data-lang="bn">বাংলা</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <span class="admin-name" data-bn="দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams Nooraniya Model Academy">দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</span> 
+            </div>
+        </header>
+
+        <section class="hero-banner animated-fade-in">
+            <div class="hero-content">
+                <h2 data-bn="অভিজ্ঞ শিক্ষকবৃন্দ" data-en="Experienced Teachers">অভিজ্ঞ শিক্ষকবৃন্দ</h2>
+                <p data-bn="দক্ষ, অভিজ্ঞ এবং আন্তরিক শিক্ষকদের মাধ্যমে শিক্ষার্থীদের মানসম্মত শিক্ষা নিশ্চিত করা হয়।" data-en="Quality education for students is ensured through skilled, experienced, and sincere teachers.">দক্ষ, অভিজ্ঞ এবং আন্তরিক শিক্ষকদের মাধ্যমে শিক্ষার্থীদের মানসম্মত শিক্ষা নিশ্চিত করা হয়।</p>
+            </div>
+        </section>
+
+        <section class="teachers-container animated-slide-up">
+            <div class="teachers-grid" id="teachersGrid">
+                <!-- Loader -->
+                <div class="loader-container" id="teachersLoader">
+                    <i class="fa-solid fa-spinner fa-spin fa-3x text-green"></i>
+                    <p style="margin-top: 15px; color: var(--text-muted);" data-bn="শিক্ষকদের তথ্য লোড হচ্ছে..." data-en="Loading teachers data...">শিক্ষকদের তথ্য লোড হচ্ছে...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="site-footer animated-fade-in">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-bn="দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams Nooraniya Model Academy">দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</h3>
+                    <p data-bn="কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।" data-en="Kutirchar Purbo Para, Kamarkhanda, Sirajganj.">কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/language.js"></script>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const teachersGrid = document.getElementById("teachersGrid");
+            const loader = document.getElementById("teachersLoader");
+
+            if (!teachersGrid) return;
+
+            async function fetchTeachers() {
+                try {
+                    const { data, error } = await window.db
+                        .from('teachers')
+                        .select('*');
+
+                    if (loader) loader.style.display = "none";
+
+                    if (error) {
+                        console.error("Supabase Error:", error);
+                        teachersGrid.innerHTML = `
+                            <div style="text-align:center; width:100%; grid-column: 1/-1; color:#dc2626; padding: 20px;">
+                                <i class="fa-solid fa-triangle-exclamation fa-2x"></i>
+                                <p style="margin-top:10px; font-weight:bold;">ডেটা লোড করতে সমস্যা হচ্ছে!</p>
+                                <p style="font-size:14px;">Error: ${error.message}</p>
+                            </div>
+                        `;
+                        return;
+                    }
+
+                    if (!data || data.length === 0) {
+                        teachersGrid.innerHTML = `<p style="text-align:center; width:100%; grid-column: 1/-1; color:var(--text-muted);" data-bn="কোনো শিক্ষকের তথ্য পাওয়া যায়নি।" data-en="No teacher data found.">কোনো শিক্ষকের তথ্য পাওয়া যায়নি।</p>`;
+                        return;
+                    }
+
+                    teachersGrid.innerHTML = "";
+
+                    data.forEach((teacher, index) => {
+                        const imageUrl = teacher.image_url ? teacher.image_url : null;
+                        const delay = (index * 0.1).toFixed(1);
+
+                        // 💡 ইংরেজি নাম ও পদবি থাকলে সেটি নেবে, না থাকলে বাংলাটাই দেখাবে
+                        const nameEn = teacher.name_en ? teacher.name_en : teacher.name;
+                        const roleEn = teacher.role_en ? teacher.role_en : teacher.role;
+
+                        const cardHTML = `
+                            <div class="teacher-card animated-slide-up" style="animation-delay: ${delay}s; opacity: 0; animation-fill-mode: forwards;">
+                                <div class="teacher-avatar">
+                                    ${imageUrl 
+                                        ? `<img src="${imageUrl}" alt="${teacher.name}">` 
+                                        : `<i class="fa-solid fa-user-tie"></i>`
+                                    }
+                                </div>
+                                <!-- এখানে data-bn এবং data-en বসানো হলো -->
+                                <h3 data-bn="${teacher.name}" data-en="${nameEn}">${teacher.name}</h3>
+                                <span class="teacher-role" data-bn="${teacher.role}" data-en="${roleEn}">${teacher.role}</span>
+                            </div>
+                        `;
+                        teachersGrid.insertAdjacentHTML("beforeend", cardHTML);
+                    });
+
+                    if (window.setAcademyLanguage) {
+                        const savedLang = localStorage.getItem("academy-lang") || "bn";
+                        window.setAcademyLanguage(savedLang);
+                    }
+
+                } catch (err) {
+                    console.error("Catch Error:", err);
+                    if (loader) loader.style.display = "none";
+                    teachersGrid.innerHTML = `<p style="text-align:center; width:100%; grid-column: 1/-1; color:#dc2626;">সার্ভারে সমস্যা হচ্ছে। কনসোল চেক করুন।</p>`;
+                }
+            }
+
+            fetchTeachers();
+        });
+    </script>
+</body>
+</html>

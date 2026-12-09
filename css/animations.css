@@ -1,0 +1,258 @@
+
+/* =========================================
+   DAWARUS SHAMS NOORANIYA MODEL ACADEMY
+   Animations & Visual Effects
+========================================= */
+
+
+/* ---------- Smooth Scrolling ---------- */
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+/* ---------- Common Transitions ---------- */
+
+a,
+button,
+.btn,
+.quick-card,
+.academic-card,
+.teacher-card,
+.gallery-item,
+.contact-card {
+    transition: all 0.3s ease;
+}
+
+
+/* ---------- Button Hover Effect ---------- */
+
+.btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+
+/* ---------- Navigation Hover ---------- */
+
+.nav-menu > li > a {
+    transition: color 0.3s ease,
+                background 0.3s ease;
+}
+
+.nav-menu > li > a:hover {
+    transform: translateY(-2px);
+}
+
+
+/* ---------- Card Hover Effects ---------- */
+
+.quick-card,
+.academic-card,
+.teacher-card,
+.contact-card {
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.quick-card:hover,
+.academic-card:hover,
+.teacher-card:hover,
+.contact-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ---------- Gallery Image Hover ---------- */
+
+.gallery-item {
+    overflow: hidden;
+}
+
+.gallery-item img {
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.07);
+}
+
+
+/* ---------- Logo Hover ---------- */
+
+.logo-area img {
+    transition: transform 0.4s ease;
+}
+
+.logo-area img:hover {
+    transform: rotate(5deg) scale(1.05);
+}
+
+
+/* ---------- Fade In Animation ---------- */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.8s ease both;
+}
+
+
+/* ---------- Slide Up Animation ---------- */
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slide-up {
+    animation: slideUp 0.7s ease both;
+}
+
+
+/* ---------- Slide From Left ---------- */
+
+@keyframes slideFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-left {
+    animation: slideFromLeft 0.7s ease both;
+}
+
+
+/* ---------- Slide From Right ---------- */
+
+@keyframes slideFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-right {
+    animation: slideFromRight 0.7s ease both;
+}
+
+
+/* ---------- Hero Text Animation ---------- */
+
+.hero-content h1 {
+    animation: slideUp 0.8s ease both;
+}
+
+.hero-content p {
+    animation: fadeIn 1.2s ease both;
+}
+
+.hero-buttons {
+    animation: slideUp 1.1s ease both;
+}
+
+
+/* ---------- Notice Animation ---------- */
+
+.notice-ticker {
+    animation: fadeIn 0.7s ease both;
+}
+
+
+/* ---------- Back To Top Hover ---------- */
+
+.back-to-top {
+    transition: all 0.3s ease;
+}
+
+.back-to-top:hover {
+    transform: translateY(-5px);
+}
+
+
+/* ---------- Loading Spinner ---------- */
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.spinner {
+    animation: spin 1s linear infinite;
+}
+
+
+/* ---------- Gentle Floating Animation ---------- */
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.floating {
+    animation: floating 3s ease-in-out infinite;
+}
+
+
+/* ---------- Reduced Motion Accessibility ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-bn="হোম | দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Home | Dawarus Shams Nooraniya Model Academy">হোম | দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</title>
+    <meta name="description" content="দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী - মানসম্মত শিক্ষা ও নৈতিক মূল্যবোধের সমন্বয়।">
+    <meta name="theme-color" content="#075b43">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg?v=1.0">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="assets/images/logo.svg" alt="Logo" class="site-logo" onerror="this.style.display='none'">
+            <h2 data-bn="দাউয়ারুস শাম্স<br>নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams<br>Nooraniya Model Academy">দাউয়ারুস শাম্স<br>নূরানীয়া মডেল একাডেমী</h2>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li><a href="index" class="active"><i class="fa-solid fa-house"></i> <span data-bn="হোম" data-en="Home">হোম</span></a></li>
+            <li><a href="about"><i class="fa-solid fa-circle-info"></i> <span data-bn="পরিচিতি" data-en="About">পরিচিতি</span></a></li>
+            <li><a href="administration"><i class="fa-solid fa-building"></i> <span data-bn="প্রশাসন" data-en="Administration">প্রশাসন</span></a></li>
+            <li><a href="academic"><i class="fa-solid fa-book"></i> <span data-bn="একাডেমিক" data-en="Academic">একাডেমিক</span></a></li>
+            <li><a href="class-routine"><i class="fa-solid fa-clock"></i> <span data-bn="ক্লাস রুটিন" data-en="Class Routine">ক্লাস রুটিন</span></a></li>
+            <li><a href="teachers"><i class="fa-solid fa-chalkboard-user"></i> <span data-bn="শিক্ষকবৃন্দ" data-en="Teachers">শিক্ষকবৃন্দ</span></a></li>
+            <li><a href="students"><i class="fa-solid fa-user-graduate"></i> <span data-bn="শিক্ষার্থী" data-en="Students">শিক্ষার্থী</span></a></li>
+            <li><a href="results"><i class="fa-solid fa-chart-simple"></i> <span data-bn="ফলাফল" data-en="Results">ফলাফল</span></a></li>
+            <li><a href="admission"><i class="fa-solid fa-file-signature"></i> <span data-bn="ভর্তি" data-en="Admission">ভর্তি</span></a></li>
+            <li><a href="notices"><i class="fa-solid fa-bullhorn"></i> <span data-bn="নোটিশ" data-en="Notices">নোটিশ</span></a></li>
+            <li><a href="gallery"><i class="fa-solid fa-images"></i> <span data-bn="গ্যালারি" data-en="Gallery">গ্যালারি</span></a></li>
+            <li><a href="contact"><i class="fa-solid fa-phone"></i> <span data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</span></a></li>
+        </ul>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+        
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+                <h1 data-bn="ড্যাশবোর্ড" data-en="Dashboard">ড্যাশবোর্ড</h1>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="header-center">
+                <form class="search-form" onsubmit="event.preventDefault();">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" class="search-input" placeholder="শিক্ষার্থী, শিক্ষক বা নোটিশ খুঁজুন..." data-bn-placeholder="শিক্ষার্থী, শিক্ষক বা নোটিশ খুঁজুন..." data-en-placeholder="Search students, teachers or notices...">
+                </form>
+            </div>
+
+            <div class="header-right">
+                <!-- Language Switcher -->
+                <div class="language-switcher">
+                    <button class="lang-btn active" data-lang="bn">বাংলা</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <span class="admin-name" data-bn="এডমিন প্যানেল" data-en="Admin Panel">এডমিন প্যানেল</span> 
+                <i class="fa-solid fa-user-shield"></i>
+            </div>
+        </header>
+
+        <!-- Running Text (Marquee) - HTML Hardcoded -->
+        <div class="running-text-container animated-fade-in">
+            <div class="running-text-label">
+                <i class="fa-solid fa-bullhorn"></i> <span data-bn="নোটিশ" data-en="Notice">নোটিশ</span>
+            </div>
+            <div class="running-text-content">
+                <!-- এখানে আপনার চাওয়া ২০ শব্দের নোটিশটি সরাসরি HTML দিয়ে লেখা হলো -->
+                <div class="marquee-text" 
+                     data-bn="২০২৬ শিক্ষাবর্ষের ভর্তি কার্যক্রম ১লা জানুয়ারি থেকে শুরু হবে। আসন সংখ্যা সীমিত, তাই দ্রুত ভর্তি ফরম সংগ্রহ করুন।" 
+                     data-en="Admission for the 2026 academic year will start from January 1st. Seats are limited, so collect your admission form quickly.">
+                     ২০২৬ শিক্ষাবর্ষের ভর্তি কার্যক্রম ১লা জানুয়ারি থেকে শুরু হবে। আসন সংখ্যা সীমিত, তাই দ্রুত ভর্তি ফরম সংগ্রহ করুন।
+                </div>
+            </div>
+        </div>
+
+        <!-- Welcome Hero Banner -->
+        <section class="hero-banner animated-fade-in">
+            <div class="hero-content">
+                <h2 data-bn="দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams Nooraniya Model Academy">দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</h2>
+                <p data-bn="জ্ঞান, নৈতিকতা, শৃঙ্খলা ও সৃজনশীলতার সমন্বয়ে শিক্ষার্থীদের ভবিষ্যৎ গড়ার প্রত্যয়ে প্রতিষ্ঠিত একটি আদর্শ শিক্ষা প্রতিষ্ঠান।" data-en="An ideal educational institution established with the commitment to build the future of students through a combination of knowledge, morality, discipline and creativity.">জ্ঞান, নৈতিকতা, শৃঙ্খলা ও সৃজনশীলতার সমন্বয়ে শিক্ষার্থীদের ভবিষ্যৎ গড়ার প্রত্যয়ে প্রতিষ্ঠিত একটি আদর্শ শিক্ষা প্রতিষ্ঠান।</p>
+                <div class="hero-buttons">
+                    <a href="admission" class="btn btn-primary"><span data-bn="ভর্তি তথ্য" data-en="Admission Info">ভর্তি তথ্য</span> <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="results" class="btn btn-secondary" data-bn="ফলাফল দেখুন" data-en="View Results">ফলাফল দেখুন</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Stats Cards -->
+        <section class="stats-grid">
+            <div class="stat-card animated-slide-up">
+                <div class="stat-icon bg-green"><i class="fa-solid fa-user-graduate"></i></div>
+                <div class="stat-details">
+                    <h3>৫০০+</h3>
+                    <p data-bn="শিক্ষার্থী" data-en="Students">শিক্ষার্থী</p>
+                </div>
+            </div>
+            <div class="stat-card animated-slide-up delay-1">
+                <div class="stat-icon bg-blue"><i class="fa-solid fa-chalkboard-user"></i></div>
+                <div class="stat-details">
+                    <h3>৭+</h3>
+                    <p data-bn="শিক্ষক" data-en="Teachers">শিক্ষক</p>
+                </div>
+            </div>
+            <div class="stat-card animated-slide-up delay-2">
+                <div class="stat-icon bg-orange"><i class="fa-solid fa-book-open"></i></div>
+                <div class="stat-details">
+                    <h3>৫টি</h3>
+                    <p data-bn="শ্রেণিকক্ষ" data-en="Classrooms">শ্রেণিকক্ষ</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Layout -->
+        <section class="dashboard-layout">
+            
+            <!-- Latest Notices (Dynamic) -->
+            <div class="dashboard-panel animated-fade-in">
+                <div class="panel-header">
+                    <h3><i class="fa-solid fa-bullhorn text-green"></i> <span data-bn="সাম্প্রতিক নোটিশ" data-en="Recent Notices">সাম্প্রতিক নোটিশ</span></h3>
+                    <a href="notices" class="view-all" data-bn="সব দেখুন" data-en="View All">সব দেখুন</a>
+                </div>
+                <div class="panel-body">
+                    <ul class="notice-list" id="homeNoticeList">
+                        <li style="text-align:center; color:var(--text-muted); padding: 20px;">
+                            <i class="fa-solid fa-spinner fa-spin"></i> নোটিশ লোড হচ্ছে...
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="dashboard-panel animated-fade-in delay-1">
+                <div class="panel-header">
+                    <h3><i class="fa-solid fa-link text-green"></i> <span data-bn="দ্রুত লিংক" data-en="Quick Links">দ্রুত লিংক</span></h3>
+                </div>
+                <div class="panel-body shortcuts-grid">
+                    <a href="results" class="shortcut-item">
+                        <i class="fa-solid fa-square-poll-vertical"></i>
+                        <span data-bn="ফলাফল" data-en="Results">ফলাফল</span>
+                    </a>
+                    <a href="class-routine" class="shortcut-item">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span data-bn="রুটিন" data-en="Routine">রুটিন</span>
+                    </a>
+                    <a href="academic" class="shortcut-item">
+                        <i class="fa-solid fa-book"></i>
+                        <span data-bn="সিলেবাস" data-en="Syllabus">সিলেবাস</span>
+                    </a>
+                    <a href="contact" class="shortcut-item">
+                        <i class="fa-solid fa-headset"></i>
+                        <span data-bn="সাপোর্ট" data-en="Support">সাপোর্ট</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teachers Section (Dynamic) -->
+        <section class="teachers-section animated-fade-in">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-chalkboard-user text-green"></i> <span data-bn="আমাদের শিক্ষকবৃন্দ" data-en="Our Teachers">আমাদের শিক্ষকবৃন্দ</span></h2>
+                <a href="teachers" class="view-all"><span data-bn="সকল শিক্ষক" data-en="All Teachers">সকল শিক্ষক</span> <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="teachers-grid" id="homeTeachersGrid">
+                <div class="loader-container" id="homeTeachersLoader" style="text-align: center; padding: 40px; width: 100%; grid-column: 1 / -1;">
+                    <i class="fa-solid fa-spinner fa-spin fa-3x text-green"></i>
+                    <p style="margin-top: 15px; color: var(--text-muted);" data-bn="শিক্ষকদের তথ্য লোড হচ্ছে..." data-en="Loading teachers data...">শিক্ষকদের তথ্য লোড হচ্ছে...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="site-footer animated-fade-in">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-bn="দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams Nooraniya Model Academy">দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</h3>
+                    <p data-bn="কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।" data-en="Kutirchar Purbo Para, Kamarkhanda, Sirajganj.">কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।</p>
+                    <p data-bn="প্রতিষ্ঠিত: ২০২৫" data-en="Established: 2025">প্রতিষ্ঠিত: ২০২৫</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 data-bn="গুরুত্বপূর্ণ লিংক" data-en="Important Links">গুরুত্বপূর্ণ লিংক</h4>
+                    <ul>
+                        <li><a href="about" data-bn="আমাদের সম্পর্কে" data-en="About Us">আমাদের সম্পর্কে</a></li>
+                        <li><a href="admission" data-bn="ভর্তি তথ্য" data-en="Admission Info">ভর্তি তথ্য</a></li>
+                        <li><a href="results" data-bn="পরীক্ষার ফলাফল" data-en="Exam Results">পরীক্ষার ফলাফল</a></li>
+                        <li><a href="contact" data-bn="যোগাযোগ করুন" data-en="Contact Us">যোগাযোগ করুন</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</h4>
+                    <p><i class="fa-solid fa-phone"></i> <span data-bn="মোবাইল: (শীঘ্রই যুক্ত হবে)" data-en="Mobile: (Coming soon)">মোবাইল: (শীঘ্রই যুক্ত হবে)</span></p>
+                    <p><i class="fa-solid fa-envelope"></i> <span data-bn="ইমেইল: (শীঘ্রই যুক্ত হবে)" data-en="Email: (Coming soon)">ইমেইল: (শীঘ্রই যুক্ত হবে)</span></p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-bn="&copy; ২০২৫ দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী। সর্বস্বত্ব সংরক্ষিত।" data-en="&copy; 2025 Dawarus Shams Nooraniya Model Academy. All rights reserved.">&copy; ২০২৫ দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী। সর্বস্বত্ব সংরক্ষিত।</p>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script src="js/supabase-config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/language.js"></script>
+    
+    <!-- Script for Homepage Dynamic Data (Notices & Teachers) -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const homeNoticeList = document.getElementById("homeNoticeList");
+            const homeTeachersGrid = document.getElementById("homeTeachersGrid");
+            const loader = document.getElementById("homeTeachersLoader");
+
+            // ===== 1. Load Notice List (শুধুমাত্র নিচের লিস্ট আপডেট হবে, মারকিউ না) =====
+            async function fetchHomeNotices() {
+                if(!homeNoticeList) return;
+                
+                try {
+                    const { data, error } = await window.db
+                        .from('notices')
+                        .select('*')
+                        .order('created_at', { ascending: false });
+
+                    if (error || !data || data.length === 0) {
+                        homeNoticeList.innerHTML = `<li style="text-align:center; color:var(--text-muted); padding: 20px;">কোনো নোটিশ পাওয়া যায়নি।</li>`;
+                        return;
+                    }
+
+                    homeNoticeList.innerHTML = ""; 
+                    const topNotices = data.slice(0, 2); // সর্বোচ্চ ২টি নোটিশ
+
+                    topNotices.forEach((notice, index) => {
+                        const date = new Date(notice.created_at || notice.publish_date || new Date());
+                        const day = date.getDate().toString().padStart(2, '0');
+                        const monthBn = date.toLocaleString('bn-BD', { month: 'short' });
+                        const monthEn = date.toLocaleString('en-US', { month: 'short' });
+
+                        const titleBn = notice.title || "";
+                        const titleEn = notice.title_en || notice.title || "";
+                        const contentBn = notice.content || "";
+                        const contentEn = notice.content_en || notice.content || "";
+
+                        const liHTML = `
+                            <li class="animated-fade-in" style="animation-delay: ${index * 0.1}s">
+                                <div class="date-box">
+                                    <span>${day}</span>
+                                    <span data-bn="${monthBn}" data-en="${monthEn}">${monthBn}</span>
+                                </div>
+                                <div class="notice-text">
+                                    <h4 data-bn="${titleBn}" data-en="${titleEn}">${titleBn}</h4>
+                                    <p data-bn="${contentBn}" data-en="${contentEn}">${contentBn}</p>
+                                </div>
+                            </li>
+                        `;
+                        homeNoticeList.insertAdjacentHTML("beforeend", liHTML);
+                    });
+                } catch (err) {
+                    console.error("Notice Error:", err);
+                }
+            }
+
+            // ===== 2. Load Teachers =====
+            async function fetchHomeTeachers() {
+                if (!homeTeachersGrid) return;
+                try {
+                    const { data, error } = await window.db.from('teachers').select('*'); 
+
+                    if (loader) loader.style.display = "none";
+
+                    if (error || !data || data.length === 0) {
+                        homeTeachersGrid.innerHTML = `<p style="text-align:center; width:100%; grid-column: 1/-1; color:var(--text-muted);" data-bn="কোনো শিক্ষকের তথ্য পাওয়া যায়নি।" data-en="No teacher data found.">কোনো শিক্ষকের তথ্য পাওয়া যায়নি।</p>`;
+                        return;
+                    }
+
+                    homeTeachersGrid.innerHTML = "";
+
+                    data.forEach((teacher, index) => {
+                        const imageUrl = teacher.image_url ? teacher.image_url : null;
+                        const delay = (index * 0.1).toFixed(1);
+                        const nameEn = teacher.name_en ? teacher.name_en : teacher.name;
+                        const roleEn = teacher.role_en ? teacher.role_en : teacher.role;
+
+                        const cardHTML = `
+                            <div class="teacher-card animated-slide-up" style="animation-delay: ${delay}s; opacity: 0; animation-fill-mode: forwards;">
+                                <div class="teacher-avatar">
+                                    ${imageUrl ? `<img src="${imageUrl}" alt="${teacher.name}">` : `<i class="fa-solid fa-user-tie"></i>`}
+                                </div>
+                                <h3 data-bn="${teacher.name}" data-en="${nameEn}">${teacher.name}</h3>
+                                <span class="teacher-role" data-bn="${teacher.role}" data-en="${roleEn}">${teacher.role}</span>
+                            </div>
+                        `;
+                        homeTeachersGrid.insertAdjacentHTML("beforeend", cardHTML);
+                    });
+                } catch (err) {
+                    console.error("Teacher Error:", err);
+                    if (loader) loader.style.display = "none";
+                }
+            }
+
+            // রান করা এবং সবশেষে ভাষা আপডেট করা
+            fetchHomeNotices().then(() => {
+                fetchHomeTeachers().then(() => {
+                    if (window.setAcademyLanguage) {
+                        const savedLang = localStorage.getItem("academy-lang") || "bn";
+                        window.setAcademyLanguage(savedLang);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

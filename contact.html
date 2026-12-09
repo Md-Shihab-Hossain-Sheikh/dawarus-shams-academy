@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-bn="যোগাযোগ | দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Contact | Dawarus Shams Nooraniya Model Academy">যোগাযোগ | দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg?v=1.0">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .contact-card { background: #fff; border-radius: 12px; box-shadow: var(--shadow-sm); text-align: center; border-bottom: 4px solid var(--primary-light); transition: var(--transition); position: relative; overflow: hidden; }
+        
+        /* কার্ডের ভেতরের লিংকগুলো যেন সুন্দর দেখায় */
+        .contact-card a {
+            display: block;
+            padding: 30px 20px;
+            text-decoration: none;
+            color: inherit;
+            height: 100%;
+            width: 100%;
+        }
+
+        .contact-card:hover { transform: translateY(-5px); box-shadow: 0 0 15px rgba(7, 132, 92, 0.3); }
+        
+        .contact-icon { width: 60px; height: 60px; background: #e8f6ef; color: var(--primary-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 15px; transition: var(--transition); }
+        .contact-card:hover .contact-icon { background: var(--primary-light); color: #fff; } /* হোভার করলে আইকনের রঙ বদলাবে */
+
+        .contact-form-wrapper { background: #fff; border-radius: 12px; padding: 30px; box-shadow: var(--shadow-sm); margin-bottom: 30px; }
+        .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group.full-width { grid-column: 1 / -1; }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px 15px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14.5px; background: var(--bg-color); font-family: inherit; }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 10px rgba(7, 132, 92, 0.2); }
+        .map-container iframe { width: 100%; height: 350px; border: none; border-radius: 12px; box-shadow: var(--shadow-sm); }
+        @media (max-width: 768px) { .contact-form { grid-template-columns: 1fr; } .form-group.full-width { grid-column: auto; } }
+    </style>
+</head>
+<body>
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="assets/images/logo.svg" alt="Logo" class="site-logo" onerror="this.style.display='none'">
+            <h2 data-bn="দাউয়ারুস শাম্স<br>নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams<br>Nooraniya Model Academy">দাউয়ারুস শাম্স<br>নূরানীয়া মডেল একাডেমী</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index"><i class="fa-solid fa-house"></i> <span data-bn="হোম" data-en="Home">হোম</span></a></li>
+            <li><a href="about"><i class="fa-solid fa-circle-info"></i> <span data-bn="পরিচিতি" data-en="About">পরিচিতি</span></a></li>
+            <li><a href="administration"><i class="fa-solid fa-building"></i> <span data-bn="প্রশাসন" data-en="Administration">প্রশাসন</span></a></li>
+            <li><a href="academic"><i class="fa-solid fa-book"></i> <span data-bn="একাডেমিক" data-en="Academic">একাডেমিক</span></a></li>
+            <li><a href="class-routine"><i class="fa-solid fa-clock"></i> <span data-bn="ক্লাস রুটিন" data-en="Class Routine">ক্লাস রুটিন</span></a></li>
+            <li><a href="teachers"><i class="fa-solid fa-chalkboard-user"></i> <span data-bn="শিক্ষকবৃন্দ" data-en="Teachers">শিক্ষকবৃন্দ</span></a></li>
+            <li><a href="students"><i class="fa-solid fa-user-graduate"></i> <span data-bn="শিক্ষার্থী" data-en="Students">শিক্ষার্থী</span></a></li>
+            <li><a href="results"><i class="fa-solid fa-chart-simple"></i> <span data-bn="ফলাফল" data-en="Results">ফলাফল</span></a></li>
+            <li><a href="admission"><i class="fa-solid fa-file-signature"></i> <span data-bn="ভর্তি" data-en="Admission">ভর্তি</span></a></li>
+            <li><a href="notices"><i class="fa-solid fa-bullhorn"></i> <span data-bn="নোটিশ" data-en="Notices">নোটিশ</span></a></li>
+            <li><a href="gallery"><i class="fa-solid fa-images"></i> <span data-bn="গ্যালারি" data-en="Gallery">গ্যালারি</span></a></li>
+            <li><a href="contact" class="active"><i class="fa-solid fa-phone"></i> <span data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</span></a></li>
+        </ul>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+                <h1 data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</h1>
+            </div>
+            <div class="header-right">
+                <div class="language-switcher">
+                    <button class="lang-btn active" data-lang="bn">বাংলা</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <span class="admin-name" data-bn="দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams Nooraniya Model Academy">দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</span> 
+            </div>
+        </header>
+
+        <section class="hero-banner animated-fade-in">
+            <div class="hero-content">
+                <h2 data-bn="আমাদের সাথে যোগাযোগ করুন" data-en="Contact Us">আমাদের সাথে যোগাযোগ করুন</h2>
+                <p data-bn="যেকোনো তথ্য, ভর্তি পরামর্শ বা সহযোগিতার জন্য আমাদের সাথে যোগাযোগ করতে পারেন।" data-en="You can contact us for any information, admission advice, or assistance.">যেকোনো তথ্য, ভর্তি পরামর্শ বা সহযোগিতার জন্য আমাদের সাথে যোগাযোগ করতে পারেন।</p>
+            </div>
+        </section>
+
+        <!-- Contact Cards (Clickable Links) -->
+        <section class="contact-grid animated-slide-up">
+            
+            <!-- Address Card (Google Maps) -->
+            <div class="contact-card">
+                <a href="https://www.google.com/maps/search/?api=1&query=Kutirchar+Purbo+Para+Kamarkhanda+Sirajganj+Bangladesh" target="_blank">
+                    <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <h3 data-bn="ঠিকানা" data-en="Address">ঠিকানা</h3>
+                    <p data-bn="কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।" data-en="Kutirchar Purbo Para, Kamarkhanda, Sirajganj.">কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।</p>
+                </a>
+            </div>
+
+            <!-- Mobile Card (Phone Dialer) -->
+            <div class="contact-card">
+                <!-- আপনার আসল ফোন নম্বরটি এখানে বসাবেন (যেমন: tel:+8801700000000) -->
+                <a href="tel:+8801700000000">
+                    <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+                    <h3 data-bn="মোবাইল" data-en="Mobile">মোবাইল</h3>
+                    <p data-bn="+৮৮০ ১৭XX-XXXXXX" data-en="+880 17XX-XXXXXX">+৮৮০ ১৭XX-XXXXXX</p>
+                </a>
+            </div>
+
+            <!-- Email Card (Gmail Compose) -->
+            <div class="contact-card">
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=mdshihabshak62@gmail.com" target="_blank">
+                    <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <h3 data-bn="ইমেইল" data-en="Email">ইমেইল</h3>
+                    <p>mdshihabshak62@gmail.com</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Contact Form -->
+        <section class="contact-form-wrapper animated-slide-up delay-1">
+            <h2 style="color: var(--primary-dark); margin-bottom: 20px;" data-bn="আমাদের বার্তা পাঠান" data-en="Send us a message">আমাদের বার্তা পাঠান</h2>
+            
+            <form id="contactForm" class="contact-form">
+                <div class="form-group">
+                    <label data-bn="আপনার নাম *" data-en="Your Name *">আপনার নাম *</label>
+                    <input type="text" id="senderName" data-bn-placeholder="আপনার নাম লিখুন" data-en-placeholder="Enter your name" placeholder="আপনার নাম লিখুন" required>
+                </div>
+                <div class="form-group">
+                    <label data-bn="মোবাইল নম্বর *" data-en="Mobile Number *">মোবাইল নম্বর *</label>
+                    <input type="tel" id="senderMobile" data-bn-placeholder="মোবাইল নম্বর লিখুন" data-en-placeholder="Enter mobile number" placeholder="মোবাইল নম্বর লিখুন" required>
+                </div>
+                <div class="form-group full-width">
+                    <label data-bn="আপনার বার্তা *" data-en="Your Message *">আপনার বার্তা *</label>
+                    <textarea id="senderMessage" data-bn-placeholder="বিস্তারিত লিখুন..." data-en-placeholder="Write details..." placeholder="বিস্তারিত লিখুন..." required style="min-height: 120px; resize: vertical;"></textarea>
+                </div>
+                <div class="form-group full-width">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; border: none; cursor: pointer; padding: 14px;">
+                        <i class="fa-solid fa-paper-plane"></i> <span data-bn="বার্তা পাঠান" data-en="Send Message">বার্তা পাঠান</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Google Map Embed -->
+        <section class="map-container animated-fade-in delay-2">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14579.798730577413!2d89.70813075!3d24.40748475!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39fdcf6465b5002b%3A0x6b81296f5b474c7a!2sSirajganj%20Sadar%2C%20Sirajganj!5e0!3m2!1sen!2sbd!4v1700000000000!5m2!1sen!2sbd" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </section>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="site-footer animated-fade-in">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-bn="দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams Nooraniya Model Academy">দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</h3>
+                    <p data-bn="কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।" data-en="Kutirchar Purbo Para, Kamarkhanda, Sirajganj.">কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/language.js"></script>
+    
+    <!-- ফর্ম সাবমিট করে সরাসরি জিমেইলে পাঠানোর স্ক্রিপ্ট -->
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // পেজ রিলোড হওয়া বন্ধ করে
+
+            // ফর্ম থেকে ডেটা নেওয়া
+            const name = document.getElementById('senderName').value;
+            const mobile = document.getElementById('senderMobile').value;
+            const message = document.getElementById('senderMessage').value;
+
+            // মেইল সাবজেক্ট ও বডি তৈরি করা
+            const subject = encodeURIComponent(`New Message from ${name} (Website Contact)`);
+            const body = encodeURIComponent(`Name: ${name}\nMobile: ${mobile}\n\nMessage:\n${message}`);
+
+            // আপনার জিমেইল অ্যাড্রেস
+            const yourEmail = "mdshihabshak62@gmail.com";
+
+            // ডিফল্ট ইমেইল অ্যাপ বা জিমেইল ওপেন করা
+            window.location.href = `mailto:${yourEmail}?subject=${subject}&body=${body}`;
+
+            // কিছুক্ষণ পর ফর্ম খালি করে দেওয়া
+            setTimeout(() => { this.reset(); }, 2000);
+        });
+    </script>
+</body>
+</html>

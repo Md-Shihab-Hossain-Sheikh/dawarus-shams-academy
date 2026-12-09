@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-bn="প্রশাসন | দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Administration | Dawarus Shams Nooraniya Model Academy">প্রশাসন | দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg?v=1.0">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .director-card { background: #fff; border-radius: 12px; padding: 30px; box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 25px; margin-bottom: 30px; border-left: 5px solid var(--primary-light); transition: var(--transition); }
+        .director-card:hover { box-shadow: 0 0 15px rgba(7, 132, 92, 0.2); }
+        
+        /* 🌟 এখানে CSS আপডেট করা হয়েছে (ছবির জন্য) 🌟 */
+        .director-photo { 
+            width: 120px; 
+            height: 120px; 
+            border-radius: 50%; 
+            object-fit: cover; /* ছবিটি যেন গোলাকার ফ্রেমে সুন্দরভাবে ফিট হয় */
+            flex-shrink: 0; 
+            border: 3px solid var(--primary-light); 
+        }
+
+        .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .admin-card { background: #fff; padding: 25px 20px; border-radius: 12px; box-shadow: var(--shadow-sm); text-align: center; border-top: 4px solid var(--primary-light); transition: var(--transition); }
+        .admin-card:hover { transform: translateY(-5px); box-shadow: 0 0 15px rgba(7, 132, 92, 0.3); }
+        .admin-icon { width: 60px; height: 60px; background: #e8f6ef; color: var(--primary-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 15px; }
+        .structure-box { background: #e8f6ef; color: var(--primary-dark); padding: 15px 25px; border-radius: 8px; font-weight: 600; font-size: 16px; display: inline-block; min-width: 250px; border: 1px solid var(--primary-light); text-align: center; }
+        .structure-box span { display: block; font-size: 13.5px; color: var(--primary-light); font-weight: 500; margin-top: 5px; }
+        .structure-arrow { color: var(--primary-light); font-size: 24px; margin: 10px 0; display: block; text-align: center; }
+        .note-box { background: #fff8e1; border-left: 4px solid #e0a326; padding: 20px; border-radius: 8px; color: #725313; font-size: 14.5px; line-height: 1.8; margin-bottom: 30px; }
+        @media (max-width: 768px) { .director-card { flex-direction: column; text-align: center; } }
+    </style>
+</head>
+<body>
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="assets/images/logo.svg" alt="Logo" class="site-logo" onerror="this.style.display='none'">
+            <h2 data-bn="দাউয়ারুস শাম্স<br>নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams<br>Nooraniya Model Academy">দাউয়ারুস শাম্স<br>নূরানীয়া মডেল একাডেমী</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index"><i class="fa-solid fa-house"></i> <span data-bn="হোম" data-en="Home">হোম</span></a></li>
+            <li><a href="about"><i class="fa-solid fa-circle-info"></i> <span data-bn="পরিচিতি" data-en="About">পরিচিতি</span></a></li>
+            <li><a href="administration" class="active"><i class="fa-solid fa-building"></i> <span data-bn="প্রশাসন" data-en="Administration">প্রশাসন</span></a></li>
+            <li><a href="academic"><i class="fa-solid fa-book"></i> <span data-bn="একাডেমিক" data-en="Academic">একাডেমিক</span></a></li>
+            <li><a href="class-routine"><i class="fa-solid fa-clock"></i> <span data-bn="ক্লাস রুটিন" data-en="Class Routine">ক্লাস রুটিন</span></a></li>
+            <li><a href="teachers"><i class="fa-solid fa-chalkboard-user"></i> <span data-bn="শিক্ষকবৃন্দ" data-en="Teachers">শিক্ষকবৃন্দ</span></a></li>
+            <li><a href="students"><i class="fa-solid fa-user-graduate"></i> <span data-bn="শিক্ষার্থী" data-en="Students">শিক্ষার্থী</span></a></li>
+            <li><a href="results"><i class="fa-solid fa-chart-simple"></i> <span data-bn="ফলাফল" data-en="Results">ফলাফল</span></a></li>
+            <li><a href="admission"><i class="fa-solid fa-file-signature"></i> <span data-bn="ভর্তি" data-en="Admission">ভর্তি</span></a></li>
+            <li><a href="notices"><i class="fa-solid fa-bullhorn"></i> <span data-bn="নোটিশ" data-en="Notices">নোটিশ</span></a></li>
+            <li><a href="gallery"><i class="fa-solid fa-images"></i> <span data-bn="গ্যালারি" data-en="Gallery">গ্যালারি</span></a></li>
+            <li><a href="contact"><i class="fa-solid fa-phone"></i> <span data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</span></a></li>
+        </ul>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+                <h1 data-bn="প্রশাসনিক বিভাগ" data-en="Administration">প্রশাসনিক বিভাগ</h1>
+            </div>
+            <div class="header-right">
+                <div class="language-switcher">
+                    <button class="lang-btn active" data-lang="bn">বাংলা</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <span class="admin-name" data-bn="দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams Nooraniya Model Academy">দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</span> 
+            </div>
+        </header>
+
+        <section class="hero-banner animated-fade-in">
+            <div class="hero-content">
+                <h2 data-bn="প্রশাসনিক বিভাগ" data-en="Administration">প্রশাসনিক বিভাগ</h2>
+                <p data-bn="সুশৃঙ্খল পরিচালনা ও মানসম্মত শিক্ষা ব্যবস্থাপনার মাধ্যমে প্রতিষ্ঠানকে এগিয়ে নেওয়া হচ্ছে।" data-en="The institution is moving forward through disciplined management and quality education management.">সুশৃঙ্খল পরিচালনা ও মানসম্মত শিক্ষা ব্যবস্থাপনার মাধ্যমে প্রতিষ্ঠানকে এগিয়ে নেওয়া হচ্ছে।</p>
+            </div>
+        </section>
+
+        <section class="director-card animated-slide-up">
+            <!-- 🌟 এখানে আপনার দেওয়া ছবির লিংক বসানো হয়েছে 🌟 -->
+            <img src="https://i.postimg.cc/V6msdbjq/Gemini-Generated-Image-py53ecpy53ecpy53.jpg" alt="মোছাঃ শায়লা নাজনীন" class="director-photo">
+            
+            <div class="director-info">
+                <h3 data-bn="মোছাঃ শায়লা নাজনীন" data-en="Mosammat Shaila Nazneen">মোছাঃ শায়লা নাজনীন</h3>
+                <h4 style="color: var(--primary-light); font-size: 15px; margin-bottom: 15px;" data-bn="প্রতিষ্ঠাতা ও পরিচালক" data-en="Founder & Director">প্রতিষ্ঠাতা ও পরিচালক</h4>
+                <p data-bn="দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমীর প্রতিষ্ঠাতা ও পরিচালক। প্রতিষ্ঠানের শিক্ষা কার্যক্রম এবং সামগ্রিক পরিচালনায় দক্ষতার সাথে দায়িত্ব পালন করছেন।" data-en="Founder and Director of Dawarus Shams Nooraniya Model Academy. Serving responsibilities efficiently in educational activities and overall management of the institution.">দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমীর প্রতিষ্ঠাতা ও পরিচালক। প্রতিষ্ঠানের শিক্ষা কার্যক্রম এবং সামগ্রিক পরিচালনায় দক্ষতার সাথে দায়িত্ব পালন করছেন।</p>
+            </div>
+        </section>
+
+        <h2 style="color: var(--primary-dark); margin-bottom: 20px; font-size: 22px;" data-bn="প্রশাসনিক দায়িত্ব ও বিভাগ" data-en="Administrative Responsibilities">প্রশাসনিক দায়িত্ব ও বিভাগ</h2>
+        <section class="admin-grid animated-slide-up delay-1">
+            <div class="admin-card">
+                <div class="admin-icon"><i class="fa-solid fa-school"></i></div>
+                <h3 data-bn="প্রতিষ্ঠান পরিচালনা" data-en="Institution Management">প্রতিষ্ঠান পরিচালনা</h3>
+                <p data-bn="প্রতিষ্ঠানের সামগ্রিক কার্যক্রম পরিচালনা, পরিকল্পনা ও তদারকি করা হয়।" data-en="Overall activities, planning, and monitoring of the institution are managed.">প্রতিষ্ঠানের সামগ্রিক কার্যক্রম পরিচালনা, পরিকল্পনা ও তদারকি করা হয়।</p>
+            </div>
+            <div class="admin-card">
+                <div class="admin-icon"><i class="fa-solid fa-book-open"></i></div>
+                <h3 data-bn="একাডেমিক ব্যবস্থাপনা" data-en="Academic Management">একাডেমিক ব্যবস্থাপনা</h3>
+                <p data-bn="পাঠদান, শিক্ষার পরিবেশ এবং একাডেমিক কার্যক্রমের সমন্বয় করা হয়।" data-en="Teaching, educational environment, and academic activities are coordinated.">পাঠদান, শিক্ষার পরিবেশ এবং একাডেমিক কার্যক্রমের সমন্বয় করা হয়।</p>
+            </div>
+            <div class="admin-card">
+                <div class="admin-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                <h3 data-bn="শিক্ষক ব্যবস্থাপনা" data-en="Teacher Management">শিক্ষক ব্যবস্থাপনা</h3>
+                <p data-bn="শিক্ষকমণ্ডলীর দায়িত্ব বণ্টন ও শিক্ষা কার্যক্রমে সহযোগিতা করা হয়।" data-en="Distribution of responsibilities to teachers and assistance in educational activities.">শিক্ষকমণ্ডলীর দায়িত্ব বণ্টন ও শিক্ষা কার্যক্রমে সহযোগিতা করা হয়।</p>
+            </div>
+            <div class="admin-card">
+                <div class="admin-icon"><i class="fa-solid fa-folder-open"></i></div>
+                <h3 data-bn="অফিস ও নথিপত্র" data-en="Office & Documents">অফিস ও নথিপত্র</h3>
+                <p data-bn="শিক্ষার্থী সংক্রান্ত তথ্য, নথিপত্র ও দাপ্তরিক কার্যক্রম পরিচালনা করা হয়।" data-en="Student-related information, documents, and official activities are managed.">শিক্ষার্থী সংক্রান্ত তথ্য, নথিপত্র ও দাপ্তরিক কার্যক্রম পরিচালনা করা হয়।</p>
+            </div>
+        </section>
+
+        <h2 style="color: var(--primary-dark); margin-bottom: 20px; font-size: 22px; text-align:center;" data-bn="প্রশাসনিক কাঠামো" data-en="Administrative Structure">প্রশাসনিক কাঠামো</h2>
+        <section class="structure-container animated-fade-in delay-2" style="background:#fff; border-radius:12px; padding:40px 20px; box-shadow:var(--shadow-sm); text-align:center; margin-bottom:30px;">
+            <div class="structure-box">
+                <span data-bn="প্রতিষ্ঠাতা ও পরিচালক" data-en="Founder & Director">প্রতিষ্ঠাতা ও পরিচালক</span>
+                <span data-bn="মোছাঃ শায়লা নাজনীন" data-en="Mosammat Shaila Nazneen" style="color: var(--primary-dark); font-weight: bold;">মোছাঃ শায়লা নাজনীন</span>
+            </div>
+            <i class="fa-solid fa-arrow-down-long structure-arrow"></i>
+            <div class="structure-box" data-bn="একাডেমিক ব্যবস্থাপনা" data-en="Academic Management">একাডেমিক ব্যবস্থাপনা</div>
+            <i class="fa-solid fa-arrow-down-long structure-arrow"></i>
+            <div class="structure-box" data-bn="শিক্ষকমণ্ডলী" data-en="Teachers">শিক্ষকমণ্ডলী</div>
+            <i class="fa-solid fa-arrow-down-long structure-arrow"></i>
+            <div class="structure-box" data-bn="শিক্ষার্থী ও শিক্ষা কার্যক্রম" data-en="Students & Educational Activities">শিক্ষার্থী ও শিক্ষা কার্যক্রম</div>
+        </section>
+
+        <section class="note-box animated-fade-in delay-2">
+            <strong data-bn="বিশেষ দ্রষ্টব্য:" data-en="Special Note:">বিশেষ দ্রষ্টব্য:</strong> <span data-bn="প্রশাসনিক দায়িত্বপ্রাপ্ত অন্যান্য ব্যক্তিদের নাম, ছবি ও পদবি একাডেমি কর্তৃপক্ষের তথ্য অনুযায়ী পরবর্তীতে এখানে যুক্ত করা হবে।" data-en="Names, photos, and designations of other administrative personnel will be added here later according to the academy authority's information.">প্রশাসনিক দায়িত্বপ্রাপ্ত অন্যান্য ব্যক্তিদের নাম, ছবি ও পদবি একাডেমি কর্তৃপক্ষের তথ্য অনুযায়ী পরবর্তীতে এখানে যুক্ত করা হবে।</span>
+        </section>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="site-footer animated-fade-in">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-bn="দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams Nooraniya Model Academy">দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</h3>
+                    <p data-bn="কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।" data-en="Kutirchar Purbo Para, Kamarkhanda, Sirajganj.">কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।</p>
+                    <p data-bn="প্রতিষ্ঠিত: ২০২৫" data-en="Established: 2025">প্রতিষ্ঠিত: ২০২৫</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-bn="গুরুত্বপূর্ণ লিংক" data-en="Important Links">গুরুত্বপূর্ণ লিংক</h4>
+                    <ul>
+                        <li><a href="about" data-bn="আমাদের সম্পর্কে" data-en="About Us">আমাদের সম্পর্কে</a></li>
+                        <li><a href="admission" data-bn="ভর্তি তথ্য" data-en="Admission Info">ভর্তি তথ্য</a></li>
+                        <li><a href="results" data-bn="পরীক্ষার ফলাফল" data-en="Exam Results">পরীক্ষার ফলাফল</a></li>
+                        <li><a href="contact" data-bn="যোগাযোগ করুন" data-en="Contact Us">যোগাযোগ করুন</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</h4>
+                    <p><i class="fa-solid fa-phone"></i> <span data-bn="মোবাইল: (শীঘ্রই যুক্ত হবে)" data-en="Mobile: (Coming soon)">মোবাইল: (শীঘ্রই যুক্ত হবে)</span></p>
+                    <p><i class="fa-solid fa-envelope"></i> <span data-bn="ইমেইল: (শীঘ্রই যুক্ত হবে)" data-en="Email: (Coming soon)">ইমেইল: (শীঘ্রই যুক্ত হবে)</span></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-bn="&copy; ২০২৫ দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী। সর্বস্বত্ব সংরক্ষিত।" data-en="&copy; 2025 Dawarus Shams Nooraniya Model Academy. All rights reserved.">&copy; ২০২৫ দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী। সর্বস্বত্ব সংরক্ষিত।</p>
+            </div>
+        </footer>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/language.js"></script>
+</body>
+</html>

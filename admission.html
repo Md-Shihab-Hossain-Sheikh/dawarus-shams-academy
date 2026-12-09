@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-bn="ভর্তি | দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Admission | Dawarus Shams Nooraniya Model Academy">ভর্তি | দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg?v=1.0">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .form-wrapper { background: #fff; border-radius: 12px; padding: 35px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); margin-bottom: 30px; border-top: 5px solid var(--primary-light); }
+        
+        .admission-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group.full-width { grid-column: 1 / -1; }
+        .form-group label { font-size: 14.5px; font-weight: 600; color: #334155; }
+        .form-group input, .form-group select { width: 100%; padding: 14px 15px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14.5px; font-family: inherit; background: #f8fafc; transition: all 0.3s ease; }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: #3b82f6; background: #fff; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+        
+        /* সেকশন হেডিং (আইকনসহ) */
+        .form-section-title { 
+            grid-column: 1 / -1; 
+            font-size: 18px; 
+            color: var(--primary-dark); 
+            font-weight: 700; 
+            border-bottom: 2px solid #e2e8f0; 
+            padding-bottom: 10px; 
+            margin-top: 20px; 
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ফাইল আপলোড স্টাইল */
+        .file-upload-box { border: 2px dashed #3b82f6; padding: 25px; text-align: center; border-radius: 10px; background: #eff6ff; cursor: pointer; transition: all 0.3s ease; }
+        .file-upload-box:hover { background: #dbeafe; border-color: #2563eb; }
+        .file-upload-box i { font-size: 35px; color: #3b82f6; margin-bottom: 10px; }
+        
+        /* প্রফেশনাল পেমেন্ট সেকশন */
+        .payment-card { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 10px; padding: 20px; margin-top: 10px; transition: all 0.3s ease; cursor: pointer; display: flex; align-items: center; justify-content: space-between; }
+        .payment-card:hover, .payment-card.active { border-color: #3b82f6; background: #eff6ff; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15); }
+        .payment-card input[type="radio"] { width: 20px; height: 20px; accent-color: #3b82f6; cursor: pointer; }
+        .payment-info { display: flex; align-items: center; gap: 15px; flex: 1; margin-left: 15px; }
+        
+        /* 🌟 Lottie Animation Container (বিকাশ লোগো) 🌟 */
+        .bkash-lottie-logo {
+            width: 60px;
+            height: 60px;
+            flex-shrink: 0;
+            margin-right: 5px;
+        }
+
+        .payment-text h4 { margin: 0; color: #1e293b; font-size: 16px; }
+        .payment-text p { margin: 0; color: #64748b; font-size: 13px; }
+
+        .success-message { display: none; background: #dcfce7; color: #166534; padding: 20px; border-radius: 8px; text-align: center; font-weight: 600; margin-top: 20px; border: 1px solid #bbf7d0; font-size: 16px; }
+        
+        .checkbox-group { display: flex; align-items: center; gap: 10px; background: #eff6ff; padding: 15px; border-radius: 8px; border: 1px solid #bfdbfe; cursor: pointer; margin-bottom: 10px; }
+        .checkbox-group input { width: 18px; height: 18px; accent-color: #3b82f6; cursor: pointer; }
+        
+        /* Address Sections Grid Fix */
+        .address-fields-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; grid-column: 1 / -1; }
+        
+        /* 🌟 CAPTCHA CSS 🌟 */
+        .captcha-box { display: flex; align-items: center; gap: 15px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 15px; flex-wrap: wrap; }
+        .captcha-question { font-weight: 700; font-size: 18px; color: var(--primary-dark); user-select: none; background: #e2e8f0; padding: 8px 15px; border-radius: 6px; letter-spacing: 1px; }
+        .captcha-refresh { background: none; border: none; color: #3b82f6; cursor: pointer; font-size: 18px; transition: transform 0.3s ease; }
+        .captcha-refresh:hover { transform: rotate(180deg); }
+        
+        @media (max-width: 768px) {
+            .admission-form { grid-template-columns: 1fr; }
+            .form-group.full-width { grid-column: auto; }
+            .address-fields-grid { grid-template-columns: 1fr; }
+            .form-wrapper { padding: 20px; }
+            .captcha-box { flex-direction: column; align-items: flex-start; }
+            .captcha-box input { width: 100%; max-width: 100% !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="assets/images/logo.svg" alt="Logo" class="site-logo" onerror="this.style.display='none'">
+            <h2 data-bn="দাউয়ারুস শাম্স<br>নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams<br>Nooraniya Model Academy">দাউয়ারুস শাম্স<br>নূরানীয়া মডেল একাডেমী</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index"><i class="fa-solid fa-house"></i> <span data-bn="হোম" data-en="Home">হোম</span></a></li>
+            <li><a href="about"><i class="fa-solid fa-circle-info"></i> <span data-bn="পরিচিতি" data-en="About">পরিচিতি</span></a></li>
+            <li><a href="administration"><i class="fa-solid fa-building"></i> <span data-bn="প্রশাসন" data-en="Administration">প্রশাসন</span></a></li>
+            <li><a href="academic"><i class="fa-solid fa-book"></i> <span data-bn="একাডেমিক" data-en="Academic">একাডেমিক</span></a></li>
+            <li><a href="class-routine"><i class="fa-solid fa-clock"></i> <span data-bn="ক্লাস রুটিন" data-en="Class Routine">ক্লাস রুটিন</span></a></li>
+            <li><a href="teachers"><i class="fa-solid fa-chalkboard-user"></i> <span data-bn="শিক্ষকবৃন্দ" data-en="Teachers">শিক্ষকবৃন্দ</span></a></li>
+            <li><a href="students"><i class="fa-solid fa-user-graduate"></i> <span data-bn="শিক্ষার্থী" data-en="Students">শিক্ষার্থী</span></a></li>
+            <li><a href="results"><i class="fa-solid fa-chart-simple"></i> <span data-bn="ফলাফল" data-en="Results">ফলাফল</span></a></li>
+            <li><a href="admission" class="active"><i class="fa-solid fa-file-signature"></i> <span data-bn="ভর্তি" data-en="Admission">ভর্তি</span></a></li>
+            <li><a href="notices"><i class="fa-solid fa-bullhorn"></i> <span data-bn="নোটিশ" data-en="Notices">নোটিশ</span></a></li>
+            <li><a href="gallery"><i class="fa-solid fa-images"></i> <span data-bn="গ্যালারি" data-en="Gallery">গ্যালারি</span></a></li>
+            <li><a href="contact"><i class="fa-solid fa-phone"></i> <span data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</span></a></li>
+        </ul>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+                <h1 data-bn="ভর্তি কার্যক্রম" data-en="Admission">ভর্তি কার্যক্রম</h1>
+            </div>
+            <div class="header-right">
+                <div class="language-switcher">
+                    <button class="lang-btn active" data-lang="bn">বাংলা</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <span class="admin-name" data-bn="দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams Nooraniya Model Academy">দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</span> 
+            </div>
+        </header>
+
+        <section class="hero-banner animated-fade-in">
+            <div class="hero-content">
+                <h2 data-bn="ভর্তি কার্যক্রম" data-en="Admission">ভর্তি কার্যক্রম</h2>
+                <p data-bn="ডাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমীতে আপনাকে স্বাগতম। নতুন শিক্ষাবর্ষের ভর্তি কার্যক্রম চলছে।" data-en="Welcome to Dawarus Shams Nooraniya Model Academy. Admission for the new academic year is ongoing.">ডাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমীতে আপনাকে স্বাগতম। নতুন শিক্ষাবর্ষের ভর্তি কার্যক্রম চলছে।</p>
+            </div>
+        </section>
+
+        <section class="form-wrapper animated-slide-up delay-1">
+            <h2 style="color: var(--primary-dark); margin-bottom: 25px; text-align: center; font-size: 24px;" data-bn="ভর্তির আবেদন ফরম" data-en="Admission Application Form">ভর্তির আবেদন ফরম</h2>
+            
+            <form id="admissionForm" class="admission-form" method="POST" action="https://sheetdb.io/api/v1/ma03efqufq6hp">
+                
+                <!-- ================= STUDENT INFO ================= -->
+                <div class="form-section-title"><i class="fa-solid fa-user-graduate text-primary"></i> শিক্ষার্থীর তথ্য (Student Info)</div>
+
+                <div class="form-group full-width">
+                    <label data-bn="শিক্ষার্থীর ছবি (পাসপোর্ট সাইজ, নীল ব্যাকগ্রাউন্ড) *" data-en="Student Photo (Passport Size, Blue Background) *">শিক্ষার্থীর ছবি (পাসপোর্ট সাইজ, নীল ব্যাকগ্রাউন্ড) *</label>
+                    <div class="file-upload-box" onclick="document.getElementById('studentPhoto').click()">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <p style="font-weight: 600; color: #3b82f6;" data-bn="ছবি আপলোড করতে ক্লিক করুন (সর্বোচ্চ ১ মেগাবাইট)" data-en="Click to upload photo (Max 1MB)">ছবি আপলোড করতে ক্লিক করুন (সর্বোচ্চ ১ মেগাবাইট)</p>
+                        <input type="file" id="studentPhoto" name="data[StudentPhoto]" accept="image/jpeg, image/png" style="display: none;" required onchange="validatePhoto(this)">
+                    </div>
+                    <p id="photoName" style="font-size: 13px; color: #10b981; margin-top: 5px; font-weight: 600;"></p>
+                </div>
+
+                <div class="form-group">
+                    <label data-bn="শিক্ষার্থীর নাম *" data-en="Student Name *">শিক্ষার্থীর নাম *</label>
+                    <input type="text" name="data[StudentName]" placeholder="শিক্ষার্থীর নাম লিখুন" required>
+                </div>
+
+                <div class="form-group">
+                    <label data-bn="শ্রেণি *" data-en="Class *">শ্রেণি *</label>
+                    <select name="data[Class]" required>
+                        <option value="">শ্রেণি নির্বাচন করুন</option>
+                        <option value="Nursery">শিশু শ্রেণি</option>
+                        <option value="Class One">প্রথম শ্রেণি</option>
+                        <option value="Class Two">দ্বিতীয় শ্রেণি</option>
+                        <option value="Class Three">তৃতীয় শ্রেণি</option>
+                        <option value="Class Four">চতুর্থ শ্রেণি</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label data-bn="শিক্ষার্থীর জন্ম নিবন্ধন নম্বর *" data-en="Student Birth Reg. Number *">শিক্ষার্থীর জন্ম নিবন্ধন নম্বর *</label>
+                    <input type="text" name="data[BirthReg]" placeholder="১৭ ডিজিটের জন্ম নিবন্ধন নম্বর" required>
+                </div>
+
+                <div class="form-group">
+                    <label data-bn="পূর্ববর্তী শিক্ষাপ্রতিষ্ঠান (যদি থাকে)" data-en="Previous School (if any)">পূর্ববর্তী শিক্ষাপ্রতিষ্ঠান (যদি থাকে)</label>
+                    <input type="text" name="data[PreviousSchool]" placeholder="প্রতিষ্ঠানের নাম লিখুন">
+                </div>
+
+                <!-- ================= PARENTS INFO ================= -->
+                <div class="form-section-title"><i class="fa-solid fa-people-group text-primary"></i> পিতা-মাতার তথ্য (Parents Info)</div>
+
+                <div class="form-group">
+                    <label data-bn="পিতার নাম *" data-en="Father's Name *">পিতার নাম *</label>
+                    <input type="text" name="data[FatherName]" placeholder="পিতার নাম লিখুন" required>
+                </div>
+
+                <div class="form-group">
+                    <label data-bn="মাতার নাম *" data-en="Mother's Name *">মাতার নাম *</label>
+                    <input type="text" name="data[MotherName]" placeholder="মাতার নাম লিখুন" required>
+                </div>
+
+                <!-- Toggle for Common Contact -->
+                <div class="form-group full-width">
+                    <label class="checkbox-group">
+                        <input type="checkbox" id="parentsInfoSame" checked onchange="toggleParentContact()">
+                        <span data-bn="পিতা ও মাতার মোবাইল নম্বর এবং ঠিকানা একই" data-en="Father and Mother have the same Mobile Number and Address">পিতা ও মাতার মোবাইল নম্বর এবং ঠিকানা একই</span>
+                    </label>
+                </div>
+
+                <!-- Common Contact Fields (If Checked) -->
+                <div id="commonParentFields" class="address-fields-grid" style="display: grid;">
+                    <div class="form-group">
+                        <label data-bn="মোবাইল নম্বর *" data-en="Mobile Number *">মোবাইল নম্বর *</label>
+                        <input type="tel" name="data[CommonMobile]" id="commonMobile" placeholder="মোবাইল নম্বর লিখুন" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-bn="হোয়াটসঅ্যাপ নম্বর (ঐচ্ছিক)" data-en="WhatsApp Number (Optional)">হোয়াটসঅ্যাপ নম্বর (ঐচ্ছিক)</label>
+                        <input type="tel" name="data[CommonWhatsApp]" placeholder="হোয়াটসঅ্যাপ নম্বর লিখুন">
+                    </div>
+                </div>
+
+                <!-- Separate Contact Fields (If Unchecked) -->
+                <div id="separateParentFields" class="address-fields-grid" style="display: none;">
+                    <div class="form-group">
+                        <label data-bn="পিতার মোবাইল নম্বর *" data-en="Father's Mobile Number *">পিতার মোবাইল নম্বর *</label>
+                        <input type="tel" name="data[FatherMobile]" id="fatherMobile" placeholder="পিতার মোবাইল নম্বর">
+                    </div>
+                    <div class="form-group">
+                        <label data-bn="মাতার মোবাইল নম্বর *" data-en="Mother's Mobile Number *">মাতার মোবাইল নম্বর *</label>
+                        <input type="tel" name="data[MotherMobile]" id="motherMobile" placeholder="মাতার মোবাইল নম্বর">
+                    </div>
+                </div>
+
+                <!-- ================= GUARDIAN INFO ================= -->
+                <div class="form-section-title"><i class="fa-solid fa-user-shield text-primary"></i> অভিভাবকের তথ্য (Guardian Info)</div>
+
+                <div class="form-group">
+                    <label data-bn="স্থানীয় অভিভাবকের নাম *" data-en="Local Guardian's Name *">স্থানীয় অভিভাবকের নাম *</label>
+                    <input type="text" name="data[GuardianName]" placeholder="অভিভাবকের নাম লিখুন" required>
+                </div>
+
+                <div class="form-group">
+                    <label data-bn="শিক্ষার্থীর সাথে সম্পর্ক *" data-en="Relation with Student *">শিক্ষার্থীর সাথে সম্পর্ক *</label>
+                    <select name="data[GuardianRelation]" required>
+                        <option value="">নির্বাচন করুন</option>
+                        <option value="পিতা">পিতা</option>
+                        <option value="মাতা">মাতা</option>
+                        <option value="ভাই">ভাই</option>
+                        <option value="বোন">বোন</option>
+                        <option value="চাচা">চাচা</option>
+                        <option value="মামা">মামা</option>
+                        <option value="অন্যান্য">অন্যান্য</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label data-bn="অভিভাবকের মোবাইল নম্বর *" data-en="Guardian's Mobile Number *">অভিভাবকের মোবাইল নম্বর *</label>
+                    <input type="tel" name="data[GuardianMobile]" placeholder="অভিভাবকের মোবাইল নম্বর" required>
+                </div>
+
+                <!-- ================= PRESENT ADDRESS ================= -->
+                <div class="form-section-title"><i class="fa-solid fa-location-dot text-primary"></i> বর্তমান ঠিকানা (Present Address)</div>
+
+                <div class="form-group">
+                    <label data-bn="গ্রাম/এলাকা *" data-en="Village/Area *">গ্রাম/এলাকা *</label>
+                    <input type="text" name="data[PreVillage]" placeholder="গ্রাম বা এলাকার নাম" required>
+                </div>
+
+                <div class="form-group">
+                    <label data-bn="ডাকঘর *" data-en="Post Office *">ডাকঘর *</label>
+                    <input type="text" name="data[PrePostOffice]" placeholder="ডাকঘরের নাম" required>
+                </div>
+
+                <div class="form-group">
+                    <label data-bn="থানা/উপজেলা *" data-en="Police Station/Upazila *">থানা/উপজেলা *</label>
+                    <input type="text" name="data[PreUpazila]" placeholder="থানা বা উপজেলার নাম" required>
+                </div>
+
+                <div class="form-group">
+                    <label data-bn="জেলা/শহর *" data-en="District/City *">জেলা/শহর *</label>
+                    <input type="text" name="data[PreDistrict]" placeholder="জেলা বা শহরের নাম" required>
+                </div>
+
+                <div class="form-group">
+                    <label data-bn="পোস্ট কোড *" data-en="Postal Code *">পোস্ট কোড *</label>
+                    <input type="text" name="data[PrePostalCode]" placeholder="৪ ডিজিটের পোস্ট কোড" required>
+                </div>
+
+                <!-- Permanent Address Checkbox -->
+                <div class="form-group full-width">
+                    <label class="checkbox-group">
+                        <input type="checkbox" id="permanentAddrSame" checked onchange="togglePermanentAddress()">
+                        <span data-bn="স্থায়ী ঠিকানা বর্তমান ঠিকানার মতোই" data-en="Permanent address is same as Present address">স্থায়ী ঠিকানা বর্তমান ঠিকানার মতোই</span>
+                    </label>
+                </div>
+
+                <!-- ================= PERMANENT ADDRESS ================= -->
+                <div id="permanentAddressFields" class="address-fields-grid" style="display: none;">
+                    <div class="form-section-title" style="margin-top: 0; border: none; margin-bottom: 0;"><i class="fa-solid fa-map-location-dot text-primary"></i> স্থায়ী ঠিকানা (Permanent Address)</div>
+                    <div class="form-group">
+                        <label data-bn="গ্রাম/এলাকা *" data-en="Village/Area *">গ্রাম/এলাকা *</label>
+                        <input type="text" name="data[PerVillage]" placeholder="গ্রাম বা এলাকার নাম">
+                    </div>
+                    <div class="form-group">
+                        <label data-bn="ডাকঘর *" data-en="Post Office *">ডাকঘর *</label>
+                        <input type="text" name="data[PerPostOffice]" placeholder="ডাকঘরের নাম">
+                    </div>
+                    <div class="form-group">
+                        <label data-bn="থানা/উপজেলা *" data-en="Police Station/Upazila *">থানা/উপজেলা *</label>
+                        <input type="text" name="data[PerUpazila]" placeholder="থানা বা উপজেলার নাম">
+                    </div>
+                    <div class="form-group">
+                        <label data-bn="জেলা/শহর *" data-en="District/City *">জেলা/শহর *</label>
+                        <input type="text" name="data[PerDistrict]" placeholder="জেলা বা শহরের নাম">
+                    </div>
+                    <div class="form-group">
+                        <label data-bn="পোস্ট কোড *" data-en="Postal Code *">পোস্ট কোড *</label>
+                        <input type="text" name="data[PerPostalCode]" placeholder="৪ ডিজিটের পোস্ট কোড">
+                    </div>
+                </div>
+
+                <!-- ================= PAYMENT ================= -->
+                <div class="form-section-title"><i class="fa-solid fa-credit-card text-primary"></i> পেমেন্ট তথ্য (Payment Info)</div>
+                <div class="form-group full-width">
+                    <label data-bn="আবেদন ফি (১০০ টাকা) *" data-en="Application Fee (100 BDT) *">আবেদন ফি (১০০ টাকা) *</label>
+                    <p style="font-size: 13.5px; color: #64748b; margin-bottom: 10px;">বিকাশ পার্সোনাল নম্বরে (017XXXXXXXX) Send Money করে নিচে TrxID দিন।</p>
+                    
+                    <!-- 🌟 Lottie Animation Container (বিকাশ লোগো) 🌟 -->
+                    <label class="payment-card active" id="bkashCard">
+                        <input type="radio" name="data[PaymentMethod]" value="bKash" checked required onchange="updatePaymentUI(this)">
+                        <div class="payment-info">
+                            <div id="bkashAnim" class="bkash-lottie-logo"></div>
+                            <div class="payment-text">
+                                <h4 data-bn="বিকাশ (bKash)" data-en="bKash">বিকাশ (bKash)</h4>
+                                <p data-bn="সেন্ড মানি (Send Money)" data-en="Send Money">সেন্ড মানি (Send Money)</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-circle-check" style="color: #3b82f6; font-size: 20px;"></i>
+                    </label>
+                    
+                    <input type="text" name="data[TransactionID]" placeholder="বিকাশ ট্রানজেকশন আইডি (TrxID) দিন" style="margin-top: 15px; width: 100%; padding: 14px 15px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 14.5px;" required>
+                </div>
+
+                <!-- ================= CAPTCHA ================= -->
+                <div class="form-group full-width">
+                    <label data-bn="মানব যাচাইকরণ (ক্যাপচা) *" data-en="Human Verification (Captcha) *">মানব যাচাইকরণ (ক্যাপচা) *</label>
+                    <div class="captcha-box">
+                        <span id="captchaQuestion" class="captcha-question">লোড হচ্ছে...</span>
+                        <button type="button" class="captcha-refresh" onclick="generateCaptcha()" title="প্রশ্ন পরিবর্তন করুন">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </button>
+                        <input type="number" id="captchaAnswer" placeholder="এখানে উত্তর লিখুন" style="flex: 1; max-width: 200px; padding: 10px 15px; margin-left: auto;" required>
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <button type="submit" class="btn btn-primary" id="submitBtn" style="width: 100%; border: none; cursor: pointer; padding: 16px; font-size: 16px; margin-top: 10px;">
+                        <i class="fa-solid fa-paper-plane"></i> <span data-bn="আবেদন জমা দিন" data-en="Submit Application">আবেদন জমা দিন</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Success Message -->
+            <div id="successMessage" class="success-message">
+                <i class="fa-solid fa-circle-check" style="font-size: 24px; margin-bottom: 10px;"></i><br>
+                <span data-bn="ধন্যবাদ! আপনার আবেদনটি সফলভাবে জমা হয়েছে। আমরা শীঘ্রই আপনার সাথে যোগাযোগ করব।" data-en="Thank you! Your application has been submitted successfully. We will contact you soon.">ধন্যবাদ! আপনার আবেদনটি সফলভাবে জমা হয়েছে। আমরা শীঘ্রই আপনার সাথে যোগাযোগ করব।</span>
+            </div>
+        </section>
+
+        <footer class="site-footer animated-fade-in">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-bn="দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams Nooraniya Model Academy">দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</h3>
+                    <p data-bn="কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।" data-en="Kutirchar Purbo Para, Kamarkhanda, Sirajganj.">কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/language.js"></script>
+    
+    <!-- Lottie Player CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // 🌟 Captcha Logic 🌟
+        let correctCaptchaAnswer = 0;
+
+        function generateCaptcha() {
+            const num1 = Math.floor(Math.random() * 10) + 1; // 1-10
+            const num2 = Math.floor(Math.random() * 10) + 1; // 1-10
+            const operators = ['+', '-'];
+            const operator = operators[Math.floor(Math.random() * operators.length)];
+            
+            let questionText = "";
+            
+            if (operator === '+') {
+                correctCaptchaAnswer = num1 + num2;
+                questionText = `${num1} + ${num2} = ?`;
+            } else {
+                // বিয়োগের ক্ষেত্রে ঋণাত্মক (Negative) সংখ্যা এড়াতে বড় সংখ্যা আগে বসানো হচ্ছে
+                if (num1 >= num2) {
+                    correctCaptchaAnswer = num1 - num2;
+                    questionText = `${num1} - ${num2} = ?`;
+                } else {
+                    correctCaptchaAnswer = num2 - num1;
+                    questionText = `${num2} - ${num1} = ?`;
+                }
+            }
+            
+            document.getElementById('captchaQuestion').innerText = questionText;
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            // পেজ লোড হলে প্রথম ক্যাপচা তৈরি হবে
+            generateCaptcha();
+
+            // বিকাশ অ্যানিমেশন লোড করা
+            var bkashAnimation = lottie.loadAnimation({
+                container: document.getElementById('bkashAnim'),
+                renderer: 'svg',
+                loop: true,
+                autoplay: true,
+                path: 'assets/bkash-logo.json' // আপনার JSON ফাইলের সঠিক পাথ
+            });
+        });
+
+        // ছবির সাইজ ভ্যালিডেশন
+        function validatePhoto(input) {
+            if (input.files && input.files[0]) {
+                const fileSize = input.files[0].size / 1024 / 1024; 
+                if (fileSize > 1) {
+                    alert("দুঃখিত! ছবির সাইজ ১ মেগাবাইটের বেশি হতে পারবে না। দয়া করে ছোট সাইজের ছবি আপলোড করুন।");
+                    input.value = ""; 
+                    document.getElementById('photoName').innerText = "";
+                    return;
+                }
+                document.getElementById('photoName').innerText = "সিলেক্ট করা হয়েছে: " + input.files[0].name;
+            }
+        }
+
+        // পেমেন্ট কার্ড UI আপডেট
+        function updatePaymentUI(radio) {
+            document.querySelectorAll('.payment-card').forEach(card => card.classList.remove('active'));
+            radio.closest('.payment-card').classList.add('active');
+        }
+
+        // পিতা-মাতার তথ্য টগল লজিক
+        const parentsInfoSame = document.getElementById('parentsInfoSame');
+        const commonParentFields = document.getElementById('commonParentFields');
+        const separateParentFields = document.getElementById('separateParentFields');
+        
+        function toggleParentContact() {
+            if (parentsInfoSame.checked) {
+                commonParentFields.style.display = 'grid';
+                separateParentFields.style.display = 'none';
+                document.getElementById('commonMobile').setAttribute('required', 'required');
+                document.getElementById('fatherMobile').removeAttribute('required');
+                document.getElementById('motherMobile').removeAttribute('required');
+            } else {
+                commonParentFields.style.display = 'none';
+                separateParentFields.style.display = 'grid';
+                document.getElementById('commonMobile').removeAttribute('required');
+                document.getElementById('fatherMobile').setAttribute('required', 'required');
+                document.getElementById('motherMobile').setAttribute('required', 'required');
+            }
+        }
+
+        // স্থায়ী ঠিকানা টগল লজিক
+        const permanentAddrSame = document.getElementById('permanentAddrSame');
+        const permanentAddressFields = document.getElementById('permanentAddressFields');
+        
+        function togglePermanentAddress() {
+            if (permanentAddrSame.checked) {
+                permanentAddressFields.style.display = 'none';
+                permanentAddressFields.querySelectorAll('input').forEach(input => {
+                    input.value = '';
+                    input.removeAttribute('required');
+                });
+            } else {
+                permanentAddressFields.style.display = 'grid';
+                permanentAddressFields.querySelectorAll('input').forEach(input => {
+                    input.setAttribute('required', 'required');
+                });
+            }
+        }
+
+        // ফর্ম সাবমিশন
+        document.getElementById('admissionForm').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+
+            // 🌟 ক্যাপচা চেক 🌟
+            const userCaptchaAnswer = parseInt(document.getElementById('captchaAnswer').value);
+            if (userCaptchaAnswer !== correctCaptchaAnswer) {
+                alert("দুঃখিত! আপনার দেওয়া ক্যাপচার (গাণিতিক) উত্তরটি সঠিক নয়। দয়া করে আবার চেষ্টা করুন।");
+                generateCaptcha(); // নতুন প্রশ্ন
+                document.getElementById('captchaAnswer').value = ''; // ইনপুট খালি করা
+                return; // ফর্ম সাবমিট হওয়া বন্ধ করে দিবে
+            }
+
+            const form = this;
+            const submitBtn = document.getElementById('submitBtn');
+            const originalBtnHTML = submitBtn.innerHTML;
+            const successMessage = document.getElementById('successMessage');
+
+            // পিতা-মাতার নম্বর কপি করা (যদি একই থাকে)
+            if (parentsInfoSame.checked) {
+                document.getElementsByName('data[FatherMobile]')[0].value = document.getElementById('commonMobile').value;
+                document.getElementsByName('data[MotherMobile]')[0].value = document.getElementById('commonMobile').value;
+                document.getElementsByName('data[CommonWhatsApp]')[0].value = document.getElementsByName('data[CommonWhatsApp]')[0].value || '';
+            }
+
+            // স্থায়ী ঠিকানা কপি করা
+            if (permanentAddrSame.checked) {
+                document.getElementsByName('data[PerVillage]')[0].value = document.getElementsByName('data[PreVillage]')[0].value;
+                document.getElementsByName('data[PerPostOffice]')[0].value = document.getElementsByName('data[PrePostOffice]')[0].value;
+                document.getElementsByName('data[PerUpazila]')[0].value = document.getElementsByName('data[PreUpazila]')[0].value;
+                document.getElementsByName('data[PerDistrict]')[0].value = document.getElementsByName('data[PreDistrict]')[0].value;
+                document.getElementsByName('data[PerPostalCode]')[0].value = document.getElementsByName('data[PrePostalCode]')[0].value;
+            }
+
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> জমা হচ্ছে...';
+            submitBtn.disabled = true;
+
+            const formData = new FormData(form);
+
+            fetch(form.action, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                if(response.ok) return response.json();
+                throw new Error('Network response was not ok.');
+            })
+            .then(data => {
+                successMessage.style.display = 'block';
+                successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                form.reset(); 
+                document.getElementById('photoName').innerText = "";
+                
+                // ফর্ম রিসেটের পর ডিফল্ট ভিউ সেট করা
+                permanentAddressFields.style.display = 'none';
+                permanentAddrSame.checked = true;
+                commonParentFields.style.display = 'grid';
+                separateParentFields.style.display = 'none';
+                parentsInfoSame.checked = true;
+                toggleParentContact();
+                
+                // 🌟 ফর্ম সাবমিটের পর ক্যাপচা রিসেট 🌟
+                generateCaptcha();
+
+                submitBtn.innerHTML = originalBtnHTML;
+                submitBtn.disabled = false;
+            })
+            .catch(error => {
+                alert("দুঃখিত! আপনার আবেদন জমা করা সম্ভব হয়নি। ইন্টারনেট চেক করুন।");
+                submitBtn.innerHTML = originalBtnHTML;
+                submitBtn.disabled = false;
+            });
+        });
+    </script>
+</body>
+</html>

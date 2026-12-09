@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-bn="পেজটি খুঁজে পাওয়া যায়নি | দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Page Not Found | Dawarus Shams Nooraniya Model Academy">পেজটি খুঁজে পাওয়া যায়নি | দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg?v=1.0">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .error-container { display: flex; align-items: center; justify-content: center; min-height: 60vh; padding: 20px; }
+        .error-card { background: #fff; padding: 50px 30px; border-radius: 16px; box-shadow: var(--shadow-lg); text-align: center; max-width: 600px; width: 100%; border-top: 6px solid var(--primary-light); position: relative; overflow: hidden; }
+        .error-card::before { content: ''; position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: #e8f6ef; border-radius: 50%; z-index: 0; }
+        .error-content { position: relative; z-index: 1; }
+        .error-code { font-size: 100px; font-weight: 800; color: var(--primary-light); line-height: 1; margin-bottom: 15px; text-shadow: 0 0 20px rgba(7, 132, 92, 0.4); animation: float 3s ease-in-out infinite; }
+        .error-icon { font-size: 50px; color: var(--accent-gold); margin-bottom: 20px; }
+        .error-card h2 { color: var(--primary-dark); font-size: 26px; margin-bottom: 15px; }
+        .error-card p { color: var(--text-muted); font-size: 15.5px; line-height: 1.8; margin-bottom: 30px; }
+        .home-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--primary-light); color: #fff; padding: 14px 30px; border-radius: 8px; font-size: 16px; font-weight: 600; transition: var(--transition); border: none; cursor: pointer; text-decoration: none; }
+        .home-btn:hover { background: var(--primary-dark); transform: translateY(-3px); box-shadow: 0 0 15px rgba(7, 132, 92, 0.5); }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+    </style>
+</head>
+<body>
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <!-- logo.svg আপডেট করা হয়েছে -->
+            <img src="assets/images/logo.svg" alt="Logo" class="site-logo" onerror="this.style.display='none'">
+            <h2 data-bn="দাউয়ারুস শাম্স<br>নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams<br>Nooraniya Model Academy">দাউয়ারুস শাম্স<br>নূরানীয়া মডেল একাডেমী</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index"><i class="fa-solid fa-house"></i> <span data-bn="হোম" data-en="Home">হোম</span></a></li>
+            <li><a href="about"><i class="fa-solid fa-circle-info"></i> <span data-bn="পরিচিতি" data-en="About">পরিচিতি</span></a></li>
+            <li><a href="administration"><i class="fa-solid fa-building"></i> <span data-bn="প্রশাসন" data-en="Administration">প্রশাসন</span></a></li>
+            <li><a href="academic"><i class="fa-solid fa-book"></i> <span data-bn="একাডেমিক" data-en="Academic">একাডেমিক</span></a></li>
+            <li><a href="class-routine"><i class="fa-solid fa-clock"></i> <span data-bn="ক্লাস রুটিন" data-en="Class Routine">ক্লাস রুটিন</span></a></li>
+            <li><a href="teachers"><i class="fa-solid fa-chalkboard-user"></i> <span data-bn="শিক্ষকবৃন্দ" data-en="Teachers">শিক্ষকবৃন্দ</span></a></li>
+            <li><a href="students"><i class="fa-solid fa-user-graduate"></i> <span data-bn="শিক্ষার্থী" data-en="Students">শিক্ষার্থী</span></a></li>
+            <li><a href="results"><i class="fa-solid fa-chart-simple"></i> <span data-bn="ফলাফল" data-en="Results">ফলাফল</span></a></li>
+            <li><a href="admission"><i class="fa-solid fa-file-signature"></i> <span data-bn="ভর্তি" data-en="Admission">ভর্তি</span></a></li>
+            <li><a href="notices"><i class="fa-solid fa-bullhorn"></i> <span data-bn="নোটিশ" data-en="Notices">নোটিশ</span></a></li>
+            <li><a href="gallery"><i class="fa-solid fa-images"></i> <span data-bn="গ্যালারি" data-en="Gallery">গ্যালারি</span></a></li>
+            <li><a href="contact"><i class="fa-solid fa-phone"></i> <span data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</span></a></li>
+        </ul>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+                <h1 data-bn="ত্রুটি (Error 404)" data-en="Error 404">ত্রুটি (Error 404)</h1>
+            </div>
+            <div class="header-right">
+                <div class="language-switcher">
+                    <button class="lang-btn active" data-lang="bn">বাংলা</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <span class="admin-name" data-bn="দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams Nooraniya Model Academy">দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</span> 
+            </div>
+        </header>
+
+        <div class="error-container animated-fade-in">
+            <div class="error-card">
+                <div class="error-content">
+                    <div class="error-code">404</div>
+                    <div class="error-icon"><i class="fa-solid fa-magnifying-glass-location"></i></div>
+                    <h2 data-bn="ওহো! পেজটি খুঁজে পাওয়া যায়নি" data-en="Oops! Page not found">ওহো! পেজটি খুঁজে পাওয়া যায়নি</h2>
+                    <p data-bn="আপনি যে পেজটি খুঁজছেন সেটি হয়তো সরিয়ে ফেলা হয়েছে, নাম পরিবর্তন করা হয়েছে অথবা লিংকটি ভুল। দয়া করে মেনু থেকে সঠিক পেজটি নির্বাচন করুন অথবা হোম পেজে ফিরে যান।" data-en="The page you are looking for might have been removed, had its name changed, or is temporarily unavailable. Please select a correct page from the menu or return to the home page.">আপনি যে পেজটি খুঁজছেন সেটি হয়তো সরিয়ে ফেলা হয়েছে, নাম পরিবর্তন করা হয়েছে অথবা লিংকটি ভুল। দয়া করে মেনু থেকে সঠিক পেজটি নির্বাচন করুন অথবা হোম পেজে ফিরে যান।</p>
+                    <a href="index" class="home-btn">
+                        <i class="fa-solid fa-house"></i> <span data-bn="হোম পেজে ফিরে যান" data-en="Go to Home Page">হোম পেজে ফিরে যান</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="site-footer animated-fade-in" style="margin-top: auto;">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-bn="দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams Nooraniya Model Academy">দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</h3>
+                    <p data-bn="কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।" data-en="Kutirchar Purbo Para, Kamarkhanda, Sirajganj.">কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/language.js"></script>
+</body>
+</html>

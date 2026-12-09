@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-labelledby="title desc">
+  <title id="title">Dawarus Shams Nooraniya Model Academy</title>
+  <desc id="desc">Green and gold academy emblem with a mosque, rising sun, and open book.</desc>
+  <defs>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#087a43"/><stop offset="1" stop-color="#034b2d"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe58a"/><stop offset="1" stop-color="#d99a12"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b91d1"/><stop offset="1" stop-color="#174c86"/></linearGradient>
+    <path id="topArc" d="M 112,400 A 288,288 0 0,1 688,400"/>
+    <path id="bottomArc" d="M 688,400 A 288,288 0 0,1 112,400"/>
+  </defs>
+  <!-- Outer seal -->
+  <circle cx="400" cy="400" r="374" fill="url(#green)" stroke="#e9b92e" stroke-width="15"/>
+  <circle cx="400" cy="400" r="330" fill="#fffdf4" stroke="#e9b92e" stroke-width="10"/>
+  <circle cx="400" cy="400" r="309" fill="none" stroke="#0b7040" stroke-width="3"/>
+  <!-- Name around the seal -->
+  <text fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="39" font-weight="bold" letter-spacing="2">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">DAWARUS SHAMS NOORANIYA</textPath>
+  </text>
+  <text fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="39" font-weight="bold" letter-spacing="3">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">MODEL ACADEMY</textPath>
+  </text>
+  <!-- Decorative stars -->
+  <path d="M105 390l10 24 26 2-20 16 7 25-23-14-22 14 7-25-20-16 26-2z" fill="#f4c430"/>
+  <path d="M695 390l10 24 26 2-20 16 7 25-23-14-22 14 7-25-20-16 26-2z" fill="#f4c430"/>
+  <!-- Sun rays -->
+  <g stroke="#e8b52b" stroke-width="11" stroke-linecap="round" fill="none">
+    <path d="M400 195v-42M350 205l-20-40M450 205l20-40M309 237l-34-31M491 237l34-31M280 280l-43-17M520 280l43-17"/>
+  </g>
+  <!-- Mosque silhouette -->
+  <g fill="url(#green)">
+    <path d="M300 330V285q0-20 18-20t18 20v45h-9v-42q0-10-9-10t-9 10v42z"/>
+    <path d="M464 330V285q0-20 18-20t18 20v45h-9v-42q0-10-9-10t-9 10v42z"/>
+    <path d="M350 322v-52q0-52 50-77 50 25 50 77v52z"/>
+    <path d="M390 194q10-17 10-31 0 14 10 31-10 12-20 0z"/>
+    <path d="M398 163h4v-20h-4z"/>
+    <path d="M375 322v-27q0-11 10-11t10 11v27M405 322v-27q0-11 10-11t10 11v27" fill="#fffdf4"/>
+    <rect x="287" y="325" width="226" height="13" rx="5"/>
+  </g>
+  <!-- Open book -->
+  <path d="M205 390q82-31 195 16 113-47 195-16l-12 83q-93-25-183 24-90-49-183-24z" fill="url(#blue)" stroke="#123e70" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M400 406v91M218 400q91-22 172 22v54q-81-42-180-24zM582 400q-91-22-172 22v54q81-42 180-24z" fill="#fff" stroke="#d9e9f6" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M226 410q77-16 151 20M574 410q-77-16-151 20" fill="none" stroke="#8ab7dc" stroke-width="5" stroke-linecap="round"/>
+  <!-- Motto -->
+  <text x="400" y="548" text-anchor="middle" fill="#123b68" font-family="Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="1">KNOWLEDGE • CHARACTER • SUCCESS</text>
+  <path d="M305 575q95 25 190 0" fill="none" stroke="#0b7040" stroke-width="6" stroke-linecap="round"/>
+  <path d="M400 570q-24-18-25-37 25 5 25 27 0-22 25-27-1 19-25 37z" fill="#0b7040"/>
+</svg>

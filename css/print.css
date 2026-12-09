@@ -1,0 +1,255 @@
+
+/* =========================================
+   DAWARUS SHAMS NOORANIA MODEL ACADEMY
+   Print Stylesheet
+   A4 Paper | PDF | Notice | Result | Routine
+========================================= */
+
+
+/* ---------- A4 Page Setup ---------- */
+
+@page {
+    size: A4 portrait;
+    margin: 15mm;
+}
+
+
+/* ---------- Print Settings ---------- */
+
+@media print {
+
+    * {
+        box-sizing: border-box !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    html,
+    body {
+        width: 100% !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 12pt;
+    }
+
+
+    /* ---------- Hide Website Navigation ---------- */
+
+    .top-bar,
+    .main-header,
+    .navbar,
+    .notice-ticker,
+    .menu-toggle,
+    .back-to-top,
+    .main-footer,
+    #preloader,
+    .preloader,
+    .dashboard-sidebar,
+    .no-print,
+    .print-button,
+    button {
+        display: none !important;
+    }
+
+
+    /* ---------- Main Content ---------- */
+
+    main {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .container {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .section-padding {
+        padding: 12px 0 !important;
+    }
+
+
+    /* ---------- Print Area ---------- */
+
+    .print-area {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+
+    /* ---------- Print Header ---------- */
+
+    .print-header {
+        display: block !important;
+        text-align: center;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #147a46;
+    }
+
+    .print-header h1 {
+        color: #07552f !important;
+        font-size: 20pt;
+        margin-bottom: 5px;
+    }
+
+    .print-header p {
+        font-size: 10pt;
+        margin: 3px 0;
+    }
+
+
+    /* ---------- Tables ---------- */
+
+    table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        page-break-inside: auto;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    th,
+    td {
+        border: 1px solid #777777 !important;
+        padding: 8px !important;
+        color: #000000 !important;
+        font-size: 10pt !important;
+        text-align: left;
+    }
+
+    th {
+        background: #eaf6ef !important;
+        color: #07552f !important;
+    }
+
+
+    /* ---------- Notices ---------- */
+
+    .notice-item {
+        display: flex !important;
+        border: 1px solid #cccccc !important;
+        margin-bottom: 10px !important;
+        padding: 10px !important;
+        page-break-inside: avoid !important;
+    }
+
+    .notice-date {
+        background: #eaf6ef !important;
+        color: #07552f !important;
+    }
+
+
+    /* ---------- Result Sheet ---------- */
+
+    .result-sheet {
+        width: 100% !important;
+        padding: 15px !important;
+        border: 1px solid #147a46 !important;
+        background: #ffffff !important;
+        page-break-inside: avoid !important;
+    }
+
+    .result-sheet h1,
+    .result-sheet h2 {
+        color: #07552f !important;
+        text-align: center;
+    }
+
+
+    /* ---------- Class Routine ---------- */
+
+    .routine-table th {
+        background: #eaf6ef !important;
+    }
+
+
+    /* ---------- Images ---------- */
+
+    img {
+        max-width: 100% !important;
+        page-break-inside: avoid !important;
+    }
+
+
+    /* ---------- Dashboard ---------- */
+
+    .dashboard-layout {
+        display: block !important;
+    }
+
+    .dashboard-main {
+        width: 100% !important;
+        padding: 0 !important;
+    }
+
+    .dashboard-card {
+        box-shadow: none !important;
+        border: 1px solid #cccccc !important;
+        page-break-inside: avoid;
+    }
+
+
+    /* ---------- Links ---------- */
+
+    a {
+        color: #000000 !important;
+        text-decoration: none !important;
+    }
+
+
+    /* ---------- Remove Screen Effects ---------- */
+
+    * {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        box-shadow: none !important;
+    }
+
+
+    /* ---------- Page Break Utilities ---------- */
+
+    .page-break {
+        break-before: page !important;
+        page-break-before: always !important;
+    }
+
+    .avoid-break {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+
+    /* ---------- Print Footer ---------- */
+
+    .print-footer {
+        display: block !important;
+        text-align: center;
+        border-top: 1px solid #cccccc;
+        margin-top: 20px;
+        padding-top: 10px;
+        font-size: 9pt;
+    }
+
+}

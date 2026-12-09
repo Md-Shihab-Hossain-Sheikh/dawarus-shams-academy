@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-bn="পরীক্ষার ফলাফল | দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Exam Results | Dawarus Shams Nooraniya Model Academy">পরীক্ষার ফলাফল | দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg?v=1.0">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- PDF Generator Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        .result-search-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; align-items: end; }
+        .result-card { background: #fff; max-width: 850px; margin: 0 auto; padding: 40px; border-radius: 12px; border: 2px solid var(--primary-dark); box-shadow: var(--shadow-lg); position: relative; overflow: hidden; color: #000; }
+        .result-card::before { content: "D.S.N.M.A"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-30deg); font-size: 140px; font-weight: 800; color: rgba(7, 132, 92, 0.04); white-space: nowrap; pointer-events: none; z-index: 0; }
+        .result-card-header { text-align: center; border-bottom: 2px dashed var(--primary-dark); padding-bottom: 20px; margin-bottom: 25px; position: relative; z-index: 1; }
+        .result-card-header h2 { color: var(--primary-dark); font-size: 28px; margin-bottom: 5px; }
+        .result-card-header p { font-size: 14.5px; color: #444; margin-bottom: 10px; }
+        .result-card-header h3 { display: inline-block; background: var(--primary-dark); color: #fff; padding: 6px 25px; border-radius: 20px; font-size: 16px; }
+        .result-card-body { position: relative; z-index: 1; }
+        .student-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; font-size: 16px; background: #f8fafc; padding: 20px; border-radius: 8px; border: 1px solid var(--border-color); }
+        .student-info-grid strong { color: var(--primary-dark); margin-right: 5px; }
+        .result-table { width: 100%; border-collapse: collapse; margin-bottom: 25px; text-align: center; }
+        .result-table th { background: var(--primary-dark); color: #fff; padding: 12px; border: 1px solid var(--primary-dark); font-size: 15.5px; }
+        .result-table td { padding: 10px 12px; border: 1px solid #ccc; font-size: 15.5px; color: #333; font-weight: 500; }
+        .result-table tfoot td { background: #f1f5f9; font-weight: bold; font-size: 16px; }
+        .result-summary { display: flex; justify-content: space-between; gap: 20px; margin-top: 30px; padding-top: 20px; border-top: 2px dashed #ccc; }
+        .summary-box { padding: 15px 30px; border-radius: 10px; text-align: center; border: 2px solid var(--primary-light); background: #e8f6ef; flex: 1; }
+        .status-pass { color: #059669 !important; }
+        .status-fail { color: #dc2626 !important; }
+
+        /* পিডিএফ জেনারেট করার সময় ফাঁকা না আসার জন্য */
+        #printableResult { opacity: 1 !important; transform: none !important; display: block !important; background: #fff !important; }
+
+        @media (max-width: 768px) {
+            .student-info-grid { grid-template-columns: 1fr; }
+            .result-card { padding: 20px 15px; }
+            .result-card-header h2 { font-size: 22px; }
+            .result-summary { flex-direction: column; align-items: center; }
+            .summary-box { width: 100%; }
+            .result-table th, .result-table td { padding: 8px; font-size: 14px; }
+        }
+
+        @media print {
+            body { background: #fff; }
+            .sidebar, .top-header, .hero-banner, .result-search-form, .btn, .overlay, .site-footer, .dashboard-panel .panel-header { display: none !important; }
+            .main-content { margin: 0; padding: 0; }
+            .dashboard-panel { box-shadow: none; border: none; padding: 0; }
+            .result-card { border: 2px solid #000; box-shadow: none; padding: 20px; max-width: 100%; }
+            .result-card-header h3, .result-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="assets/images/logo.svg" alt="Logo" class="site-logo" onerror="this.style.display='none'">
+            <h2 data-bn="দাউয়ারুস শাম্স<br>নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams<br>Nooraniya Model Academy">দাউয়ারুস শাম্স<br>নূরানীয়া মডেল একাডেমী</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index"><i class="fa-solid fa-house"></i> <span data-bn="হোম" data-en="Home">হোম</span></a></li>
+            <li><a href="about"><i class="fa-solid fa-circle-info"></i> <span data-bn="পরিচিতি" data-en="About">পরিচিতি</span></a></li>
+            <li><a href="administration"><i class="fa-solid fa-building"></i> <span data-bn="প্রশাসন" data-en="Administration">প্রশাসন</span></a></li>
+            <li><a href="academic"><i class="fa-solid fa-book"></i> <span data-bn="একাডেমিক" data-en="Academic">একাডেমিক</span></a></li>
+            <li><a href="class-routine"><i class="fa-solid fa-clock"></i> <span data-bn="ক্লাস রুটিন" data-en="Class Routine">ক্লাস রুটিন</span></a></li>
+            <li><a href="teachers"><i class="fa-solid fa-chalkboard-user"></i> <span data-bn="শিক্ষকবৃন্দ" data-en="Teachers">শিক্ষকবৃন্দ</span></a></li>
+            <li><a href="students"><i class="fa-solid fa-user-graduate"></i> <span data-bn="শিক্ষার্থী" data-en="Students">শিক্ষার্থী</span></a></li>
+            <li><a href="results" class="active"><i class="fa-solid fa-chart-simple"></i> <span data-bn="ফলাফল" data-en="Results">ফলাফল</span></a></li>
+            <li><a href="admission"><i class="fa-solid fa-file-signature"></i> <span data-bn="ভর্তি" data-en="Admission">ভর্তি</span></a></li>
+            <li><a href="notices"><i class="fa-solid fa-bullhorn"></i> <span data-bn="নোটিশ" data-en="Notices">নোটিশ</span></a></li>
+            <li><a href="gallery"><i class="fa-solid fa-images"></i> <span data-bn="গ্যালারি" data-en="Gallery">গ্যালারি</span></a></li>
+            <li><a href="contact"><i class="fa-solid fa-phone"></i> <span data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</span></a></li>
+        </ul>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+                <h1 data-bn="পরীক্ষার ফলাফল" data-en="Exam Results">পরীক্ষার ফলাফল</h1>
+            </div>
+            <div class="header-right">
+                <div class="language-switcher">
+                    <button class="lang-btn active" data-lang="bn">বাংলা</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <span class="admin-name" data-bn="দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams Nooraniya Model Academy">দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</span> 
+            </div>
+        </header>
+
+        <section class="hero-banner animated-fade-in">
+            <div class="hero-content">
+                <h2 data-bn="ফলাফল অনুসন্ধান" data-en="Search Results">ফলাফল অনুসন্ধান</h2>
+                <p data-bn="শিক্ষার্থীদের একাডেমিক অগ্রগতি ও পরীক্ষার ফলাফল এখান থেকে জানুন।" data-en="Find students' academic progress and exam results here.">শিক্ষার্থীদের একাডেমিক অগ্রগতি ও পরীক্ষার ফলাফল এখান থেকে জানুন।</p>
+            </div>
+        </section>
+
+        <!-- Search Form -->
+        <section class="dashboard-panel animated-slide-up" style="margin-bottom: 30px;">
+            <div class="panel-header">
+                <h3><i class="fa-solid fa-magnifying-glass text-green"></i> <span data-bn="ফলাফল খুঁজুন" data-en="Search Result">ফলাফল খুঁজুন</span></h3>
+            </div>
+            <div class="panel-body">
+                <!-- খেয়াল করুন: value-তে ইংরেজি দেওয়া হয়েছে যাতে সুপাবেজের সাথে ম্যাচ করে -->
+                <form id="resultSearchForm" class="result-search-form">
+                    <div class="form-group">
+                        <label data-bn="শ্রেণি" data-en="Class">শ্রেণি</label>
+                        <select id="searchClass" required>
+                            <option value="" data-bn="শ্রেণি নির্বাচন করুন" data-en="Select Class">শ্রেণি নির্বাচন করুন</option>
+                            <option value="Nursery" data-bn="শিশু শ্রেণি" data-en="Nursery">শিশু শ্রেণি</option>
+                            <option value="Class One" data-bn="প্রথম শ্রেণি" data-en="Class One">প্রথম শ্রেণি</option>
+                            <option value="Class Two" data-bn="দ্বিতীয় শ্রেণি" data-en="Class Two">দ্বিতীয় শ্রেণি</option>
+                            <option value="Class Three" data-bn="তৃতীয় শ্রেণি" data-en="Class Three">তৃতীয় শ্রেণি</option>
+                            <option value="Class Four" data-bn="চতুর্থ শ্রেণি" data-en="Class Four">চতুর্থ শ্রেণি</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-bn="পরীক্ষা" data-en="Exam">পরীক্ষা</label>
+                        <select id="searchExam" required>
+                            <option value="" data-bn="পরীক্ষা নির্বাচন করুন" data-en="Select Exam">পরীক্ষা নির্বাচন করুন</option>
+                            <option value="1st Terminal" data-bn="১ম সাময়িক" data-en="1st Terminal">১ম সাময়িক</option>
+                            <option value="2nd Terminal" data-bn="২য় সাময়িক" data-en="2nd Terminal">২য় সাময়িক</option>
+                            <option value="Annual Exam" data-bn="বার্ষিক পরীক্ষা" data-en="Annual Exam">বার্ষিক পরীক্ষা</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-bn="সাল" data-en="Year">সাল</label>
+                        <select id="searchYear" required>
+                            <option value="" data-bn="সাল নির্বাচন করুন" data-en="Select Year">সাল নির্বাচন করুন</option>
+                            <option value="2025" data-bn="২০২৫" data-en="2025">২০২৫</option>
+                            <option value="2026" data-bn="২০২৬" data-en="2026">২০২৬</option>
+                            <option value="2027" data-bn="২০২৭" data-en="2027">২০২৭</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-bn="রোল নম্বর" data-en="Roll Number">রোল নম্বর</label>
+                        <input type="text" id="searchRoll" data-bn-placeholder="রোল নম্বর দিন" data-en-placeholder="Enter Roll Number" placeholder="রোল নম্বর দিন" required>
+                    </div>
+                    <div class="form-group">
+                        <label data-bn="রেজিস্ট্রেশন নম্বর" data-en="Registration Number">রেজিস্ট্রেশন নম্বর</label>
+                        <input type="text" id="searchReg" data-bn-placeholder="রেজিস্ট্রেশন নম্বর দিন" data-en-placeholder="Enter Registration" placeholder="রেজিস্ট্রেশন নম্বর দিন" required>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary" style="width:100%; border:none; cursor:pointer; padding: 12px;">
+                            <i class="fa-solid fa-search"></i> <span data-bn="সার্চ করুন" data-en="Search">সার্চ করুন</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Loader -->
+                <div id="loadingSpinner" style="display: none; text-align: center; margin-top: 20px;">
+                    <i class="fa-solid fa-spinner fa-spin fa-2x text-green"></i>
+                    <p style="margin-top: 10px; color: var(--text-muted);" data-bn="ফলাফল খোঁজা হচ্ছে..." data-en="Searching for results...">ফলাফল খোঁজা হচ্ছে...</p>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorMessage" style="display: none; background: #fee2e2; color: #dc2626; padding: 15px; border-radius: 8px; margin-top: 20px; text-align: center; font-weight: 600;">
+                    <i class="fa-solid fa-triangle-exclamation"></i> <span data-bn="দুঃখিত, এই তথ্য অনুযায়ী কোনো ফলাফল পাওয়া যায়নি। সঠিক তথ্য দিয়ে আবার চেষ্টা করুন।" data-en="Sorry, no results found with this information. Please try again with correct information.">দুঃখিত, এই তথ্য অনুযায়ী কোনো ফলাফল পাওয়া যায়নি। সঠিক তথ্য দিয়ে আবার চেষ্টা করুন।</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Result Container -->
+        <div id="resultContainer" style="display: none; margin-bottom: 30px;">
+            <div class="result-card" id="printableResult">
+                <div class="result-card-header">
+                    <h2 data-bn="দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams Nooraniya Model Academy">দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</h2>
+                    <p data-bn="কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ" data-en="Kutirchar Purbo Para, Kamarkhanda, Sirajganj">কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ</p>
+                    <h3 data-bn="একাডেমিক ট্রান্সক্রিপ্ট" data-en="Academic Transcript">একাডেমিক ট্রান্সক্রিপ্ট</h3>
+                </div>
+                <div class="result-card-body">
+                    <div class="student-info-grid">
+                        <div><strong data-bn="শিক্ষার্থীর নাম:" data-en="Student Name:">শিক্ষার্থীর নাম:</strong> <span id="resName">-</span></div>
+                        <div><strong data-bn="শ্রেণি:" data-en="Class:">শ্রেণি:</strong> <span id="resClass">-</span></div>
+                        <div><strong data-bn="পরীক্ষা:" data-en="Exam:">পরীক্ষা:</strong> <span id="resExam">-</span></div>
+                        <div><strong data-bn="সাল:" data-en="Year:">সাল:</strong> <span id="resYear">-</span></div>
+                        <div><strong data-bn="রোল:" data-en="Roll:">রোল:</strong> <span id="resRoll">-</span></div>
+                        <div><strong data-bn="রেজিস্ট্রেশন:" data-en="Registration:">রেজিস্ট্রেশন:</strong> <span id="resReg">-</span></div>
+                    </div>
+                    <table class="result-table">
+                        <thead>
+                            <tr>
+                                <th data-bn="বিষয়" data-en="Subject">বিষয়</th>
+                                <th data-bn="পূর্ণ নম্বর" data-en="Full Marks">পূর্ণ নম্বর</th>
+                                <th data-bn="প্রাপ্ত নম্বর" data-en="Obtained Marks">প্রাপ্ত নম্বর</th>
+                                <th data-bn="লেটার গ্রেড" data-en="Letter Grade">লেটার গ্রেড</th>
+                            </tr>
+                        </thead>
+                        <tbody id="marksTableBody"></tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="2" style="text-align: right;" data-bn="মোট নম্বর:" data-en="Total Marks:">মোট নম্বর:</td>
+                                <td id="resTotalMarks" colspan="2">-</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    <div class="result-summary">
+                        <div class="summary-box">
+                            <span data-bn="GPA" data-en="GPA">GPA</span>
+                            <strong id="resGpa">-</strong>
+                        </div>
+                        <div class="summary-box">
+                            <span data-bn="ফলাফল" data-en="Result">ফলাফল</span>
+                            <strong id="resStatus" class="status-pass">-</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button id="pdfDownloadBtn" class="btn btn-primary" style="border:none; cursor:pointer; padding: 14px 30px; font-size: 16px;" onclick="downloadPDF()">
+                    <i class="fa-solid fa-file-pdf"></i> <span data-bn="রেজাল্ট শীট ডাউনলোড (PDF)" data-en="Download Result (PDF)">রেজাল্ট শীট ডাউনলোড (PDF)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="site-footer animated-fade-in">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-bn="দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams Nooraniya Model Academy">দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</h3>
+                    <p data-bn="কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।" data-en="Kutirchar Purbo Para, Kamarkhanda, Sirajganj.">কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/results.js"></script>
+</body>
+</html>

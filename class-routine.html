@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-bn="ক্লাস রুটিন | দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Class Routine | Dawarus Shams Nooraniya Model Academy">ক্লাস রুটিন | দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg?v=1.0">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .class-selector { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; }
+        .class-btn { padding: 10px 20px; border: 1px solid var(--primary-light); background: #fff; color: var(--primary-light); border-radius: 25px; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 600; transition: var(--transition); }
+        .class-btn:hover, .class-btn.active { background: var(--primary-light); color: #fff; box-shadow: 0 0 10px rgba(7,132,92,0.4); transform: translateY(-2px); }
+        .routine-header-flex { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 15px; gap: 10px; }
+        .print-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-gold); color: var(--primary-dark); border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 600; transition: var(--transition); }
+        .print-btn:hover { box-shadow: 0 0 15px #ffe082; transform: translateY(-2px); }
+        
+        /* লাইভ অ্যানিমেশনসহ টেবিল */
+        .routine-panel { display: none; animation: slideUpFade 0.5s ease forwards; }
+        .routine-panel.active { display: block; }
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .table-wrapper { background: #fff; border-radius: 12px; box-shadow: var(--shadow-sm); overflow-x: auto; margin-bottom: 30px; border: 1px solid var(--border-color); }
+        .routine-table { width: 100%; border-collapse: collapse; min-width: 650px; }
+        .routine-table th { background: var(--primary-dark); color: #fff; padding: 15px 10px; text-align: center; font-size: 14.5px; border: 1px solid #053624; }
+        .routine-table td { padding: 12px 10px; text-align: center; border: 1px solid var(--border-color); color: var(--text-dark); font-size: 14.5px; transition: all 0.3s ease; }
+        .routine-table tr:hover td { filter: brightness(0.95); }
+        .routine-table .time-cell { font-weight: bold; color: var(--primary-dark); background: #f1f5f9; white-space: nowrap; }
+        .routine-table .break-row td { background: #fff8e1; color: #d97706; font-weight: bold; }
+        
+        /* টিচার্স নেম স্টাইল */
+        .teacher-name { display: block; font-size: 12px; color: #475569; margin-top: 5px; font-weight: 500; font-style: italic; }
+
+        /* 🌟 সাবজেক্ট ভিত্তিক কালার কোডিং 🌟 */
+        .sub-bangla { background-color: #e0f2fe; color: #0369a1; }
+        .sub-english { background-color: #dcfce7; color: #15803d; }
+        .sub-math { background-color: #ffedd5; color: #c2410c; }
+        .sub-arabic { background-color: #f3e8ff; color: #6b21a8; }
+        .sub-islam { background-color: #fce7f3; color: #be185d; }
+        .sub-science { background-color: #ccfbf1; color: #0f766e; }
+        .sub-social { background-color: #fef9c3; color: #a16207; }
+
+        /* প্রিন্টের সময় রঙ ঠিক রাখার জন্য */
+        @media print {
+            .sidebar, .top-header, .class-selector, .print-btn, .site-footer { display: none !important; }
+            .main-content { margin-left: 0 !important; }
+            .table-wrapper { box-shadow: none; border: none; }
+            .routine-table td, .routine-table th { border: 1px solid #000 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="assets/images/logo.svg" alt="Logo" class="site-logo" onerror="this.style.display='none'">
+            <h2 data-bn="দাউয়ারুস শাম্স<br>নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams<br>Nooraniya Model Academy">দাউয়ারুস শাম্স<br>নূরানীয়া মডেল একাডেমী</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index"><i class="fa-solid fa-house"></i> <span data-bn="হোম" data-en="Home">হোম</span></a></li>
+            <li><a href="about"><i class="fa-solid fa-circle-info"></i> <span data-bn="পরিচিতি" data-en="About">পরিচিতি</span></a></li>
+            <li><a href="administration"><i class="fa-solid fa-building"></i> <span data-bn="প্রশাসন" data-en="Administration">প্রশাসন</span></a></li>
+            <li><a href="academic"><i class="fa-solid fa-book"></i> <span data-bn="একাডেমিক" data-en="Academic">একাডেমিক</span></a></li>
+            <li><a href="class-routine" class="active"><i class="fa-solid fa-clock"></i> <span data-bn="ক্লাস রুটিন" data-en="Class Routine">ক্লাস রুটিন</span></a></li>
+            <li><a href="teachers"><i class="fa-solid fa-chalkboard-user"></i> <span data-bn="শিক্ষকবৃন্দ" data-en="Teachers">শিক্ষকবৃন্দ</span></a></li>
+            <li><a href="students"><i class="fa-solid fa-user-graduate"></i> <span data-bn="শিক্ষার্থী" data-en="Students">শিক্ষার্থী</span></a></li>
+            <li><a href="results"><i class="fa-solid fa-chart-simple"></i> <span data-bn="ফলাফল" data-en="Results">ফলাফল</span></a></li>
+            <li><a href="admission"><i class="fa-solid fa-file-signature"></i> <span data-bn="ভর্তি" data-en="Admission">ভর্তি</span></a></li>
+            <li><a href="notices"><i class="fa-solid fa-bullhorn"></i> <span data-bn="নোটিশ" data-en="Notices">নোটিশ</span></a></li>
+            <li><a href="gallery"><i class="fa-solid fa-images"></i> <span data-bn="গ্যালারি" data-en="Gallery">গ্যালারি</span></a></li>
+            <li><a href="contact"><i class="fa-solid fa-phone"></i> <span data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</span></a></li>
+        </ul>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+                <h1 data-bn="ক্লাস রুটিন" data-en="Class Routine">ক্লাস রুটিন</h1>
+            </div>
+            <div class="header-right">
+                <div class="language-switcher">
+                    <button class="lang-btn active" data-lang="bn">বাংলা</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <span class="admin-name" data-bn="দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams Nooraniya Model Academy">দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</span> 
+            </div>
+        </header>
+
+        <section class="hero-banner animated-fade-in">
+            <div class="hero-content">
+                <h2 data-bn="শ্রেণিভিত্তিক ক্লাস রুটিন" data-en="Class-wise Routine">শ্রেণিভিত্তিক ক্লাস রুটিন</h2>
+                <p data-bn="আপনার শ্রেণি নির্বাচন করে ক্লাস রুটিন দেখুন এবং প্রয়োজনে প্রিন্ট করুন।" data-en="Select your class to view the routine and print if necessary.">আপনার শ্রেণি নির্বাচন করে ক্লাস রুটিন দেখুন এবং প্রয়োজনে প্রিন্ট করুন।</p>
+            </div>
+        </section>
+
+        <!-- Class Selector Buttons -->
+        <div class="class-selector animated-slide-up">
+            <button class="class-btn active" data-class="nursery" data-title-bn="শিশু শ্রেণি" data-title-en="Nursery"><span data-bn="শিশু শ্রেণি" data-en="Nursery">শিশু শ্রেণি</span></button>
+            <button class="class-btn" data-class="class-one" data-title-bn="প্রথম শ্রেণি" data-title-en="Class One"><span data-bn="প্রথম শ্রেণি" data-en="Class One">প্রথম শ্রেণি</span></button>
+            <button class="class-btn" data-class="class-two" data-title-bn="দ্বিতীয় শ্রেণি" data-title-en="Class Two"><span data-bn="দ্বিতীয় শ্রেণি" data-en="Class Two">দ্বিতীয় শ্রেণি</span></button>
+            <button class="class-btn" data-class="class-three" data-title-bn="তৃতীয় শ্রেণি" data-title-en="Class Three"><span data-bn="তৃতীয় শ্রেণি" data-en="Class Three">তৃতীয় শ্রেণি</span></button>
+            <button class="class-btn" data-class="class-four" data-title-bn="চতুর্থ শ্রেণি" data-title-en="Class Four"><span data-bn="চতুর্থ শ্রেণি" data-en="Class Four">চতুর্থ শ্রেণি</span></button>
+        </div>
+
+        <div class="routine-header-flex animated-slide-up">
+            <h3 id="routineTitle" style="color: var(--primary-dark);" data-bn="শিশু শ্রেণির ক্লাস রুটিন" data-en="Nursery Routine">শিশু শ্রেণির ক্লাস রুটিন</h3>
+            <button class="print-btn" id="printRoutine"><i class="fa-solid fa-print"></i> <span data-bn="রুটিন প্রিন্ট / PDF" data-en="Print Routine / PDF">রুটিন প্রিন্ট / PDF</span></button>
+        </div>
+
+        <!-- ================= NURSERY ================= -->
+        <section class="routine-panel active" id="nursery">
+            <div class="table-wrapper">
+                <table class="routine-table">
+                    <thead>
+                        <tr><th data-bn="সময়" data-en="Time">সময়</th><th data-bn="শনিবার" data-en="Saturday">শনিবার</th><th data-bn="রবিবার" data-en="Sunday">রবিবার</th><th data-bn="সোমবার" data-en="Monday">সোমবার</th><th data-bn="মঙ্গলবার" data-en="Tuesday">মঙ্গলবার</th><th data-bn="বুধবার" data-en="Wednesday">বুধবার</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-cell">০৯:০০ - ০৯:৪০</td>
+                            <td class="sub-bangla"><span data-bn="বাংলা" data-en="Bangla">বাংলা</span><span class="teacher-name" data-bn="(মোছাঃ আমিনা খাতুন)" data-en="(Mosammat Amina Khatun)">(মোছাঃ আমিনা খাতুন)</span></td>
+                            <td class="sub-english"><span data-bn="ইংরেজি" data-en="English">ইংরেজি</span><span class="teacher-name" data-bn="(মোছাঃ পিয়া খাতুন)" data-en="(Mosammat Piya Khatun)">(মোছাঃ পিয়া খাতুন)</span></td>
+                            <td class="sub-math"><span data-bn="গণিত" data-en="Math">গণিত</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                            <td class="sub-arabic"><span data-bn="আরবি" data-en="Arabic">আরবি</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                            <td class="sub-islam"><span data-bn="ইসলাম ও নৈতিক শিক্ষা" data-en="Islam & Moral Edu.">ইসলাম ও নৈতিক শিক্ষা</span><span class="teacher-name" data-bn="(মোছাঃ শায়লা নাজনীন)" data-en="(Mosammat Shaila Nazneen)">(মোছাঃ শায়লা নাজনীন)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">০৯:৪০ - ১০:২০</td>
+                            <td class="sub-english"><span data-bn="ইংরেজি" data-en="English">ইংরেজি</span><span class="teacher-name" data-bn="(মোছাঃ জুই খাতুন)" data-en="(Mosammat Jui Khatun)">(মোছাঃ জুই খাতুন)</span></td>
+                            <td class="sub-math"><span data-bn="গণিত" data-en="Math">গণিত</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                            <td class="sub-arabic"><span data-bn="আরবি" data-en="Arabic">আরবি</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                            <td class="sub-islam"><span data-bn="ইসলাম ও নৈতিক শিক্ষা" data-en="Islam & Moral Edu.">ইসলাম ও নৈতিক শিক্ষা</span><span class="teacher-name" data-bn="(মোছাঃ শায়লা নাজনীন)" data-en="(Mosammat Shaila Nazneen)">(মোছাঃ শায়লা নাজনীন)</span></td>
+                            <td class="sub-bangla"><span data-bn="বাংলা" data-en="Bangla">বাংলা</span><span class="teacher-name" data-bn="(মোছাঃ লামিয়া খাতুন)" data-en="(Mosammat Lamia Khatun)">(মোছাঃ লামিয়া খাতুন)</span></td>
+                        </tr>
+                        <tr class="break-row"><td class="time-cell">১০:২০ - ১০:৪০</td><td colspan="5" data-bn="বিরতি" data-en="Break">বিরতি</td></tr>
+                        <tr>
+                            <td class="time-cell">১০:৪০ - ১১:২০</td>
+                            <td class="sub-math"><span data-bn="গণিত" data-en="Math">গণিত</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                            <td class="sub-arabic"><span data-bn="আরবি" data-en="Arabic">আরবি</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                            <td class="sub-islam"><span data-bn="ইসলাম ও নৈতিক শিক্ষা" data-en="Islam & Moral Edu.">ইসলাম ও নৈতিক শিক্ষা</span><span class="teacher-name" data-bn="(মোছাঃ শায়লা নাজনীন)" data-en="(Mosammat Shaila Nazneen)">(মোছাঃ শায়লা নাজনীন)</span></td>
+                            <td class="sub-bangla"><span data-bn="বাংলা" data-en="Bangla">বাংলা</span><span class="teacher-name" data-bn="(মোছাঃ আমিনা খাতুন)" data-en="(Mosammat Amina Khatun)">(মোছাঃ আমিনা খাতুন)</span></td>
+                            <td class="sub-english"><span data-bn="ইংরেজি" data-en="English">ইংরেজি</span><span class="teacher-name" data-bn="(মোছাঃ পিয়া খাতুন)" data-en="(Mosammat Piya Khatun)">(মোছাঃ পিয়া খাতুন)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">১১:২০ - ১২:০০</td>
+                            <td class="sub-arabic"><span data-bn="আরবি" data-en="Arabic">আরবি</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                            <td class="sub-islam"><span data-bn="ইসলাম ও নৈতিক শিক্ষা" data-en="Islam & Moral Edu.">ইসলাম ও নৈতিক শিক্ষা</span><span class="teacher-name" data-bn="(মোছাঃ শায়লা নাজনীন)" data-en="(Mosammat Shaila Nazneen)">(মোছাঃ শায়লা নাজনীন)</span></td>
+                            <td class="sub-bangla"><span data-bn="বাংলা" data-en="Bangla">বাংলা</span><span class="teacher-name" data-bn="(মোছাঃ লামিয়া খাতুন)" data-en="(Mosammat Lamia Khatun)">(মোছাঃ লামিয়া খাতুন)</span></td>
+                            <td class="sub-english"><span data-bn="ইংরেজি" data-en="English">ইংরেজি</span><span class="teacher-name" data-bn="(মোছাঃ জুই খাতুন)" data-en="(Mosammat Jui Khatun)">(মোছাঃ জুই খাতুন)</span></td>
+                            <td class="sub-math"><span data-bn="গণিত" data-en="Math">গণিত</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ================= CLASS ONE ================= -->
+        <section class="routine-panel" id="class-one">
+            <div class="table-wrapper">
+                <table class="routine-table">
+                    <thead>
+                        <tr><th data-bn="সময়" data-en="Time">সময়</th><th data-bn="শনিবার" data-en="Saturday">শনিবার</th><th data-bn="রবিবার" data-en="Sunday">রবিবার</th><th data-bn="সোমবার" data-en="Monday">সোমবার</th><th data-bn="মঙ্গলবার" data-en="Tuesday">মঙ্গলবার</th><th data-bn="বুধবার" data-en="Wednesday">বুধবার</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-cell">০৯:০০ - ০৯:৪০</td>
+                            <td class="sub-bangla"><span data-bn="বাংলা" data-en="Bangla">বাংলা</span><span class="teacher-name" data-bn="(মোছাঃ আমিনা খাতুন)" data-en="(Mosammat Amina Khatun)">(মোছাঃ আমিনা খাতুন)</span></td>
+                            <td class="sub-english"><span data-bn="ইংরেজি" data-en="English">ইংরেজি</span><span class="teacher-name" data-bn="(মোছাঃ পিয়া খাতুন)" data-en="(Mosammat Piya Khatun)">(মোছাঃ পিয়া খাতুন)</span></td>
+                            <td class="sub-math"><span data-bn="গণিত" data-en="Math">গণিত</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                            <td class="sub-arabic"><span data-bn="আরবি" data-en="Arabic">আরবি</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                            <td class="sub-islam"><span data-bn="ইসলাম ও নৈতিক শিক্ষা" data-en="Islam & Moral Edu.">ইসলাম ও নৈতিক শিক্ষা</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">০৯:৪০ - ১০:২০</td>
+                            <td class="sub-arabic"><span data-bn="আরবি" data-en="Arabic">আরবি</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                            <td class="sub-bangla"><span data-bn="বাংলা" data-en="Bangla">বাংলা</span><span class="teacher-name" data-bn="(মোছাঃ লামিয়া খাতুন)" data-en="(Mosammat Lamia Khatun)">(মোছাঃ লামিয়া খাতুন)</span></td>
+                            <td class="sub-english"><span data-bn="ইংরেজি" data-en="English">ইংরেজি</span><span class="teacher-name" data-bn="(মোছাঃ জুই খাতুন)" data-en="(Mosammat Jui Khatun)">(মোছাঃ জুই খাতুন)</span></td>
+                            <td class="sub-math"><span data-bn="গণিত" data-en="Math">গণিত</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                            <td class="sub-islam"><span data-bn="ইসলাম ও নৈতিক শিক্ষা" data-en="Islam & Moral Edu.">ইসলাম ও নৈতিক শিক্ষা</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                        </tr>
+                        <tr class="break-row"><td class="time-cell">১০:২০ - ১০:৪০</td><td colspan="5" data-bn="বিরতি" data-en="Break">বিরতি</td></tr>
+                        <tr>
+                            <td class="time-cell">১০:৪০ - ১১:২০</td>
+                            <td class="sub-math"><span data-bn="গণিত" data-en="Math">গণিত</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                            <td class="sub-arabic"><span data-bn="আরবি" data-en="Arabic">আরবি</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                            <td class="sub-islam"><span data-bn="ইসলাম ও নৈতিক শিক্ষা" data-en="Islam & Moral Edu.">ইসলাম ও নৈতিক শিক্ষা</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                            <td class="sub-bangla"><span data-bn="বাংলা" data-en="Bangla">বাংলা</span><span class="teacher-name" data-bn="(মোছাঃ আমিনা খাতুন)" data-en="(Mosammat Amina Khatun)">(মোছাঃ আমিনা খাতুন)</span></td>
+                            <td class="sub-english"><span data-bn="ইংরেজি" data-en="English">ইংরেজি</span><span class="teacher-name" data-bn="(মোছাঃ পিয়া খাতুন)" data-en="(Mosammat Piya Khatun)">(মোছাঃ পিয়া খাতুন)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">১১:২০ - ১২:০০</td>
+                            <td class="sub-islam"><span data-bn="ইসলাম ও নৈতিক শিক্ষা" data-en="Islam & Moral Edu.">ইসলাম ও নৈতিক শিক্ষা</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                            <td class="sub-math"><span data-bn="গণিত" data-en="Math">গণিত</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                            <td class="sub-arabic"><span data-bn="আরবি" data-en="Arabic">আরবি</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                            <td class="sub-english"><span data-bn="ইংরেজি" data-en="English">ইংরেজি</span><span class="teacher-name" data-bn="(মোছাঃ জুই খাতুন)" data-en="(Mosammat Jui Khatun)">(মোছাঃ জুই খাতুন)</span></td>
+                            <td class="sub-bangla"><span data-bn="বাংলা" data-en="Bangla">বাংলা</span><span class="teacher-name" data-bn="(মোছাঃ লামিয়া খাতুন)" data-en="(Mosammat Lamia Khatun)">(মোছাঃ লামিয়া খাতুন)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ================= CLASS TWO ================= -->
+        <section class="routine-panel" id="class-two">
+            <div class="table-wrapper">
+                <table class="routine-table">
+                    <thead>
+                        <tr><th data-bn="সময়" data-en="Time">সময়</th><th data-bn="শনিবার" data-en="Saturday">শনিবার</th><th data-bn="রবিবার" data-en="Sunday">রবিবার</th><th data-bn="সোমবার" data-en="Monday">সোমবার</th><th data-bn="মঙ্গলবার" data-en="Tuesday">মঙ্গলবার</th><th data-bn="বুধবার" data-en="Wednesday">বুধবার</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-cell">০৯:০০ - ০৯:৪০</td>
+                            <td class="sub-english"><span data-bn="ইংরেজি" data-en="English">ইংরেজি</span><span class="teacher-name" data-bn="(মোছাঃ পিয়া খাতুন)" data-en="(Mosammat Piya Khatun)">(মোছাঃ পিয়া খাতুন)</span></td>
+                            <td class="sub-math"><span data-bn="গণিত" data-en="Math">গণিত</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                            <td class="sub-bangla"><span data-bn="বাংলা" data-en="Bangla">বাংলা</span><span class="teacher-name" data-bn="(মোছাঃ লামিয়া খাতুন)" data-en="(Mosammat Lamia Khatun)">(মোছাঃ লামিয়া খাতুন)</span></td>
+                            <td class="sub-arabic"><span data-bn="আরবি" data-en="Arabic">আরবি</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                            <td class="sub-islam"><span data-bn="ইসলাম ও নৈতিক শিক্ষা" data-en="Islam & Moral Edu.">ইসলাম ও নৈতিক শিক্ষা</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">০৯:৪০ - ১০:২০</td>
+                            <td class="sub-bangla"><span data-bn="বাংলা" data-en="Bangla">বাংলা</span><span class="teacher-name" data-bn="(মোছাঃ আমিনা খাতুন)" data-en="(Mosammat Amina Khatun)">(মোছাঃ আমিনা খাতুন)</span></td>
+                            <td class="sub-arabic"><span data-bn="আরবি" data-en="Arabic">আরবি</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                            <td class="sub-math"><span data-bn="গণিত" data-en="Math">গণিত</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                            <td class="sub-islam"><span data-bn="ইসলাম ও নৈতিক শিক্ষা" data-en="Islam & Moral Edu.">ইসলাম ও নৈতিক শিক্ষা</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                            <td class="sub-english"><span data-bn="ইংরেজি" data-en="English">ইংরেজি</span><span class="teacher-name" data-bn="(মোছাঃ জুই খাতুন)" data-en="(Mosammat Jui Khatun)">(মোছাঃ জুই খাতুন)</span></td>
+                        </tr>
+                        <tr class="break-row"><td class="time-cell">১০:২০ - ১০:৪০</td><td colspan="5" data-bn="বিরতি" data-en="Break">বিরতি</td></tr>
+                        <tr>
+                            <td class="time-cell">১০:৪০ - ১১:২০</td>
+                            <td class="sub-arabic"><span data-bn="আরবি" data-en="Arabic">আরবি</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                            <td class="sub-english"><span data-bn="ইংরেজি" data-en="English">ইংরেজি</span><span class="teacher-name" data-bn="(মোছাঃ পিয়া খাতুন)" data-en="(Mosammat Piya Khatun)">(মোছাঃ পিয়া খাতুন)</span></td>
+                            <td class="sub-islam"><span data-bn="ইসলাম ও নৈতিক শিক্ষা" data-en="Islam & Moral Edu.">ইসলাম ও নৈতিক শিক্ষা</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                            <td class="sub-math"><span data-bn="গণিত" data-en="Math">গণিত</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                            <td class="sub-bangla"><span data-bn="বাংলা" data-en="Bangla">বাংলা</span><span class="teacher-name" data-bn="(মোছাঃ আমিনা খাতুন)" data-en="(Mosammat Amina Khatun)">(মোছাঃ আমিনা খাতুন)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">১১:২০ - ১২:০০</td>
+                            <td class="sub-math"><span data-bn="গণিত" data-en="Math">গণিত</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                            <td class="sub-bangla"><span data-bn="বাংলা" data-en="Bangla">বাংলা</span><span class="teacher-name" data-bn="(মোছাঃ লামিয়া খাতুন)" data-en="(Mosammat Lamia Khatun)">(মোছাঃ লামিয়া খাতুন)</span></td>
+                            <td class="sub-english"><span data-bn="ইংরেজি" data-en="English">ইংরেজি</span><span class="teacher-name" data-bn="(মোছাঃ জুই খাতুন)" data-en="(Mosammat Jui Khatun)">(মোছাঃ জুই খাতুন)</span></td>
+                            <td class="sub-islam"><span data-bn="ইসলাম ও নৈতিক শিক্ষা" data-en="Islam & Moral Edu.">ইসলাম ও নৈতিক শিক্ষা</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                            <td class="sub-arabic"><span data-bn="আরবি" data-en="Arabic">আরবি</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ================= CLASS THREE ================= -->
+        <section class="routine-panel" id="class-three">
+            <div class="table-wrapper">
+                <table class="routine-table">
+                    <thead>
+                        <tr><th data-bn="সময়" data-en="Time">সময়</th><th data-bn="শনিবার" data-en="Saturday">শনিবার</th><th data-bn="রবিবার" data-en="Sunday">রবিবার</th><th data-bn="সোমবার" data-en="Monday">সোমবার</th><th data-bn="মঙ্গলবার" data-en="Tuesday">মঙ্গলবার</th><th data-bn="বুধবার" data-en="Wednesday">বুধবার</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-cell">০৯:০০ - ০৯:৪০</td>
+                            <td class="sub-bangla"><span data-bn="বাংলা" data-en="Bangla">বাংলা</span><span class="teacher-name" data-bn="(মোছাঃ আমিনা খাতুন)" data-en="(Mosammat Amina Khatun)">(মোছাঃ আমিনা খাতুন)</span></td>
+                            <td class="sub-math"><span data-bn="গণিত" data-en="Math">গণিত</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                            <td class="sub-english"><span data-bn="ইংরেজি" data-en="English">ইংরেজি</span><span class="teacher-name" data-bn="(মোছাঃ পিয়া খাতুন)" data-en="(Mosammat Piya Khatun)">(মোছাঃ পিয়া খাতুন)</span></td>
+                            <td class="sub-science"><span data-bn="বিজ্ঞান" data-en="Science">বিজ্ঞান</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                            <td class="sub-social"><span data-bn="সমাজ" data-en="Social">সমাজ</span><span class="teacher-name" data-bn="(মোছাঃ লামিয়া খাতুন)" data-en="(Mosammat Lamia Khatun)">(মোছাঃ লামিয়া খাতুন)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">০৯:৪০ - ১০:২০</td>
+                            <td class="sub-english"><span data-bn="ইংরেজি" data-en="English">ইংরেজি</span><span class="teacher-name" data-bn="(মোছাঃ জুই খাতুন)" data-en="(Mosammat Jui Khatun)">(মোছাঃ জুই খাতুন)</span></td>
+                            <td class="sub-bangla"><span data-bn="বাংলা" data-en="Bangla">বাংলা</span><span class="teacher-name" data-bn="(মোছাঃ লামিয়া খাতুন)" data-en="(Mosammat Lamia Khatun)">(মোছাঃ লামিয়া খাতুন)</span></td>
+                            <td class="sub-arabic"><span data-bn="আরবি" data-en="Arabic">আরবি</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                            <td class="sub-math"><span data-bn="গণিত" data-en="Math">গণিত</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                            <td class="sub-islam"><span data-bn="ইসলাম ও নৈতিক শিক্ষা" data-en="Islam & Moral Edu.">ইসলাম ও নৈতিক শিক্ষা</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                        </tr>
+                        <tr class="break-row"><td class="time-cell">১০:২০ - ১০:৪০</td><td colspan="5" data-bn="বিরতি" data-en="Break">বিরতি</td></tr>
+                        <tr>
+                            <td class="time-cell">১০:৪০ - ১১:২০</td>
+                            <td class="sub-math"><span data-bn="গণিত" data-en="Math">গণিত</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                            <td class="sub-arabic"><span data-bn="আরবি" data-en="Arabic">আরবি</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                            <td class="sub-science"><span data-bn="বিজ্ঞান" data-en="Science">বিজ্ঞান</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                            <td class="sub-english"><span data-bn="ইংরেজি" data-en="English">ইংরেজি</span><span class="teacher-name" data-bn="(মোছাঃ পিয়া খাতুন)" data-en="(Mosammat Piya Khatun)">(মোছাঃ পিয়া খাতুন)</span></td>
+                            <td class="sub-bangla"><span data-bn="বাংলা" data-en="Bangla">বাংলা</span><span class="teacher-name" data-bn="(মোছাঃ আমিনা খাতুন)" data-en="(Mosammat Amina Khatun)">(মোছাঃ আমিনা খাতুন)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">১১:২০ - ১২:০০</td>
+                            <td class="sub-islam"><span data-bn="ইসলাম ও নৈতিক শিক্ষা" data-en="Islam & Moral Edu.">ইসলাম ও নৈতিক শিক্ষা</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                            <td class="sub-social"><span data-bn="সমাজ" data-en="Social">সমাজ</span><span class="teacher-name" data-bn="(মোছাঃ লামিয়া খাতুন)" data-en="(Mosammat Lamia Khatun)">(মোছাঃ লামিয়া খাতুন)</span></td>
+                            <td class="sub-math"><span data-bn="গণিত" data-en="Math">গণিত</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                            <td class="sub-bangla"><span data-bn="বাংলা" data-en="Bangla">বাংলা</span><span class="teacher-name" data-bn="(মোছাঃ জুই খাতুন)" data-en="(Mosammat Jui Khatun)">(মোছাঃ জুই খাতুন)</span></td>
+                            <td class="sub-science"><span data-bn="বিজ্ঞান" data-en="Science">বিজ্ঞান</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ================= CLASS FOUR ================= -->
+        <section class="routine-panel" id="class-four">
+            <div class="table-wrapper">
+                <table class="routine-table">
+                    <thead>
+                        <tr><th data-bn="সময়" data-en="Time">সময়</th><th data-bn="শনিবার" data-en="Saturday">শনিবার</th><th data-bn="রবিবার" data-en="Sunday">রবিবার</th><th data-bn="সোমবার" data-en="Monday">সোমবার</th><th data-bn="মঙ্গলবার" data-en="Tuesday">মঙ্গলবার</th><th data-bn="বুধবার" data-en="Wednesday">বুধবার</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="time-cell">০৯:০০ - ০৯:৪০</td>
+                            <td class="sub-math"><span data-bn="গণিত" data-en="Math">গণিত</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                            <td class="sub-science"><span data-bn="বিজ্ঞান" data-en="Science">বিজ্ঞান</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                            <td class="sub-english"><span data-bn="ইংরেজি" data-en="English">ইংরেজি</span><span class="teacher-name" data-bn="(মোছাঃ জুই খাতুন)" data-en="(Mosammat Jui Khatun)">(মোছাঃ জুই খাতুন)</span></td>
+                            <td class="sub-bangla"><span data-bn="বাংলা" data-en="Bangla">বাংলা</span><span class="teacher-name" data-bn="(মোছাঃ আমিনা খাতুন)" data-en="(Mosammat Amina Khatun)">(মোছাঃ আমিনা খাতুন)</span></td>
+                            <td class="sub-islam"><span data-bn="ইসলাম ও নৈতিক শিক্ষা" data-en="Islam & Moral Edu.">ইসলাম ও নৈতিক শিক্ষা</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">০৯:৪০ - ১০:২০</td>
+                            <td class="sub-bangla"><span data-bn="বাংলা" data-en="Bangla">বাংলা</span><span class="teacher-name" data-bn="(মোছাঃ লামিয়া খাতুন)" data-en="(Mosammat Lamia Khatun)">(মোছাঃ লামিয়া খাতুন)</span></td>
+                            <td class="sub-english"><span data-bn="ইংরেজি" data-en="English">ইংরেজি</span><span class="teacher-name" data-bn="(মোছাঃ পিয়া খাতুন)" data-en="(Mosammat Piya Khatun)">(মোছাঃ পিয়া খাতুন)</span></td>
+                            <td class="sub-math"><span data-bn="গণিত" data-en="Math">গণিত</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                            <td class="sub-social"><span data-bn="সমাজ" data-en="Social">সমাজ</span><span class="teacher-name" data-bn="(মোছাঃ জুই খাতুন)" data-en="(Mosammat Jui Khatun)">(মোছাঃ জুই খাতুন)</span></td>
+                            <td class="sub-science"><span data-bn="বিজ্ঞান" data-en="Science">বিজ্ঞান</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                        </tr>
+                        <tr class="break-row"><td class="time-cell">১০:২০ - ১০:৪০</td><td colspan="5" data-bn="বিরতি" data-en="Break">বিরতি</td></tr>
+                        <tr>
+                            <td class="time-cell">১০:৪০ - ১১:২০</td>
+                            <td class="sub-english"><span data-bn="ইংরেজি" data-en="English">ইংরেজি</span><span class="teacher-name" data-bn="(মোছাঃ জুই খাতুন)" data-en="(Mosammat Jui Khatun)">(মোছাঃ জুই খাতুন)</span></td>
+                            <td class="sub-math"><span data-bn="গণিত" data-en="Math">গণিত</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                            <td class="sub-bangla"><span data-bn="বাংলা" data-en="Bangla">বাংলা</span><span class="teacher-name" data-bn="(মোছাঃ আমিনা খাতুন)" data-en="(Mosammat Amina Khatun)">(মোছাঃ আমিনা খাতুন)</span></td>
+                            <td class="sub-arabic"><span data-bn="আরবি" data-en="Arabic">আরবি</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                            <td class="sub-social"><span data-bn="সমাজ" data-en="Social">সমাজ</span><span class="teacher-name" data-bn="(মোছাঃ পিয়া খাতুন)" data-en="(Mosammat Piya Khatun)">(মোছাঃ পিয়া খাতুন)</span></td>
+                        </tr>
+                        <tr>
+                            <td class="time-cell">১১:২০ - ১২:০০</td>
+                            <td class="sub-arabic"><span data-bn="আরবি" data-en="Arabic">আরবি</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                            <td class="sub-islam"><span data-bn="ইসলাম ও নৈতিক শিক্ষা" data-en="Islam & Moral Edu.">ইসলাম ও নৈতিক শিক্ষা</span><span class="teacher-name" data-bn="(মোঃ শিহাব শেখ)" data-en="(Md. Shihab Sheikh)">(মোঃ শিহাব শেখ)</span></td>
+                            <td class="sub-science"><span data-bn="বিজ্ঞান" data-en="Science">বিজ্ঞান</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                            <td class="sub-math"><span data-bn="গণিত" data-en="Math">গণিত</span><span class="teacher-name" data-bn="(আরবিন ইসলাম রাসেল)" data-en="(Arin Islam Rasel)">(আরবিন ইসলাম রাসেল)</span></td>
+                            <td class="sub-bangla"><span data-bn="বাংলা" data-en="Bangla">বাংলা</span><span class="teacher-name" data-bn="(মোছাঃ লামিয়া খাতুন)" data-en="(Mosammat Lamia Khatun)">(মোছাঃ লামিয়া খাতুন)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="site-footer animated-fade-in">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-bn="দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams Nooraniya Model Academy">দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</h3>
+                    <p data-bn="কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।" data-en="Kutirchar Purbo Para, Kamarkhanda, Sirajganj.">কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/language.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const classBtns = document.querySelectorAll(".class-btn");
+            const panels = document.querySelectorAll(".routine-panel");
+            const routineTitle = document.getElementById("routineTitle");
+            const printBtn = document.getElementById("printRoutine");
+
+            classBtns.forEach(btn => {
+                btn.addEventListener("click", function () {
+                    classBtns.forEach(b => b.classList.remove("active"));
+                    panels.forEach(p => p.classList.remove("active"));
+                    this.classList.add("active");
+                    
+                    const targetId = this.getAttribute("data-class");
+                    const targetPanel = document.getElementById(targetId);
+                    if (targetPanel) targetPanel.classList.add("active");
+                    
+                    // টাইটেল আপডেট (ভাষা অনুযায়ী)
+                    const isEnglish = document.documentElement.lang === "en";
+                    const titleText = isEnglish ? this.getAttribute("data-title-en") : this.getAttribute("data-title-bn");
+                    routineTitle.textContent = isEnglish ? `${titleText} Routine` : `${titleText}র ক্লাস রুটিন`;
+                });
+            });
+
+            if (printBtn) {
+                printBtn.addEventListener("click", function () {
+                    window.print();
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-bn="গ্যালারি | দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Gallery | Dawarus Shams Nooraniya Model Academy">গ্যালারি | দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</title>
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg?v=1.0">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        .gallery-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 25px; }
+        .filter-btn { background: #fff; color: var(--primary-dark); border: 1px solid var(--border-color); padding: 8px 18px; border-radius: 30px; cursor: pointer; font-weight: 600; transition: var(--transition); }
+        .filter-btn.active, .filter-btn:hover { background: var(--primary-light); color: #fff; border-color: var(--primary-light); box-shadow: 0 0 10px rgba(7,132,92,0.3); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .gallery-item { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); cursor: pointer; position: relative; height: 220px; transition: var(--transition); }
+        .gallery-item:hover { transform: translateY(-5px); box-shadow: 0 0 15px rgba(7, 132, 92, 0.4); }
+        .gallery-placeholder { width: 100%; height: 100%; background: linear-gradient(135deg, #e0eee8, #c8e4d7); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--primary-light); }
+        .gallery-placeholder i { font-size: 40px; margin-bottom: 10px; }
+        .gallery-item .overlay-text { position: absolute; bottom: 0; left: 0; width: 100%; padding: 20px 15px 10px; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: #fff; font-weight: 600; }
+        .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 9999; align-items: center; justify-content: center; flex-direction: column; }
+        .lightbox.active { display: flex; }
+        .lightbox img { max-width: 90%; max-height: 80vh; border-radius: 8px; }
+        .lightbox-close { position: absolute; top: 20px; right: 30px; color: #fff; font-size: 40px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="assets/images/logo.svg" alt="Logo" class="site-logo" onerror="this.style.display='none'">
+            <h2 data-bn="দাউয়ারুস শাম্স<br>নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams<br>Nooraniya Model Academy">দাউয়ারুস শাম্স<br>নূরানীয়া মডেল একাডেমী</h2>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="index"><i class="fa-solid fa-house"></i> <span data-bn="হোম" data-en="Home">হোম</span></a></li>
+            <li><a href="about"><i class="fa-solid fa-circle-info"></i> <span data-bn="পরিচিতি" data-en="About">পরিচিতি</span></a></li>
+            <li><a href="administration"><i class="fa-solid fa-building"></i> <span data-bn="প্রশাসন" data-en="Administration">প্রশাসন</span></a></li>
+            <li><a href="academic"><i class="fa-solid fa-book"></i> <span data-bn="একাডেমিক" data-en="Academic">একাডেমিক</span></a></li>
+            <li><a href="class-routine"><i class="fa-solid fa-clock"></i> <span data-bn="ক্লাস রুটিন" data-en="Class Routine">ক্লাস রুটিন</span></a></li>
+            <li><a href="teachers"><i class="fa-solid fa-chalkboard-user"></i> <span data-bn="শিক্ষকবৃন্দ" data-en="Teachers">শিক্ষকবৃন্দ</span></a></li>
+            <li><a href="students"><i class="fa-solid fa-user-graduate"></i> <span data-bn="শিক্ষার্থী" data-en="Students">শিক্ষার্থী</span></a></li>
+            <li><a href="results"><i class="fa-solid fa-chart-simple"></i> <span data-bn="ফলাফল" data-en="Results">ফলাফল</span></a></li>
+            <li><a href="admission"><i class="fa-solid fa-file-signature"></i> <span data-bn="ভর্তি" data-en="Admission">ভর্তি</span></a></li>
+            <li><a href="notices"><i class="fa-solid fa-bullhorn"></i> <span data-bn="নোটিশ" data-en="Notices">নোটিশ</span></a></li>
+            <li><a href="gallery" class="active"><i class="fa-solid fa-images"></i> <span data-bn="গ্যালারি" data-en="Gallery">গ্যালারি</span></a></li>
+            <li><a href="contact"><i class="fa-solid fa-phone"></i> <span data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</span></a></li>
+        </ul>
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+        <header class="top-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+                <h1 data-bn="ফটো গ্যালারি" data-en="Photo Gallery">ফটো গ্যালারি</h1>
+            </div>
+            <div class="header-right">
+                <div class="language-switcher">
+                    <button class="lang-btn active" data-lang="bn">বাংলা</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <span class="admin-name" data-bn="দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams Nooraniya Model Academy">দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</span> 
+            </div>
+        </header>
+
+        <section class="hero-banner animated-fade-in">
+            <div class="hero-content">
+                <h2 data-bn="আমাদের স্মরণীয় মুহূর্ত" data-en="Our Memorable Moments">আমাদের স্মরণীয় মুহূর্ত</h2>
+                <p data-bn="প্রতিষ্ঠানের বিভিন্ন অনুষ্ঠান, শিক্ষা কার্যক্রম এবং সুন্দর পরিবেশের ছবি এক নজরে দেখুন।" data-en="View photos of various events, educational activities, and beautiful environments of the institution at a glance.">প্রতিষ্ঠানের বিভিন্ন অনুষ্ঠান, শিক্ষা কার্যক্রম এবং সুন্দর পরিবেশের ছবি এক নজরে দেখুন।</p>
+            </div>
+        </section>
+
+        <!-- Filters -->
+        <div class="gallery-filters animated-fade-in">
+            <button class="filter-btn active" data-filter="all" data-bn="সকল ছবি" data-en="All Photos">সকল ছবি</button>
+            <button class="filter-btn" data-filter="campus" data-bn="প্রতিষ্ঠান" data-en="Campus">প্রতিষ্ঠান</button>
+            <button class="filter-btn" data-filter="classroom" data-bn="শ্রেণিকক্ষ" data-en="Classroom">শ্রেণিকক্ষ</button>
+            <button class="filter-btn" data-filter="event" data-bn="অনুষ্ঠান" data-en="Event">অনুষ্ঠান</button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid animated-slide-up" id="galleryGrid">
+            <!-- Image 1 -->
+            <div class="gallery-item" data-category="campus" onclick="openLightbox('', 'প্রতিষ্ঠানের মূল ভবন')">
+                <div class="gallery-placeholder"><i class="fa-solid fa-school"></i><span data-bn="ছবি শীঘ্রই যুক্ত হবে" data-en="Image coming soon">ছবি শীঘ্রই যুক্ত হবে</span></div>
+                <div class="overlay-text" data-bn="প্রতিষ্ঠানের মূল ভবন" data-en="Main Building">প্রতিষ্ঠানের মূল ভবন</div>
+            </div>
+            <!-- Image 2 -->
+            <div class="gallery-item" data-category="classroom" onclick="openLightbox('', 'শ্রেণিকক্ষ')">
+                <div class="gallery-placeholder"><i class="fa-solid fa-chalkboard"></i><span data-bn="ছবি শীঘ্রই যুক্ত হবে" data-en="Image coming soon">ছবি শীঘ্রই যুক্ত হবে</span></div>
+                <div class="overlay-text" data-bn="শ্রেণিকক্ষ" data-en="Classroom">শ্রেণিকক্ষ</div>
+            </div>
+            <!-- Image 3 -->
+            <div class="gallery-item" data-category="event" onclick="openLightbox('', 'বার্ষিক পুরস্কার বিতরণী')">
+                <div class="gallery-placeholder"><i class="fa-solid fa-award"></i><span data-bn="ছবি শীঘ্রই যুক্ত হবে" data-en="Image coming soon">ছবি শীঘ্রই যুক্ত হবে</span></div>
+                <div class="overlay-text" data-bn="বার্ষিক পুরস্কার বিতরণী" data-en="Annual Prize Giving">বার্ষিক পুরস্কার বিতরণী</div>
+            </div>
+        </div>
+
+        <!-- Lightbox Modal -->
+        <div class="lightbox" id="lightbox">
+            <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+            <img src="" id="lightboxImg" alt="Gallery Image">
+            <p style="color:#fff; margin-top:15px; font-size:18px;" id="lightboxText"></p>
+        </div>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="site-footer animated-fade-in">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-bn="দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams Nooraniya Model Academy">দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</h3>
+                    <p data-bn="কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।" data-en="Kutirchar Purbo Para, Kamarkhanda, Sirajganj.">কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/language.js"></script>
+    <script>
+        // Gallery Filter Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filterValue = btn.getAttribute('data-filter');
+                galleryItems.forEach(item => {
+                    item.style.display = (filterValue === 'all' || item.getAttribute('data-category') === filterValue) ? 'block' : 'none';
+                });
+            });
+        });
+
+        // Lightbox Logic
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxText = document.getElementById('lightboxText');
+        
+        function openLightbox(src, caption) {
+            lightbox.classList.add('active');
+            lightboxText.innerText = caption;
+            lightboxImg.src = src;
+            // যদি ছবি না থাকে তবে ইমেজ ট্যাগ লুকিয়ে ফেলবে, শুধু টেক্সট দেখাবে
+            lightboxImg.style.display = src ? 'block' : 'none';
+        }
+        
+        function closeLightbox() { 
+            lightbox.classList.remove('active'); 
+        }
+    </script>
+</body>
+</html>

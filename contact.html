@@ -32,7 +32,7 @@
         .contact-card:hover { transform: translateY(-5px); box-shadow: 0 0 15px rgba(7, 132, 92, 0.3); }
         
         .contact-icon { width: 60px; height: 60px; background: #e8f6ef; color: var(--primary-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 15px; transition: var(--transition); }
-        .contact-card:hover .contact-icon { background: var(--primary-light); color: #fff; } /* হোভার করলে আইকনের রঙ বদলাবে */
+        .contact-card:hover .contact-icon { background: var(--primary-light); color: #fff; }
 
         .contact-form-wrapper { background: #fff; border-radius: 12px; padding: 30px; box-shadow: var(--shadow-sm); margin-bottom: 30px; }
         .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
@@ -41,6 +41,11 @@
         .form-group input, .form-group textarea { width: 100%; padding: 12px 15px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14.5px; background: var(--bg-color); font-family: inherit; }
         .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--primary-light); box-shadow: 0 0 10px rgba(7, 132, 92, 0.2); }
         .map-container iframe { width: 100%; height: 350px; border: none; border-radius: 12px; box-shadow: var(--shadow-sm); }
+        
+        /* ফুটারের লিংক স্টাইল */
+        .footer-section a { color: inherit; text-decoration: none; transition: var(--transition); }
+        .footer-section a:hover { color: var(--accent-gold); }
+
         @media (max-width: 768px) { .contact-form { grid-template-columns: 1fr; } .form-group.full-width { grid-column: auto; } }
     </style>
 </head>
@@ -104,13 +109,12 @@
                 </a>
             </div>
 
-            <!-- Mobile Card (Phone Dialer) -->
+            <!-- Mobile Card (Phone Dialer) - Updated -->
             <div class="contact-card">
-                <!-- আপনার আসল ফোন নম্বরটি এখানে বসাবেন (যেমন: tel:+8801700000000) -->
-                <a href="tel:+8801700000000">
+                <a href="tel:+8801759201404">
                     <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
                     <h3 data-bn="মোবাইল" data-en="Mobile">মোবাইল</h3>
-                    <p data-bn="+৮৮০ ১৭XX-XXXXXX" data-en="+880 17XX-XXXXXX">+৮৮০ ১৭XX-XXXXXX</p>
+                    <p data-bn="০১৭৫৯-২০১৪০৪" data-en="01759201404">০১৭৫৯-২০১৪০৪</p>
                 </a>
             </div>
 
@@ -160,7 +164,28 @@
                 <div class="footer-section">
                     <h3 data-bn="দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams Nooraniya Model Academy">দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</h3>
                     <p data-bn="কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।" data-en="Kutirchar Purbo Para, Kamarkhanda, Sirajganj.">কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।</p>
+                    <p data-bn="প্রতিষ্ঠিত: ২০২৫" data-en="Established: 2025">প্রতিষ্ঠিত: ২০২৫</p>
                 </div>
+                
+                <div class="footer-section">
+                    <h4 data-bn="গুরুত্বপূর্ণ লিংক" data-en="Important Links">গুরুত্বপূর্ণ লিংক</h4>
+                    <ul>
+                        <li><a href="about" data-bn="আমাদের সম্পর্কে" data-en="About Us">আমাদের সম্পর্কে</a></li>
+                        <li><a href="admission" data-bn="ভর্তি তথ্য" data-en="Admission Info">ভর্তি তথ্য</a></li>
+                        <li><a href="results" data-bn="পরীক্ষার ফলাফল" data-en="Exam Results">পরীক্ষার ফলাফল</a></li>
+                        <li><a href="contact" data-bn="যোগাযোগ করুন" data-en="Contact Us">যোগাযোগ করুন</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</h4>
+                    <p><i class="fa-solid fa-phone"></i> <a href="tel:+8801759201404" data-bn="মোবাইল: ০১৭৫৯-২০১৪০৪" data-en="Mobile: 01759201404">মোবাইল: ০১৭৫৯-২০১৪০৪</a></p>
+                    <p><i class="fa-solid fa-envelope"></i> <a href="mailto:mdshihabshak62@gmail.com" data-bn="ইমেইল: mdshihabshak62@gmail.com" data-en="Email: mdshihabshak62@gmail.com">ইমেইল: mdshihabshak62@gmail.com</a></p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-bn="&copy; ২০২৫ দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী। সর্বস্বত্ব সংরক্ষিত।" data-en="&copy; 2025 Dawarus Shams Nooraniya Model Academy. All rights reserved.">&copy; ২০২৫ দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী। সর্বস্বত্ব সংরক্ষিত।</p>
             </div>
         </footer>
     </main>

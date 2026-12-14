@@ -140,7 +140,10 @@
             <form id="admissionForm" class="admission-form" method="POST" action="https://sheetdb.io/api/v1/ma03efqufq6hp">
                 
                 <!-- ================= STUDENT INFO ================= -->
-                <div class="form-section-title"><i class="fa-solid fa-user-graduate text-primary"></i> শিক্ষার্থীর তথ্য (Student Info)</div>
+                <div class="form-section-title">
+                    <i class="fa-solid fa-user-graduate text-primary"></i> 
+                    <span data-bn="শিক্ষার্থীর তথ্য" data-en="Student Info">শিক্ষার্থীর তথ্য</span>
+                </div>
 
                 <div class="form-group full-width">
                     <label data-bn="শিক্ষার্থীর ছবি (পাসপোর্ট সাইজ, নীল ব্যাকগ্রাউন্ড) *" data-en="Student Photo (Passport Size, Blue Background) *">শিক্ষার্থীর ছবি (পাসপোর্ট সাইজ, নীল ব্যাকগ্রাউন্ড) *</label>
@@ -154,42 +157,45 @@
 
                 <div class="form-group">
                     <label data-bn="শিক্ষার্থীর নাম *" data-en="Student Name *">শিক্ষার্থীর নাম *</label>
-                    <input type="text" name="data[StudentName]" placeholder="শিক্ষার্থীর নাম লিখুন" required>
+                    <input type="text" name="data[StudentName]" data-bn-placeholder="শিক্ষার্থীর নাম লিখুন" data-en-placeholder="Enter student name" placeholder="শিক্ষার্থীর নাম লিখুন" required>
                 </div>
 
                 <div class="form-group">
                     <label data-bn="শ্রেণি *" data-en="Class *">শ্রেণি *</label>
                     <select name="data[Class]" required>
-                        <option value="">শ্রেণি নির্বাচন করুন</option>
-                        <option value="Nursery">শিশু শ্রেণি</option>
-                        <option value="Class One">প্রথম শ্রেণি</option>
-                        <option value="Class Two">দ্বিতীয় শ্রেণি</option>
-                        <option value="Class Three">তৃতীয় শ্রেণি</option>
-                        <option value="Class Four">চতুর্থ শ্রেণি</option>
+                        <option value="" data-bn="শ্রেণি নির্বাচন করুন" data-en="Select Class">শ্রেণি নির্বাচন করুন</option>
+                        <option value="Nursery" data-bn="শিশু শ্রেণি" data-en="Nursery">শিশু শ্রেণি</option>
+                        <option value="Class One" data-bn="প্রথম শ্রেণি" data-en="Class One">প্রথম শ্রেণি</option>
+                        <option value="Class Two" data-bn="দ্বিতীয় শ্রেণি" data-en="Class Two">দ্বিতীয় শ্রেণি</option>
+                        <option value="Class Three" data-bn="তৃতীয় শ্রেণি" data-en="Class Three">তৃতীয় শ্রেণি</option>
+                        <option value="Class Four" data-bn="চতুর্থ শ্রেণি" data-en="Class Four">চতুর্থ শ্রেণি</option>
                     </select>
                 </div>
 
                 <div class="form-group">
                     <label data-bn="শিক্ষার্থীর জন্ম নিবন্ধন নম্বর *" data-en="Student Birth Reg. Number *">শিক্ষার্থীর জন্ম নিবন্ধন নম্বর *</label>
-                    <input type="text" name="data[BirthReg]" placeholder="১৭ ডিজিটের জন্ম নিবন্ধন নম্বর" required>
+                    <input type="text" name="data[BirthReg]" data-bn-placeholder="১৭ ডিজিটের জন্ম নিবন্ধন নম্বর" data-en-placeholder="17 digit birth registration number" placeholder="১৭ ডিজিটের জন্ম নিবন্ধন নম্বর" required>
                 </div>
 
                 <div class="form-group">
                     <label data-bn="পূর্ববর্তী শিক্ষাপ্রতিষ্ঠান (যদি থাকে)" data-en="Previous School (if any)">পূর্ববর্তী শিক্ষাপ্রতিষ্ঠান (যদি থাকে)</label>
-                    <input type="text" name="data[PreviousSchool]" placeholder="প্রতিষ্ঠানের নাম লিখুন">
+                    <input type="text" name="data[PreviousSchool]" data-bn-placeholder="প্রতিষ্ঠানের নাম লিখুন" data-en-placeholder="Enter institution name" placeholder="প্রতিষ্ঠানের নাম লিখুন">
                 </div>
 
                 <!-- ================= PARENTS INFO ================= -->
-                <div class="form-section-title"><i class="fa-solid fa-people-group text-primary"></i> পিতা-মাতার তথ্য (Parents Info)</div>
+                <div class="form-section-title">
+                    <i class="fa-solid fa-people-group text-primary"></i> 
+                    <span data-bn="পিতা-মাতার তথ্য" data-en="Parents Info">পিতা-মাতার তথ্য</span>
+                </div>
 
                 <div class="form-group">
                     <label data-bn="পিতার নাম *" data-en="Father's Name *">পিতার নাম *</label>
-                    <input type="text" name="data[FatherName]" placeholder="পিতার নাম লিখুন" required>
+                    <input type="text" name="data[FatherName]" data-bn-placeholder="পিতার নাম লিখুন" data-en-placeholder="Enter father's name" placeholder="পিতার নাম লিখুন" required>
                 </div>
 
                 <div class="form-group">
                     <label data-bn="মাতার নাম *" data-en="Mother's Name *">মাতার নাম *</label>
-                    <input type="text" name="data[MotherName]" placeholder="মাতার নাম লিখুন" required>
+                    <input type="text" name="data[MotherName]" data-bn-placeholder="মাতার নাম লিখুন" data-en-placeholder="Enter mother's name" placeholder="মাতার নাম লিখুন" required>
                 </div>
 
                 <!-- Toggle for Common Contact -->
@@ -204,11 +210,11 @@
                 <div id="commonParentFields" class="address-fields-grid" style="display: grid;">
                     <div class="form-group">
                         <label data-bn="মোবাইল নম্বর *" data-en="Mobile Number *">মোবাইল নম্বর *</label>
-                        <input type="tel" name="data[CommonMobile]" id="commonMobile" placeholder="মোবাইল নম্বর লিখুন" required>
+                        <input type="tel" name="data[CommonMobile]" id="commonMobile" data-bn-placeholder="মোবাইল নম্বর লিখুন" data-en-placeholder="Enter mobile number" placeholder="মোবাইল নম্বর লিখুন" required>
                     </div>
                     <div class="form-group">
                         <label data-bn="হোয়াটসঅ্যাপ নম্বর (ঐচ্ছিক)" data-en="WhatsApp Number (Optional)">হোয়াটসঅ্যাপ নম্বর (ঐচ্ছিক)</label>
-                        <input type="tel" name="data[CommonWhatsApp]" placeholder="হোয়াটসঅ্যাপ নম্বর লিখুন">
+                        <input type="tel" name="data[CommonWhatsApp]" data-bn-placeholder="হোয়াটসঅ্যাপ নম্বর লিখুন" data-en-placeholder="Enter WhatsApp number" placeholder="হোয়াটসঅ্যাপ নম্বর লিখুন">
                     </div>
                 </div>
 
@@ -216,67 +222,73 @@
                 <div id="separateParentFields" class="address-fields-grid" style="display: none;">
                     <div class="form-group">
                         <label data-bn="পিতার মোবাইল নম্বর *" data-en="Father's Mobile Number *">পিতার মোবাইল নম্বর *</label>
-                        <input type="tel" name="data[FatherMobile]" id="fatherMobile" placeholder="পিতার মোবাইল নম্বর">
+                        <input type="tel" name="data[FatherMobile]" id="fatherMobile" data-bn-placeholder="পিতার মোবাইল নম্বর" data-en-placeholder="Father's mobile number" placeholder="পিতার মোবাইল নম্বর">
                     </div>
                     <div class="form-group">
                         <label data-bn="মাতার মোবাইল নম্বর *" data-en="Mother's Mobile Number *">মাতার মোবাইল নম্বর *</label>
-                        <input type="tel" name="data[MotherMobile]" id="motherMobile" placeholder="মাতার মোবাইল নম্বর">
+                        <input type="tel" name="data[MotherMobile]" id="motherMobile" data-bn-placeholder="মাতার মোবাইল নম্বর" data-en-placeholder="Mother's mobile number" placeholder="মাতার মোবাইল নম্বর">
                     </div>
                 </div>
 
                 <!-- ================= GUARDIAN INFO ================= -->
-                <div class="form-section-title"><i class="fa-solid fa-user-shield text-primary"></i> অভিভাবকের তথ্য (Guardian Info)</div>
+                <div class="form-section-title">
+                    <i class="fa-solid fa-user-shield text-primary"></i> 
+                    <span data-bn="অভিভাবকের তথ্য" data-en="Guardian Info">অভিভাবকের তথ্য</span>
+                </div>
 
                 <div class="form-group">
                     <label data-bn="স্থানীয় অভিভাবকের নাম *" data-en="Local Guardian's Name *">স্থানীয় অভিভাবকের নাম *</label>
-                    <input type="text" name="data[GuardianName]" placeholder="অভিভাবকের নাম লিখুন" required>
+                    <input type="text" name="data[GuardianName]" data-bn-placeholder="অভিভাবকের নাম লিখুন" data-en-placeholder="Enter guardian's name" placeholder="অভিভাবকের নাম লিখুন" required>
                 </div>
 
                 <div class="form-group">
                     <label data-bn="শিক্ষার্থীর সাথে সম্পর্ক *" data-en="Relation with Student *">শিক্ষার্থীর সাথে সম্পর্ক *</label>
                     <select name="data[GuardianRelation]" required>
-                        <option value="">নির্বাচন করুন</option>
-                        <option value="পিতা">পিতা</option>
-                        <option value="মাতা">মাতা</option>
-                        <option value="ভাই">ভাই</option>
-                        <option value="বোন">বোন</option>
-                        <option value="চাচা">চাচা</option>
-                        <option value="মামা">মামা</option>
-                        <option value="অন্যান্য">অন্যান্য</option>
+                        <option value="" data-bn="নির্বাচন করুন" data-en="Select">নির্বাচন করুন</option>
+                        <option value="পিতা" data-bn="পিতা" data-en="Father">পিতা</option>
+                        <option value="মাতা" data-bn="মাতা" data-en="Mother">মাতা</option>
+                        <option value="ভাই" data-bn="ভাই" data-en="Brother">ভাই</option>
+                        <option value="বোন" data-bn="বোন" data-en="Sister">বোন</option>
+                        <option value="চাচা" data-bn="চাচা" data-en="Uncle">চাচা</option>
+                        <option value="মামা" data-bn="মামা" data-en="Uncle (Maternal)">মামা</option>
+                        <option value="অন্যান্য" data-bn="অন্যান্য" data-en="Other">অন্যান্য</option>
                     </select>
                 </div>
 
                 <div class="form-group full-width">
                     <label data-bn="অভিভাবকের মোবাইল নম্বর *" data-en="Guardian's Mobile Number *">অভিভাবকের মোবাইল নম্বর *</label>
-                    <input type="tel" name="data[GuardianMobile]" placeholder="অভিভাবকের মোবাইল নম্বর" required>
+                    <input type="tel" name="data[GuardianMobile]" data-bn-placeholder="অভিভাবকের মোবাইল নম্বর" data-en-placeholder="Guardian's mobile number" placeholder="অভিভাবকের মোবাইল নম্বর" required>
                 </div>
 
                 <!-- ================= PRESENT ADDRESS ================= -->
-                <div class="form-section-title"><i class="fa-solid fa-location-dot text-primary"></i> বর্তমান ঠিকানা (Present Address)</div>
+                <div class="form-section-title">
+                    <i class="fa-solid fa-location-dot text-primary"></i> 
+                    <span data-bn="বর্তমান ঠিকানা" data-en="Present Address">বর্তমান ঠিকানা</span>
+                </div>
 
                 <div class="form-group">
                     <label data-bn="গ্রাম/এলাকা *" data-en="Village/Area *">গ্রাম/এলাকা *</label>
-                    <input type="text" name="data[PreVillage]" placeholder="গ্রাম বা এলাকার নাম" required>
+                    <input type="text" name="data[PreVillage]" data-bn-placeholder="গ্রাম বা এলাকার নাম" data-en-placeholder="Village or area name" placeholder="গ্রাম বা এলাকার নাম" required>
                 </div>
 
                 <div class="form-group">
                     <label data-bn="ডাকঘর *" data-en="Post Office *">ডাকঘর *</label>
-                    <input type="text" name="data[PrePostOffice]" placeholder="ডাকঘরের নাম" required>
+                    <input type="text" name="data[PrePostOffice]" data-bn-placeholder="ডাকঘরের নাম" data-en-placeholder="Post office name" placeholder="ডাকঘরের নাম" required>
                 </div>
 
                 <div class="form-group">
                     <label data-bn="থানা/উপজেলা *" data-en="Police Station/Upazila *">থানা/উপজেলা *</label>
-                    <input type="text" name="data[PreUpazila]" placeholder="থানা বা উপজেলার নাম" required>
+                    <input type="text" name="data[PreUpazila]" data-bn-placeholder="থানা বা উপজেলার নাম" data-en-placeholder="Police station or upazila name" placeholder="থানা বা উপজেলার নাম" required>
                 </div>
 
                 <div class="form-group">
                     <label data-bn="জেলা/শহর *" data-en="District/City *">জেলা/শহর *</label>
-                    <input type="text" name="data[PreDistrict]" placeholder="জেলা বা শহরের নাম" required>
+                    <input type="text" name="data[PreDistrict]" data-bn-placeholder="জেলা বা শহরের নাম" data-en-placeholder="District or city name" placeholder="জেলা বা শহরের নাম" required>
                 </div>
 
                 <div class="form-group">
                     <label data-bn="পোস্ট কোড *" data-en="Postal Code *">পোস্ট কোড *</label>
-                    <input type="text" name="data[PrePostalCode]" placeholder="৪ ডিজিটের পোস্ট কোড" required>
+                    <input type="text" name="data[PrePostalCode]" data-bn-placeholder="৪ ডিজিটের পোস্ট কোড" data-en-placeholder="4 digit postal code" placeholder="৪ ডিজিটের পোস্ট কোড" required>
                 </div>
 
                 <!-- Permanent Address Checkbox -->
@@ -289,34 +301,40 @@
 
                 <!-- ================= PERMANENT ADDRESS ================= -->
                 <div id="permanentAddressFields" class="address-fields-grid" style="display: none;">
-                    <div class="form-section-title" style="margin-top: 0; border: none; margin-bottom: 0;"><i class="fa-solid fa-map-location-dot text-primary"></i> স্থায়ী ঠিকানা (Permanent Address)</div>
+                    <div class="form-section-title" style="margin-top: 0; border: none; margin-bottom: 0;">
+                        <i class="fa-solid fa-map-location-dot text-primary"></i> 
+                        <span data-bn="স্থায়ী ঠিকানা" data-en="Permanent Address">স্থায়ী ঠিকানা</span>
+                    </div>
                     <div class="form-group">
                         <label data-bn="গ্রাম/এলাকা *" data-en="Village/Area *">গ্রাম/এলাকা *</label>
-                        <input type="text" name="data[PerVillage]" placeholder="গ্রাম বা এলাকার নাম">
+                        <input type="text" name="data[PerVillage]" data-bn-placeholder="গ্রাম বা এলাকার নাম" data-en-placeholder="Village or area name" placeholder="গ্রাম বা এলাকার নাম">
                     </div>
                     <div class="form-group">
                         <label data-bn="ডাকঘর *" data-en="Post Office *">ডাকঘর *</label>
-                        <input type="text" name="data[PerPostOffice]" placeholder="ডাকঘরের নাম">
+                        <input type="text" name="data[PerPostOffice]" data-bn-placeholder="ডাকঘরের নাম" data-en-placeholder="Post office name" placeholder="ডাকঘরের নাম">
                     </div>
                     <div class="form-group">
                         <label data-bn="থানা/উপজেলা *" data-en="Police Station/Upazila *">থানা/উপজেলা *</label>
-                        <input type="text" name="data[PerUpazila]" placeholder="থানা বা উপজেলার নাম">
+                        <input type="text" name="data[PerUpazila]" data-bn-placeholder="থানা বা উপজেলার নাম" data-en-placeholder="Police station or upazila name" placeholder="থানা বা উপজেলার নাম">
                     </div>
                     <div class="form-group">
                         <label data-bn="জেলা/শহর *" data-en="District/City *">জেলা/শহর *</label>
-                        <input type="text" name="data[PerDistrict]" placeholder="জেলা বা শহরের নাম">
+                        <input type="text" name="data[PerDistrict]" data-bn-placeholder="জেলা বা শহরের নাম" data-en-placeholder="District or city name" placeholder="জেলা বা শহরের নাম">
                     </div>
                     <div class="form-group">
                         <label data-bn="পোস্ট কোড *" data-en="Postal Code *">পোস্ট কোড *</label>
-                        <input type="text" name="data[PerPostalCode]" placeholder="৪ ডিজিটের পোস্ট কোড">
+                        <input type="text" name="data[PerPostalCode]" data-bn-placeholder="৪ ডিজিটের পোস্ট কোড" data-en-placeholder="4 digit postal code" placeholder="৪ ডিজিটের পোস্ট কোড">
                     </div>
                 </div>
 
                 <!-- ================= PAYMENT ================= -->
-                <div class="form-section-title"><i class="fa-solid fa-credit-card text-primary"></i> পেমেন্ট তথ্য (Payment Info)</div>
+                <div class="form-section-title">
+                    <i class="fa-solid fa-credit-card text-primary"></i> 
+                    <span data-bn="পেমেন্ট তথ্য" data-en="Payment Info">পেমেন্ট তথ্য</span>
+                </div>
                 <div class="form-group full-width">
                     <label data-bn="আবেদন ফি (১০০ টাকা) *" data-en="Application Fee (100 BDT) *">আবেদন ফি (১০০ টাকা) *</label>
-                    <p style="font-size: 13.5px; color: #64748b; margin-bottom: 10px;">বিকাশ পার্সোনাল নম্বরে (017XXXXXXXX) Send Money করে নিচে TrxID দিন।</p>
+                    <p style="font-size: 13.5px; color: #64748b; margin-bottom: 10px;" data-bn="বিকাশ পার্সোনাল নম্বরে (017XXXXXXXX) Send Money করে নিচে TrxID দিন।" data-en="Send Money to bKash personal number (017XXXXXXXX) and enter TrxID below.">বিকাশ পার্সোনাল নম্বরে (017XXXXXXXX) Send Money করে নিচে TrxID দিন।</p>
                     
                     <!-- 🌟 Lottie Animation Container (বিকাশ লোগো) 🌟 -->
                     <label class="payment-card active" id="bkashCard">
@@ -331,7 +349,7 @@
                         <i class="fa-solid fa-circle-check" style="color: #3b82f6; font-size: 20px;"></i>
                     </label>
                     
-                    <input type="text" name="data[TransactionID]" placeholder="বিকাশ ট্রানজেকশন আইডি (TrxID) দিন" style="margin-top: 15px; width: 100%; padding: 14px 15px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 14.5px;" required>
+                    <input type="text" name="data[TransactionID]" data-bn-placeholder="বিকাশ ট্রানজেকশন আইডি (TrxID) দিন" data-en-placeholder="Enter bKash Transaction ID (TrxID)" placeholder="বিকাশ ট্রানজেকশন আইডি (TrxID) দিন" style="margin-top: 15px; width: 100%; padding: 14px 15px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 14.5px;" required>
                 </div>
 
                 <!-- ================= CAPTCHA ================= -->
@@ -342,7 +360,7 @@
                         <button type="button" class="captcha-refresh" onclick="generateCaptcha()" title="প্রশ্ন পরিবর্তন করুন">
                             <i class="fa-solid fa-rotate-right"></i>
                         </button>
-                        <input type="number" id="captchaAnswer" placeholder="এখানে উত্তর লিখুন" style="flex: 1; max-width: 200px; padding: 10px 15px; margin-left: auto;" required>
+                        <input type="number" id="captchaAnswer" data-bn-placeholder="এখানে উত্তর লিখুন" data-en-placeholder="Enter answer here" placeholder="এখানে উত্তর লিখুন" style="flex: 1; max-width: 200px; padding: 10px 15px; margin-left: auto;" required>
                     </div>
                 </div>
 
@@ -382,8 +400,8 @@
         let correctCaptchaAnswer = 0;
 
         function generateCaptcha() {
-            const num1 = Math.floor(Math.random() * 10) + 1; // 1-10
-            const num2 = Math.floor(Math.random() * 10) + 1; // 1-10
+            const num1 = Math.floor(Math.random() * 10) + 1;
+            const num2 = Math.floor(Math.random() * 10) + 1;
             const operators = ['+', '-'];
             const operator = operators[Math.floor(Math.random() * operators.length)];
             
@@ -393,7 +411,6 @@
                 correctCaptchaAnswer = num1 + num2;
                 questionText = `${num1} + ${num2} = ?`;
             } else {
-                // বিয়োগের ক্ষেত্রে ঋণাত্মক (Negative) সংখ্যা এড়াতে বড় সংখ্যা আগে বসানো হচ্ছে
                 if (num1 >= num2) {
                     correctCaptchaAnswer = num1 - num2;
                     questionText = `${num1} - ${num2} = ?`;
@@ -407,20 +424,17 @@
         }
 
         document.addEventListener("DOMContentLoaded", function() {
-            // পেজ লোড হলে প্রথম ক্যাপচা তৈরি হবে
             generateCaptcha();
 
-            // বিকাশ অ্যানিমেশন লোড করা
             var bkashAnimation = lottie.loadAnimation({
                 container: document.getElementById('bkashAnim'),
                 renderer: 'svg',
                 loop: true,
                 autoplay: true,
-                path: 'assets/bkash-logo.json' // আপনার JSON ফাইলের সঠিক পাথ
+                path: 'assets/bkash-logo.json'
             });
         });
 
-        // ছবির সাইজ ভ্যালিডেশন
         function validatePhoto(input) {
             if (input.files && input.files[0]) {
                 const fileSize = input.files[0].size / 1024 / 1024; 
@@ -434,13 +448,11 @@
             }
         }
 
-        // পেমেন্ট কার্ড UI আপডেট
         function updatePaymentUI(radio) {
             document.querySelectorAll('.payment-card').forEach(card => card.classList.remove('active'));
             radio.closest('.payment-card').classList.add('active');
         }
 
-        // পিতা-মাতার তথ্য টগল লজিক
         const parentsInfoSame = document.getElementById('parentsInfoSame');
         const commonParentFields = document.getElementById('commonParentFields');
         const separateParentFields = document.getElementById('separateParentFields');
@@ -461,7 +473,6 @@
             }
         }
 
-        // স্থায়ী ঠিকানা টগল লজিক
         const permanentAddrSame = document.getElementById('permanentAddrSame');
         const permanentAddressFields = document.getElementById('permanentAddressFields');
         
@@ -480,17 +491,15 @@
             }
         }
 
-        // ফর্ম সাবমিশন
         document.getElementById('admissionForm').addEventListener('submit', function(e) {
             e.preventDefault(); 
 
-            // 🌟 ক্যাপচা চেক 🌟
             const userCaptchaAnswer = parseInt(document.getElementById('captchaAnswer').value);
             if (userCaptchaAnswer !== correctCaptchaAnswer) {
                 alert("দুঃখিত! আপনার দেওয়া ক্যাপচার (গাণিতিক) উত্তরটি সঠিক নয়। দয়া করে আবার চেষ্টা করুন।");
-                generateCaptcha(); // নতুন প্রশ্ন
-                document.getElementById('captchaAnswer').value = ''; // ইনপুট খালি করা
-                return; // ফর্ম সাবমিট হওয়া বন্ধ করে দিবে
+                generateCaptcha();
+                document.getElementById('captchaAnswer').value = '';
+                return; 
             }
 
             const form = this;
@@ -498,14 +507,12 @@
             const originalBtnHTML = submitBtn.innerHTML;
             const successMessage = document.getElementById('successMessage');
 
-            // পিতা-মাতার নম্বর কপি করা (যদি একই থাকে)
             if (parentsInfoSame.checked) {
                 document.getElementsByName('data[FatherMobile]')[0].value = document.getElementById('commonMobile').value;
                 document.getElementsByName('data[MotherMobile]')[0].value = document.getElementById('commonMobile').value;
                 document.getElementsByName('data[CommonWhatsApp]')[0].value = document.getElementsByName('data[CommonWhatsApp]')[0].value || '';
             }
 
-            // স্থায়ী ঠিকানা কপি করা
             if (permanentAddrSame.checked) {
                 document.getElementsByName('data[PerVillage]')[0].value = document.getElementsByName('data[PreVillage]')[0].value;
                 document.getElementsByName('data[PerPostOffice]')[0].value = document.getElementsByName('data[PrePostOffice]')[0].value;
@@ -533,7 +540,6 @@
                 form.reset(); 
                 document.getElementById('photoName').innerText = "";
                 
-                // ফর্ম রিসেটের পর ডিফল্ট ভিউ সেট করা
                 permanentAddressFields.style.display = 'none';
                 permanentAddrSame.checked = true;
                 commonParentFields.style.display = 'grid';
@@ -541,7 +547,6 @@
                 parentsInfoSame.checked = true;
                 toggleParentContact();
                 
-                // 🌟 ফর্ম সাবমিটের পর ক্যাপচা রিসেট 🌟
                 generateCaptcha();
 
                 submitBtn.innerHTML = originalBtnHTML;

@@ -24,7 +24,6 @@
     </style>
 </head>
 <body>
-    <!-- ================= SIDEBAR ================= -->
     <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <img src="assets/images/logo.svg" alt="Logo" class="site-logo" onerror="this.style.display='none'">
@@ -48,7 +47,6 @@
 
     <div class="overlay" id="overlay"></div>
 
-    <!-- ================= MAIN CONTENT ================= -->
     <main class="main-content">
         <header class="top-header">
             <div class="header-left">
@@ -73,7 +71,6 @@
 
         <section class="teachers-container animated-slide-up">
             <div class="teachers-grid" id="teachersGrid">
-                <!-- Loader -->
                 <div class="loader-container" id="teachersLoader">
                     <i class="fa-solid fa-spinner fa-spin fa-3x text-green"></i>
                     <p style="margin-top: 15px; color: var(--text-muted);" data-bn="শিক্ষকদের তথ্য লোড হচ্ছে..." data-en="Loading teachers data...">শিক্ষকদের তথ্য লোড হচ্ছে...</p>
@@ -81,7 +78,6 @@
             </div>
         </section>
 
-        <!-- ================= FOOTER ================= -->
         <footer class="site-footer animated-fade-in">
             <div class="footer-content">
                 <div class="footer-section">
@@ -92,25 +88,17 @@
         </footer>
     </main>
 
-    <!-- ================= SCRIPTS ================= -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/supabase-config.js"></script>
     <script src="js/main.js"></script>
     <script src="js/language.js"></script>
     
     <script>
-        // 🌟 স্মার্ট ফেসবুক ওপেনার (অ্যাপ থাকলে অ্যাপ, না থাকলে ব্রাউজার) 🌟
         function openFacebookSmart(event, webUrl) {
             const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-            if (!isMobile) {
-                window.open(webUrl, '_blank');
-                return;
-            }
-
+            if (!isMobile) { window.open(webUrl, '_blank'); return; }
             if (event) event.preventDefault();
             let appOpened = false;
-
             const onVisibilityChange = () => {
                 if (document.hidden) {
                     appOpened = true;
@@ -118,29 +106,17 @@
                 }
             };
             document.addEventListener('visibilitychange', onVisibilityChange);
-
-            const appUrl = `fb://facewebmodal/f?href=${encodeURIComponent(webUrl)}`;
-            window.location.href = appUrl;
-
+            window.location.href = `fb://facewebmodal/f?href=${encodeURIComponent(webUrl)}`;
             setTimeout(() => {
-                if (!appOpened && !document.hidden) {
-                    window.open(webUrl, '_blank');
-                }
+                if (!appOpened && !document.hidden) window.open(webUrl, '_blank');
             }, 1200);
         }
 
-        // 🌟 স্মার্ট হোয়াটসঅ্যাপ ওপেনার 🌟
         function openWhatsAppSmart(event, webUrl) {
             const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-            if (!isMobile) {
-                window.open(webUrl, '_blank');
-                return;
-            }
-
+            if (!isMobile) { window.open(webUrl, '_blank'); return; }
             if (event) event.preventDefault();
             let appOpened = false;
-
             const onVisibilityChange = () => {
                 if (document.hidden) {
                     appOpened = true;
@@ -148,30 +124,20 @@
                 }
             };
             document.addEventListener('visibilitychange', onVisibilityChange);
-
-            // WhatsApp App Deep Link
-            const appUrl = `whatsapp://send?phone=8801759201404`;
-            window.location.href = appUrl;
-
+            window.location.href = `whatsapp://send?phone=8801759201404`;
             setTimeout(() => {
-                if (!appOpened && !document.hidden) {
-                    window.open(webUrl, '_blank');
-                }
+                if (!appOpened && !document.hidden) window.open(webUrl, '_blank');
             }, 1200);
         }
 
         document.addEventListener("DOMContentLoaded", function () {
             const teachersGrid = document.getElementById("teachersGrid");
             const loader = document.getElementById("teachersLoader");
-
             if (!teachersGrid) return;
 
             async function fetchTeachers() {
                 try {
-                    const { data, error } = await window.db
-                        .from('teachers')
-                        .select('*');
-
+                    const { data, error } = await window.db.from('teachers').select('*');
                     if (loader) loader.style.display = "none";
 
                     if (error) {
@@ -196,20 +162,22 @@
                     data.forEach((teacher, index) => {
                         const imageUrl = teacher.image_url ? teacher.image_url : null;
                         const delay = (index * 0.1).toFixed(1);
+
+                        // Supabase থেকে সরাসরি নাম ও পদবি (বাংলা ও ইংরেজি)
+                        const nameBn = teacher.name || "";
                         const nameEn = teacher.name_en ? teacher.name_en : teacher.name;
+                        const roleBn = teacher.role || "";
                         const roleEn = teacher.role_en ? teacher.role_en : teacher.role;
 
-                        // 🌟 Md. Shihab Sheikh এর ফেসবুক লিংক 🌟
                         const fbWebUrl = "https://www.facebook.com/Shihab20811";
-                        const isShihab = 
-                            (teacher.name && (teacher.name.includes("Shihab") || teacher.name.includes("শিহাব"))) ||
-                            (teacher.name_en && (teacher.name_en.includes("Shihab") || teacher.name_en.includes("শিহাব")));
+                        const isShihab =
+                            (nameBn && (nameBn.includes("Shihab") || nameBn.includes("শিহাব"))) ||
+                            (nameEn && (nameEn.includes("Shihab") || nameEn.includes("শিহাব")));
 
-                        // 🌟 Mst. Shaila Nazneen এর WhatsApp লিংক 🌟
                         const waWebUrl = "https://wa.me/8801759201404";
-                        const isShaila = 
-                            (teacher.name && (teacher.name.includes("Shaila") || teacher.name.includes("শায়লা") || teacher.name.includes("শায়লা"))) ||
-                            (teacher.name_en && (teacher.name_en.includes("Shaila") || teacher.name_en.includes("শায়লা")));
+                        const isShaila =
+                            (nameBn && (nameBn.includes("Shaila") || nameBn.includes("শায়লা") || nameBn.includes("শায়লা"))) ||
+                            (nameEn && (nameEn.includes("Shaila") || nameEn.includes("শায়লা")));
 
                         let clickAttr = "";
                         let extraStyle = "";
@@ -225,31 +193,24 @@
                             badgeHTML = `<span title="WhatsApp: 01759201404" style="position:absolute; top:12px; left:12px; background:#25D366; color:#fff; width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:15px; box-shadow:0 2px 5px rgba(0,0,0,0.2);"><i class="fa-brands fa-whatsapp"></i></span>`;
                         }
 
-                        const cardHTML = `
+                        teachersGrid.insertAdjacentHTML("beforeend", `
                             <div class="teacher-card animated-slide-up" 
                                  style="animation-delay: ${delay}s; opacity: 0; animation-fill-mode: forwards; ${extraStyle}"
                                  ${clickAttr}>
-                                
                                 ${badgeHTML}
-
                                 <div class="teacher-avatar">
-                                    ${imageUrl 
-                                        ? `<img src="${imageUrl}" alt="${teacher.name}">` 
-                                        : `<i class="fa-solid fa-user-tie"></i>`
-                                    }
+                                    ${imageUrl ? `<img src="${imageUrl}" alt="${nameBn}">` : `<i class="fa-solid fa-user-tie"></i>`}
                                 </div>
-                                <h3 data-bn="${teacher.name}" data-en="${nameEn}">${teacher.name}</h3>
-                                <span class="teacher-role" data-bn="${teacher.role}" data-en="${roleEn}">${teacher.role}</span>
+                                <h3 data-bn="${nameBn}" data-en="${nameEn}">${nameBn}</h3>
+                                <span class="teacher-role" data-bn="${roleBn}" data-en="${roleEn}">${roleBn}</span>
                             </div>
-                        `;
-                        teachersGrid.insertAdjacentHTML("beforeend", cardHTML);
+                        `);
                     });
 
                     if (window.setAcademyLanguage) {
                         const savedLang = localStorage.getItem("academy-lang") || "bn";
                         window.setAcademyLanguage(savedLang);
                     }
-
                 } catch (err) {
                     console.error("Catch Error:", err);
                     if (loader) loader.style.display = "none";

@@ -25,21 +25,14 @@
     <!-- Supabase JS -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <!-- 🌟 Search Bar Custom CSS 🌟 -->
+    <!-- Search Bar CSS -->
     <style>
-        .header-center {
-            position: relative;
-            overflow: visible !important;
-        }
-        .search-form {
-            position: relative;
-            overflow: visible !important;
-        }
+        .header-center { position: relative; overflow: visible !important; }
+        .search-form { position: relative; overflow: visible !important; }
         .search-results-dropdown {
             position: absolute;
             top: calc(100% + 8px);
-            left: 0;
-            right: 0;
+            left: 0; right: 0;
             background: #ffffff;
             border-radius: 12px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
@@ -50,90 +43,39 @@
             display: none;
             text-align: left;
         }
-        .search-results-dropdown.active {
-            display: block;
-            animation: searchFadeIn 0.2s ease;
-        }
+        .search-results-dropdown.active { display: block; animation: searchFadeIn 0.2s ease; }
         @keyframes searchFadeIn {
             from { opacity: 0; transform: translateY(-6px); }
             to { opacity: 1; transform: translateY(0); }
         }
         .search-result-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 16px;
-            text-decoration: none;
-            color: #1e293b;
-            border-bottom: 1px solid #f1f5f9;
-            transition: background 0.2s ease;
-            cursor: pointer;
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 16px; text-decoration: none; color: #1e293b;
+            border-bottom: 1px solid #f1f5f9; transition: background 0.2s ease; cursor: pointer;
         }
-        .search-result-item:last-child {
-            border-bottom: none;
-        }
-        .search-result-item:hover,
-        .search-result-item.highlighted {
-            background: #e8f6ef;
-        }
+        .search-result-item:last-child { border-bottom: none; }
+        .search-result-item:hover, .search-result-item.highlighted { background: #e8f6ef; }
         .search-result-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 8px;
-            background: #e8f6ef;
-            color: #075b43;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-            flex-shrink: 0;
+            width: 38px; height: 38px; border-radius: 8px;
+            background: #e8f6ef; color: #075b43;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 16px; flex-shrink: 0;
         }
-        .search-result-info {
-            flex: 1;
-            min-width: 0;
-        }
+        .search-result-info { flex: 1; min-width: 0; }
         .search-result-title {
-            font-weight: 600;
-            font-size: 14.5px;
-            color: #075b43;
-            margin: 0 0 2px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            font-weight: 600; font-size: 14.5px; color: #075b43; margin: 0 0 2px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         .search-result-desc {
-            font-size: 12.5px;
-            color: #64748b;
-            margin: 0;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            font-size: 12.5px; color: #64748b; margin: 0;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         .search-result-type {
-            font-size: 11px;
-            font-weight: 600;
-            color: #075b43;
-            background: #d1fae5;
-            padding: 3px 8px;
-            border-radius: 20px;
-            flex-shrink: 0;
+            font-size: 11px; font-weight: 600; color: #075b43; background: #d1fae5;
+            padding: 3px 8px; border-radius: 20px; flex-shrink: 0;
         }
-        .search-no-result {
-            padding: 18px 16px;
-            text-align: center;
-            color: #64748b;
-            font-size: 14px;
-        }
-        .search-no-result i {
-            color: #94a3b8;
-            margin-right: 6px;
-        }
-        /* মোবাইলে যেন হেডার ক্লিপ না করে */
-        .top-header {
-            overflow: visible !important;
-            position: relative;
-            z-index: 100;
-        }
+        .search-no-result { padding: 18px 16px; text-align: center; color: #64748b; font-size: 14px; }
+        .top-header { overflow: visible !important; position: relative; z-index: 100; }
     </style>
 </head>
 <body>
@@ -144,7 +86,6 @@
             <img src="assets/images/logo.svg" alt="Logo" class="site-logo" onerror="this.style.display='none'">
             <h2 data-bn="দাউয়ারুস শাম্স<br>নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams<br>Nooraniya Model Academy">দাউয়ারুস শাম্স<br>নূরানীয়া মডেল একাডেমী</h2>
         </div>
-
         <ul class="sidebar-menu">
             <li><a href="index" class="active"><i class="fa-solid fa-house"></i> <span data-bn="হোম" data-en="Home">হোম</span></a></li>
             <li><a href="about"><i class="fa-solid fa-circle-info"></i> <span data-bn="পরিচিতি" data-en="About">পরিচিতি</span></a></li>
@@ -165,31 +106,24 @@
 
     <!-- ================= MAIN CONTENT ================= -->
     <main class="main-content">
-        
-        <!-- Top Header -->
         <header class="top-header">
             <div class="header-left">
                 <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
                 <h1 data-bn="ড্যাশবোর্ড" data-en="Dashboard">ড্যাশবোর্ড</h1>
             </div>
             
-            <!-- Search Bar -->
             <div class="header-center">
                 <form class="search-form" id="searchForm" autocomplete="off">
                     <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                    <input type="text" 
-                           class="search-input" 
-                           id="globalSearchInput"
+                    <input type="text" class="search-input" id="globalSearchInput"
                            placeholder="শিক্ষার্থী, শিক্ষক বা নোটিশ খুঁজুন..." 
                            data-bn-placeholder="শিক্ষার্থী, শিক্ষক বা নোটিশ খুঁজুন..." 
                            data-en-placeholder="Search students, teachers or notices...">
                 </form>
-                <!-- Search Results Dropdown -->
                 <div id="searchResults" class="search-results-dropdown"></div>
             </div>
 
             <div class="header-right">
-                <!-- Language Switcher -->
                 <div class="language-switcher">
                     <button class="lang-btn active" data-lang="bn">বাংলা</button>
                     <button class="lang-btn" data-lang="en">EN</button>
@@ -199,7 +133,7 @@
             </div>
         </header>
 
-        <!-- Running Text (Marquee) -->
+        <!-- Running Text -->
         <div class="running-text-container animated-fade-in">
             <div class="running-text-label">
                 <i class="fa-solid fa-bullhorn"></i> <span data-bn="নোটিশ" data-en="Notice">নোটিশ</span>
@@ -213,7 +147,7 @@
             </div>
         </div>
 
-        <!-- Welcome Hero Banner -->
+        <!-- Hero Banner -->
         <section class="hero-banner animated-fade-in">
             <div class="hero-content">
                 <h2 data-bn="দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী" data-en="Dawarus Shams Nooraniya Model Academy">দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী</h2>
@@ -225,7 +159,7 @@
             </div>
         </section>
 
-        <!-- Quick Stats Cards -->
+        <!-- Quick Stats -->
         <section class="stats-grid">
             <div class="stat-card animated-slide-up">
                 <div class="stat-icon bg-green"><i class="fa-solid fa-user-graduate"></i></div>
@@ -252,8 +186,6 @@
 
         <!-- Dashboard Layout -->
         <section class="dashboard-layout">
-            
-            <!-- Latest Notices (Dynamic) -->
             <div class="dashboard-panel animated-fade-in">
                 <div class="panel-header">
                     <h3><i class="fa-solid fa-bullhorn text-green"></i> <span data-bn="সাম্প্রতিক নোটিশ" data-en="Recent Notices">সাম্প্রতিক নোটিশ</span></h3>
@@ -268,7 +200,6 @@
                 </div>
             </div>
 
-            <!-- Quick Links -->
             <div class="dashboard-panel animated-fade-in delay-1">
                 <div class="panel-header">
                     <h3><i class="fa-solid fa-link text-green"></i> <span data-bn="দ্রুত লিংক" data-en="Quick Links">দ্রুত লিংক</span></h3>
@@ -294,7 +225,7 @@
             </div>
         </section>
 
-        <!-- Teachers Section (Dynamic) -->
+        <!-- Teachers Section -->
         <section class="teachers-section animated-fade-in">
             <div class="section-header">
                 <h2><i class="fa-solid fa-chalkboard-user text-green"></i> <span data-bn="আমাদের শিক্ষকবৃন্দ" data-en="Our Teachers">আমাদের শিক্ষকবৃন্দ</span></h2>
@@ -309,7 +240,7 @@
             </div>
         </section>
 
-        <!-- ================= FOOTER ================= -->
+        <!-- FOOTER -->
         <footer class="site-footer animated-fade-in">
             <div class="footer-content">
                 <div class="footer-section">
@@ -317,7 +248,6 @@
                     <p data-bn="কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।" data-en="Kutirchar Purbo Para, Kamarkhanda, Sirajganj.">কুটিরচর পূর্বপাড়া, কামারখন্দ, সিরাজগঞ্জ।</p>
                     <p data-bn="প্রতিষ্ঠিত: ২০২৫" data-en="Established: 2025">প্রতিষ্ঠিত: ২০২৫</p>
                 </div>
-                
                 <div class="footer-section">
                     <h4 data-bn="গুরুত্বপূর্ণ লিংক" data-en="Important Links">গুরুত্বপূর্ণ লিংক</h4>
                     <ul>
@@ -327,40 +257,29 @@
                         <li><a href="contact" data-bn="যোগাযোগ করুন" data-en="Contact Us">যোগাযোগ করুন</a></li>
                     </ul>
                 </div>
-                
                 <div class="footer-section">
                     <h4 data-bn="যোগাযোগ" data-en="Contact">যোগাযোগ</h4>
                     <p><i class="fa-solid fa-phone"></i> <a href="tel:+8801759201404" style="color: inherit; text-decoration: none;" data-bn="মোবাইল: ০১৭৫৯-২০১৪০৪" data-en="Mobile: 01759201404">মোবাইল: ০১৭৫৯-২০১৪০৪</a></p>
                     <p><i class="fa-solid fa-envelope"></i> <a href="mailto:mdshihabshak62@gmail.com" style="color: inherit; text-decoration: none;" data-bn="ইমেইল: mdshihabshak62@gmail.com" data-en="Email: mdshihabshak62@gmail.com">ইমেইল: mdshihabshak62@gmail.com</a></p>
                 </div>
             </div>
-            
             <div class="footer-bottom">
                 <p data-bn="&copy; ২০২৫ দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী। সর্বস্বত্ব সংরক্ষিত।" data-en="&copy; 2025 Dawarus Shams Nooraniya Model Academy. All rights reserved.">&copy; ২০২৫ দাউয়ারুস শাম্স নূরানীয়া মডেল একাডেমী। সর্বস্বত্ব সংরক্ষিত।</p>
             </div>
         </footer>
-
     </main>
 
-    <!-- ================= SCRIPTS ================= -->
+    <!-- SCRIPTS -->
     <script src="js/supabase-config.js"></script>
     <script src="js/main.js"></script>
     <script src="js/language.js"></script>
     
-    <!-- Script for Homepage Dynamic Data & Global Site Search -->
     <script>
-        // 🌟 স্মার্ট ফেসবুক ওপেনার 🌟
         function openFacebookSmart(event, webUrl) {
             const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-            if (!isMobile) {
-                window.open(webUrl, '_blank');
-                return;
-            }
-
+            if (!isMobile) { window.open(webUrl, '_blank'); return; }
             if (event) event.preventDefault();
             let appOpened = false;
-
             const onVisibilityChange = () => {
                 if (document.hidden) {
                     appOpened = true;
@@ -368,29 +287,17 @@
                 }
             };
             document.addEventListener('visibilitychange', onVisibilityChange);
-
-            const appUrl = `fb://facewebmodal/f?href=${encodeURIComponent(webUrl)}`;
-            window.location.href = appUrl;
-
+            window.location.href = `fb://facewebmodal/f?href=${encodeURIComponent(webUrl)}`;
             setTimeout(() => {
-                if (!appOpened && !document.hidden) {
-                    window.open(webUrl, '_blank');
-                }
+                if (!appOpened && !document.hidden) window.open(webUrl, '_blank');
             }, 1200);
         }
 
-        // 🌟 স্মার্ট হোয়াটসঅ্যাপ ওপেনার 🌟
         function openWhatsAppSmart(event, webUrl) {
             const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-            if (!isMobile) {
-                window.open(webUrl, '_blank');
-                return;
-            }
-
+            if (!isMobile) { window.open(webUrl, '_blank'); return; }
             if (event) event.preventDefault();
             let appOpened = false;
-
             const onVisibilityChange = () => {
                 if (document.hidden) {
                     appOpened = true;
@@ -398,14 +305,9 @@
                 }
             };
             document.addEventListener('visibilitychange', onVisibilityChange);
-
-            const appUrl = `whatsapp://send?phone=8801759201404`;
-            window.location.href = appUrl;
-
+            window.location.href = `whatsapp://send?phone=8801759201404`;
             setTimeout(() => {
-                if (!appOpened && !document.hidden) {
-                    window.open(webUrl, '_blank');
-                }
+                if (!appOpened && !document.hidden) window.open(webUrl, '_blank');
             }, 1200);
         }
 
@@ -414,167 +316,37 @@
             const homeTeachersGrid = document.getElementById("homeTeachersGrid");
             const loader = document.getElementById("homeTeachersLoader");
 
-            // =====================================================
-            // 🌟 GLOBAL SEARCH SYSTEM 🌟
-            // =====================================================
+            // GLOBAL SEARCH
             const searchForm = document.getElementById("searchForm");
             const searchInput = document.getElementById("globalSearchInput");
             const searchResults = document.getElementById("searchResults");
 
-            // সাইটের সব স্থির পেজের সার্চ ইনডেক্স
             const searchIndex = [
-                {
-                    titleBn: "হোম / ড্যাশবোর্ড",
-                    titleEn: "Home / Dashboard",
-                    descBn: "প্রধান পাতা, সর্বশেষ নোটিশ ও শিক্ষকদের তথ্য",
-                    descEn: "Main page, recent notices & teachers overview",
-                    keywords: ["home", "হোম", "dashboard", "ড্যাশবোর্ড", "প্রধান", "index", "শুরু"],
-                    url: "index",
-                    icon: "fa-solid fa-house",
-                    typeBn: "পেজ",
-                    typeEn: "Page"
-                },
-                {
-                    titleBn: "প্রতিষ্ঠান পরিচিতি",
-                    titleEn: "About Us",
-                    descBn: "প্রতিষ্ঠানের লক্ষ্য, উদ্দেশ্য ও প্রতিষ্ঠাতার পরিচিতি",
-                    descEn: "Institution vision, mission & founder profile",
-                    keywords: ["about", "পরিচিতি", "লক্ষ্য", "উদ্দেশ্য", "vision", "mission", "প্রতিষ্ঠাতা", "শায়লা", "শায়লা", "shaila", "nazneen", "২০২৫", "2025", "ইতিহাস"],
-                    url: "about",
-                    icon: "fa-solid fa-circle-info",
-                    typeBn: "পেজ",
-                    typeEn: "Page"
-                },
-                {
-                    titleBn: "প্রশাসনিক বিভাগ",
-                    titleEn: "Administration",
-                    descBn: "পরিচালক, প্রশাসনিক কাঠামো ও দায়িত্ব বিভাগ",
-                    descEn: "Director, admin structure & responsibilities",
-                    keywords: ["administration", "প্রশাসন", "প্রশাসনিক", "পরিচালক", "director", "শায়লা", "শায়লা", "shaila", "কাঠামো", "অফিস", "নথিপত্র"],
-                    url: "administration",
-                    icon: "fa-solid fa-building",
-                    typeBn: "পেজ",
-                    typeEn: "Page"
-                },
-                {
-                    titleBn: "একাডেমিক কার্যক্রম",
-                    titleEn: "Academic Activities",
-                    descBn: "পাঠ্যক্রম, পরীক্ষা পদ্ধতি ও শিক্ষার্থীদের নিয়মাবলি",
-                    descEn: "Curriculum, exam system & student rules",
-                    keywords: ["academic", "একাডেমিক", "পাঠ্যক্রম", "curriculum", "সিলেবাস", "syllabus", "পরীক্ষা", "exam", "নিয়ম", "নিয়ম", "rules", "শিক্ষা কার্যক্রম"],
-                    url: "academic",
-                    icon: "fa-solid fa-book",
-                    typeBn: "পেজ",
-                    typeEn: "Page"
-                },
-                {
-                    titleBn: "ক্লাস রুটিন",
-                    titleEn: "Class Routine",
-                    descBn: "শিশু থেকে চতুর্থ শ্রেণি পর্যন্ত বিষয়ভিত্তিক রুটিন",
-                    descEn: "Class-wise subject routine from Nursery to Class Four",
-                    keywords: ["routine", "রুটিন", "ক্লাস রুটিন", "class routine", "সময়সূচি", "সময়সূচি", "নার্সারি", "nursery", "শিশু", "প্রথম", "দ্বিতীয়", "দ্বিতীয়", "তৃতীয়", "তৃতীয়", "চতুর্থ", "class one", "class two", "class three", "class four", "বাংলা", "ইংরেজি", "গণিত", "আরবি", "ইসলাম"],
-                    url: "class-routine",
-                    icon: "fa-solid fa-clock",
-                    typeBn: "পেজ",
-                    typeEn: "Page"
-                },
-                {
-                    titleBn: "শিক্ষকবৃন্দ",
-                    titleEn: "Teachers",
-                    descBn: "আমাদের অভিজ্ঞ শিক্ষকমণ্ডলীর তালিকা ও পরিচিতি",
-                    descEn: "List and profiles of our experienced teachers",
-                    keywords: ["teachers", "শিক্ষক", "শিক্ষকবৃন্দ", "শিক্ষকমণ্ডলী", "শিক্ষকমন্ডলী", "আমিনা", "পিয়া", "পিয়া", "লামিয়া", "লামিয়া", "জুই", "শিহাব", "রাসেল", "শায়লা", "amina", "piya", "lamia", "jui", "shihab", "rasel", "shaila", "faculty"],
-                    url: "teachers",
-                    icon: "fa-solid fa-chalkboard-user",
-                    typeBn: "পেজ",
-                    typeEn: "Page"
-                },
-                {
-                    titleBn: "শিক্ষার্থী",
-                    titleEn: "Students",
-                    descBn: "শিক্ষার্থীদের তালিকা, ক্লাস রোল ও রেজিস্ট্রেশন তথ্য",
-                    descEn: "Student list, class roll & registration info",
-                    keywords: ["students", "শিক্ষার্থী", "ছাত্র", "ছাত্রী", "ছাত্রছাত্রী", "তালিকা", "রোল", "roll", "রেজিস্ট্রেশন", "registration", "ভর্তি তালিকা"],
-                    url: "students",
-                    icon: "fa-solid fa-user-graduate",
-                    typeBn: "পেজ",
-                    typeEn: "Page"
-                },
-                {
-                    titleBn: "পরীক্ষার ফলাফল",
-                    titleEn: "Exam Results",
-                    descBn: "শ্রেণিভিত্তিক পরীক্ষার ফলাফল ও নম্বর দেখুন",
-                    descEn: "View class-wise exam results and marks",
-                    keywords: ["results", "ফলাফল", "রেজাল্ট", "result", "পরীক্ষার ফল", "নম্বর", "marks", "মার্কশিট", "marksheet", "exam results"],
-                    url: "results",
-                    icon: "fa-solid fa-chart-simple",
-                    typeBn: "পেজ",
-                    typeEn: "Page"
-                },
-                {
-                    titleBn: "ভর্তি কার্যক্রম",
-                    titleEn: "Admission",
-                    descBn: "নতুন শিক্ষাবর্ষের ভর্তি ফরম, ফি ও নিয়মাবলি",
-                    descEn: "Admission form, fees & guidelines for new session",
-                    keywords: ["admission", "ভর্তি", "আবেদন", "application", "ফরম", "form", "ভর্তি ফরম", "ফি", "fee", "বিকাশ", "bkash", "২০২৬", "2026", "শিশু শ্রেণি", "প্রথম শ্রেণি", "ভর্তি তথ্য"],
-                    url: "admission",
-                    icon: "fa-solid fa-file-signature",
-                    typeBn: "পেজ",
-                    typeEn: "Page"
-                },
-                {
-                    titleBn: "নোটিশ বোর্ড",
-                    titleEn: "Notices",
-                    descBn: "প্রতিষ্ঠানের সব ঘোষণা, ছুটির তালিকা ও বিজ্ঞপ্তি",
-                    descEn: "All announcements, holidays & official notices",
-                    keywords: ["notices", "নোটিশ", "ঘোষণা", "বিজ্ঞপ্তি", "ছুটি", "announcement", "notice board", "নোটিশ বোর্ড"],
-                    url: "notices",
-                    icon: "fa-solid fa-bullhorn",
-                    typeBn: "পেজ",
-                    typeEn: "Page"
-                },
-                {
-                    titleBn: "ফটো গ্যালারি",
-                    titleEn: "Gallery",
-                    descBn: "প্রতিষ্ঠানের বিভিন্ন কার্যক্রম ও ইভেন্টের ছবি",
-                    descEn: "Photos of institutional activities and events",
-                    keywords: ["gallery", "গ্যালারি", "ছবি", "photo", "photos", "ছবিঘর", "ইমেজ", "image", "events", "ইভেন্ট"],
-                    url: "gallery",
-                    icon: "fa-solid fa-images",
-                    typeBn: "পেজ",
-                    typeEn: "Page"
-                },
-                {
-                    titleBn: "যোগাযোগ",
-                    titleEn: "Contact",
-                    descBn: "ঠিকানা, মোবাইল নম্বর, ইমেইল ও ম্যাপ",
-                    descEn: "Address, mobile number, email & map location",
-                    keywords: ["contact", "যোগাযোগ", "ফোন", "মোবাইল", "mobile", "phone", "01759201404", "০১৭৫৯২০১৪০৪", "০১৭৫৯-২০১৪০৪", "ইমেইল", "email", "mdshihabshak62@gmail.com", "ঠিকানা", "address", "কুটিরচর", "কামারখন্দ", "সিরাজগঞ্জ", "ম্যাপ", "map"],
-                    url: "contact",
-                    icon: "fa-solid fa-phone",
-                    typeBn: "পেজ",
-                    typeEn: "Page"
-                }
+                { titleBn: "হোম / ড্যাশবোর্ড", titleEn: "Home / Dashboard", descBn: "প্রধান পাতা, সর্বশেষ নোটিশ ও শিক্ষকদের তথ্য", descEn: "Main page, recent notices & teachers overview", keywords: ["home", "হোম", "dashboard", "ড্যাশবোর্ড", "index"], url: "index", icon: "fa-solid fa-house", typeBn: "পেজ", typeEn: "Page" },
+                { titleBn: "প্রতিষ্ঠান পরিচিতি", titleEn: "About Us", descBn: "প্রতিষ্ঠানের লক্ষ্য, উদ্দেশ্য ও প্রতিষ্ঠাতার পরিচিতি", descEn: "Institution vision, mission & founder profile", keywords: ["about", "পরিচিতি", "লক্ষ্য", "উদ্দেশ্য", "প্রতিষ্ঠাতা", "শায়লা", "shaila"], url: "about", icon: "fa-solid fa-circle-info", typeBn: "পেজ", typeEn: "Page" },
+                { titleBn: "প্রশাসনিক বিভাগ", titleEn: "Administration", descBn: "পরিচালক, প্রশাসনিক কাঠামো ও দায়িত্ব বিভাগ", descEn: "Director, admin structure & responsibilities", keywords: ["administration", "প্রশাসন", "পরিচালক", "director", "শায়লা", "shaila"], url: "administration", icon: "fa-solid fa-building", typeBn: "পেজ", typeEn: "Page" },
+                { titleBn: "একাডেমিক কার্যক্রম", titleEn: "Academic Activities", descBn: "পাঠ্যক্রম, পরীক্ষা পদ্ধতি ও শিক্ষার্থীদের নিয়মাবলি", descEn: "Curriculum, exam system & student rules", keywords: ["academic", "একাডেমিক", "পাঠ্যক্রম", "সিলেবাস", "syllabus", "পরীক্ষা", "exam"], url: "academic", icon: "fa-solid fa-book", typeBn: "পেজ", typeEn: "Page" },
+                { titleBn: "ক্লাস রুটিন", titleEn: "Class Routine", descBn: "শিশু থেকে চতুর্থ শ্রেণি পর্যন্ত বিষয়ভিত্তিক রুটিন", descEn: "Class-wise subject routine from Nursery to Class Four", keywords: ["routine", "রুটিন", "নার্সারি", "nursery", "প্রথম", "দ্বিতীয়", "তৃতীয়", "চতুর্থ", "বাংলা", "ইংরেজি", "গণিত", "আরবি", "ইসলাম"], url: "class-routine", icon: "fa-solid fa-clock", typeBn: "পেজ", typeEn: "Page" },
+                { titleBn: "শিক্ষকবৃন্দ", titleEn: "Teachers", descBn: "আমাদের অভিজ্ঞ শিক্ষকমণ্ডলীর তালিকা ও পরিচিতি", descEn: "List and profiles of our experienced teachers", keywords: ["teachers", "শিক্ষক", "শিক্ষকবৃন্দ", "faculty"], url: "teachers", icon: "fa-solid fa-chalkboard-user", typeBn: "পেজ", typeEn: "Page" },
+                { titleBn: "শিক্ষার্থী", titleEn: "Students", descBn: "শিক্ষার্থীদের তালিকা, ক্লাস রোল ও রেজিস্ট্রেশন তথ্য", descEn: "Student list, class roll & registration info", keywords: ["students", "শিক্ষার্থী", "ছাত্র", "তালিকা", "রোল", "রেজিস্ট্রেশন"], url: "students", icon: "fa-solid fa-user-graduate", typeBn: "পেজ", typeEn: "Page" },
+                { titleBn: "পরীক্ষার ফলাফল", titleEn: "Exam Results", descBn: "শ্রেণিভিত্তিক পরীক্ষার ফলাফল ও নম্বর দেখুন", descEn: "View class-wise exam results and marks", keywords: ["results", "ফলাফল", "রেজাল্ট", "নম্বর", "মার্কশিট"], url: "results", icon: "fa-solid fa-chart-simple", typeBn: "পেজ", typeEn: "Page" },
+                { titleBn: "ভর্তি কার্যক্রম", titleEn: "Admission", descBn: "নতুন শিক্ষাবর্ষের ভর্তি ফরম, ফি ও নিয়মাবলি", descEn: "Admission form, fees & guidelines for new session", keywords: ["admission", "ভর্তি", "আবেদন", "ফরম", "ফি", "বিকাশ", "bkash", "২০২৬", "2026"], url: "admission", icon: "fa-solid fa-file-signature", typeBn: "পেজ", typeEn: "Page" },
+                { titleBn: "নোটিশ বোর্ড", titleEn: "Notices", descBn: "প্রতিষ্ঠানের সব ঘোষণা, ছুটির তালিকা ও বিজ্ঞপ্তি", descEn: "All announcements, holidays & official notices", keywords: ["notices", "নোটিশ", "ঘোষণা", "বিজ্ঞপ্তি", "ছুটি"], url: "notices", icon: "fa-solid fa-bullhorn", typeBn: "পেজ", typeEn: "Page" },
+                { titleBn: "ফটো গ্যালারি", titleEn: "Gallery", descBn: "প্রতিষ্ঠানের বিভিন্ন কার্যক্রম ও ইভেন্টের ছবি", descEn: "Photos of institutional activities and events", keywords: ["gallery", "গ্যালারি", "ছবি", "photo", "events"], url: "gallery", icon: "fa-solid fa-images", typeBn: "পেজ", typeEn: "Page" },
+                { titleBn: "যোগাযোগ", titleEn: "Contact", descBn: "ঠিকানা, মোবাইল নম্বর, ইমেইল ও ম্যাপ", descEn: "Address, mobile number, email & map location", keywords: ["contact", "যোগাযোগ", "ফোন", "মোবাইল", "01759201404", "ইমেইল", "email", "ঠিকানা", "সিরাজগঞ্জ"], url: "contact", icon: "fa-solid fa-phone", typeBn: "পেজ", typeEn: "Page" }
             ];
 
             function getCurrentLang() {
                 return localStorage.getItem("academy-lang") || document.documentElement.lang || "bn";
             }
-
             function escapeHTML(str) {
-                return String(str || "")
-                    .replace(/&/g, "&amp;")
-                    .replace(/</g, "&lt;")
-                    .replace(/>/g, "&gt;")
-                    .replace(/"/g, "&quot;");
+                return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
             }
-
             function normalizeText(text) {
                 return String(text || "").toLowerCase().trim();
             }
 
             let currentMatches = [];
-
             function performSearch(rawQuery) {
                 const query = normalizeText(rawQuery);
                 if (!query) {
@@ -583,7 +355,6 @@
                     currentMatches = [];
                     return;
                 }
-
                 const lang = getCurrentLang();
                 const tokens = query.split(/\s+/).filter(Boolean);
 
@@ -592,13 +363,8 @@
                     const altTitle = normalizeText(lang === "en" ? item.titleBn : item.titleEn);
                     const desc = normalizeText(lang === "en" ? item.descEn : item.descBn);
                     const keywords = (item.keywords || []).map(normalizeText).join(" ");
-
                     const fullText = `${title} ${altTitle} ${desc} ${keywords}`;
-
-                    // সব টোকেন ম্যাচ করলে তবেই ধরা হবে
-                    const allTokensMatch = tokens.every(t => fullText.includes(t));
-                    if (!allTokensMatch) return null;
-
+                    if (!tokens.every(t => fullText.includes(t))) return null;
                     let score = 0;
                     if (title === query) score += 100;
                     else if (title.startsWith(query)) score += 60;
@@ -606,7 +372,6 @@
                     if (altTitle.includes(query)) score += 20;
                     if (keywords.includes(query)) score += 25;
                     if (desc.includes(query)) score += 15;
-
                     return { item, score };
                 }).filter(Boolean);
 
@@ -614,12 +379,7 @@
                 currentMatches = scored.slice(0, 8).map(s => s.item);
 
                 if (currentMatches.length === 0) {
-                    searchResults.innerHTML = `
-                        <div class="search-no-result">
-                            <i class="fa-solid fa-circle-exclamation"></i>
-                            ${lang === "en" ? "No matching results found." : "কোনো ম্যাচিং ফলাফল পাওয়া যায়নি।"}
-                        </div>
-                    `;
+                    searchResults.innerHTML = `<div class="search-no-result"><i class="fa-solid fa-circle-exclamation"></i>${lang === "en" ? "No matching results found." : "কোনো ম্যাচিং ফলাফল পাওয়া যায়নি।"}</div>`;
                     searchResults.classList.add("active");
                     return;
                 }
@@ -628,18 +388,15 @@
                     const title = lang === "en" ? item.titleEn : item.titleBn;
                     const desc = lang === "en" ? item.descEn : item.descBn;
                     const type = lang === "en" ? (item.typeEn || "Page") : (item.typeBn || "পেজ");
-                    return `
-                        <a href="${item.url}" class="search-result-item" data-index="${idx}">
-                            <div class="search-result-icon"><i class="${item.icon}"></i></div>
-                            <div class="search-result-info">
-                                <div class="search-result-title">${escapeHTML(title)}</div>
-                                <div class="search-result-desc">${escapeHTML(desc)}</div>
-                            </div>
-                            <span class="search-result-type">${escapeHTML(type)}</span>
-                        </a>
-                    `;
+                    return `<a href="${item.url}" class="search-result-item" data-index="${idx}">
+                        <div class="search-result-icon"><i class="${item.icon}"></i></div>
+                        <div class="search-result-info">
+                            <div class="search-result-title">${escapeHTML(title)}</div>
+                            <div class="search-result-desc">${escapeHTML(desc)}</div>
+                        </div>
+                        <span class="search-result-type">${escapeHTML(type)}</span>
+                    </a>`;
                 }).join("");
-
                 searchResults.classList.add("active");
             }
 
@@ -650,11 +407,9 @@
                     const val = this.value;
                     searchDebounce = setTimeout(() => performSearch(val), 120);
                 });
-
                 searchInput.addEventListener("focus", function () {
                     if (this.value.trim()) performSearch(this.value);
                 });
-
                 searchInput.addEventListener("keydown", function (e) {
                     if (e.key === "Escape") {
                         searchResults.classList.remove("active");
@@ -662,48 +417,33 @@
                     }
                 });
             }
-
             if (searchForm) {
                 searchForm.addEventListener("submit", function (e) {
                     e.preventDefault();
                     const q = searchInput ? searchInput.value.trim() : "";
                     if (!q) return;
                     performSearch(q);
-                    if (currentMatches.length > 0) {
-                        window.location.href = currentMatches[0].url;
-                    }
+                    if (currentMatches.length > 0) window.location.href = currentMatches[0].url;
                 });
             }
-
-            // বাইরে ক্লিক করলে ড্রপডাউন বন্ধ
             document.addEventListener("click", function (e) {
-                if (!e.target.closest(".header-center")) {
-                    searchResults.classList.remove("active");
-                }
+                if (!e.target.closest(".header-center")) searchResults.classList.remove("active");
             });
 
-            // ===== 1. Load Notice List =====
+            // LOAD NOTICES
             async function fetchHomeNotices() {
-                if(!homeNoticeList) return;
-                
+                if (!homeNoticeList) return;
                 try {
-                    const { data, error } = await window.db
-                        .from('notices')
-                        .select('*')
-                        .order('created_at', { ascending: false });
-
+                    const { data, error } = await window.db.from('notices').select('*').order('created_at', { ascending: false });
                     if (error || !data || data.length === 0) {
                         homeNoticeList.innerHTML = `<li style="text-align:center; color:var(--text-muted); padding: 20px;" data-bn="কোনো নোটিশ পাওয়া যায়নি।" data-en="No notices found.">কোনো নোটিশ পাওয়া যায়নি।</li>`;
                         return;
                     }
-
-                    // নোটিশগুলোও সার্চ ইনডেক্সে যোগ করা হলো
                     data.forEach((notice) => {
                         const titleBn = notice.title || "";
                         const titleEn = notice.title_en || notice.title || "";
                         const contentBn = notice.content || "";
                         const contentEn = notice.content_en || notice.content || "";
-
                         searchIndex.push({
                             titleBn: titleBn || "নোটিশ",
                             titleEn: titleEn || "Notice",
@@ -717,21 +457,17 @@
                         });
                     });
 
-                    homeNoticeList.innerHTML = ""; 
-                    const topNotices = data.slice(0, 2);
-
-                    topNotices.forEach((notice, index) => {
+                    homeNoticeList.innerHTML = "";
+                    data.slice(0, 2).forEach((notice, index) => {
                         const date = new Date(notice.created_at || notice.publish_date || new Date());
                         const day = date.getDate().toString().padStart(2, '0');
                         const monthBn = date.toLocaleString('bn-BD', { month: 'short' });
                         const monthEn = date.toLocaleString('en-US', { month: 'short' });
-
                         const titleBn = notice.title || "";
                         const titleEn = notice.title_en || notice.title || "";
                         const contentBn = notice.content || "";
                         const contentEn = notice.content_en || notice.content || "";
-
-                        const liHTML = `
+                        homeNoticeList.insertAdjacentHTML("beforeend", `
                             <li class="animated-fade-in" style="animation-delay: ${index * 0.1}s">
                                 <div class="date-box">
                                     <span>${day}</span>
@@ -742,22 +478,19 @@
                                     <p data-bn="${contentBn}" data-en="${contentEn}">${contentBn}</p>
                                 </div>
                             </li>
-                        `;
-                        homeNoticeList.insertAdjacentHTML("beforeend", liHTML);
+                        `);
                     });
                 } catch (err) {
                     console.error("Notice Error:", err);
                 }
             }
 
-            // ===== 2. Load Teachers =====
+            // LOAD TEACHERS — এখন সরাসরি Supabase ডেটা দেখাবে
             async function fetchHomeTeachers() {
                 if (!homeTeachersGrid) return;
                 try {
-                    const { data, error } = await window.db.from('teachers').select('*'); 
-
+                    const { data, error } = await window.db.from('teachers').select('*');
                     if (loader) loader.style.display = "none";
-
                     if (error || !data || data.length === 0) {
                         homeTeachersGrid.innerHTML = `<p style="text-align:center; width:100%; grid-column: 1/-1; color:var(--text-muted);" data-bn="কোনো শিক্ষকের তথ্য পাওয়া যায়নি।" data-en="No teacher data found.">কোনো শিক্ষকের তথ্য পাওয়া যায়নি।</p>`;
                         return;
@@ -768,33 +501,36 @@
                     data.forEach((teacher, index) => {
                         const imageUrl = teacher.image_url ? teacher.image_url : null;
                         const delay = (index * 0.1).toFixed(1);
+
+                        // Supabase থেকে সরাসরি নাম ও পদবি (বাংলা ও ইংরেজি)
+                        const nameBn = teacher.name || "";
                         const nameEn = teacher.name_en ? teacher.name_en : teacher.name;
+                        const roleBn = teacher.role || "";
                         const roleEn = teacher.role_en ? teacher.role_en : teacher.role;
 
-                        // শিক্ষকদের নাম সার্চ ইনডেক্সে যোগ করা হলো
+                        // নির্দিষ্ট শিক্ষকের সোশ্যাল লিংক (ঐচ্ছিক)
+                        const fbWebUrl = "https://www.facebook.com/Shihab20811";
+                        const isShihab =
+                            (nameBn && (nameBn.includes("Shihab") || nameBn.includes("শিহাব"))) ||
+                            (nameEn && (nameEn.includes("Shihab") || nameEn.includes("শিহাব")));
+
+                        const waWebUrl = "https://wa.me/8801759201404";
+                        const isShaila =
+                            (nameBn && (nameBn.includes("Shaila") || nameBn.includes("শায়লা") || nameBn.includes("শায়লা"))) ||
+                            (nameEn && (nameEn.includes("Shaila") || nameEn.includes("শায়লা")));
+
+                        // সার্চ ইনডেক্সে যোগ
                         searchIndex.push({
-                            titleBn: teacher.name || "শিক্ষক",
+                            titleBn: nameBn || "শিক্ষক",
                             titleEn: nameEn || "Teacher",
-                            descBn: (teacher.role || "শিক্ষক") + " - শিক্ষকবৃন্দ",
+                            descBn: (roleBn || "শিক্ষক") + " - শিক্ষকবৃন্দ",
                             descEn: (roleEn || "Teacher") + " - Teachers",
-                            keywords: [teacher.name, nameEn, teacher.role, roleEn, "শিক্ষক", "teacher", "faculty"].filter(Boolean),
+                            keywords: [nameBn, nameEn, roleBn, roleEn, "শিক্ষক", "teacher", "faculty"].filter(Boolean),
                             url: "teachers",
                             icon: "fa-solid fa-chalkboard-user",
                             typeBn: "শিক্ষক",
                             typeEn: "Teacher"
                         });
-
-                        // 🌟 Md. Shihab Sheikh এর ফেসবুক লিংক 🌟
-                        const fbWebUrl = "https://www.facebook.com/Shihab20811";
-                        const isShihab = 
-                            (teacher.name && (teacher.name.includes("Shihab") || teacher.name.includes("শিহাব"))) ||
-                            (teacher.name_en && (teacher.name_en.includes("Shihab") || teacher.name_en.includes("শিহাব")));
-
-                        // 🌟 Mst. Shaila Nazneen এর WhatsApp লিংক 🌟
-                        const waWebUrl = "https://wa.me/8801759201404";
-                        const isShaila = 
-                            (teacher.name && (teacher.name.includes("Shaila") || teacher.name.includes("শায়লা") || teacher.name.includes("শায়লা"))) ||
-                            (teacher.name_en && (teacher.name_en.includes("Shaila") || teacher.name_en.includes("শায়লা")));
 
                         let clickAttr = "";
                         let extraStyle = "";
@@ -810,29 +546,31 @@
                             badgeHTML = `<span title="WhatsApp: 01759201404" style="position:absolute; top:12px; left:12px; background:#25D366; color:#fff; width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:15px; box-shadow:0 2px 5px rgba(0,0,0,0.2);"><i class="fa-brands fa-whatsapp"></i></span>`;
                         }
 
-                        const cardHTML = `
+                        homeTeachersGrid.insertAdjacentHTML("beforeend", `
                             <div class="teacher-card animated-slide-up" 
                                  style="animation-delay: ${delay}s; opacity: 0; animation-fill-mode: forwards; ${extraStyle}"
                                  ${clickAttr}>
-                                
                                 ${badgeHTML}
-
                                 <div class="teacher-avatar">
-                                    ${imageUrl ? `<img src="${imageUrl}" alt="${teacher.name}">` : `<i class="fa-solid fa-user-tie"></i>`}
+                                    ${imageUrl ? `<img src="${imageUrl}" alt="${nameBn}">` : `<i class="fa-solid fa-user-tie"></i>`}
                                 </div>
-                                <h3 data-bn="${teacher.name}" data-en="${nameEn}">${teacher.name}</h3>
-                                <span class="teacher-role" data-bn="${teacher.role}" data-en="${roleEn}">${teacher.role}</span>
+                                <h3 data-bn="${escapeHTML(nameBn)}" data-en="${escapeHTML(nameEn)}">${escapeHTML(nameBn)}</h3>
+                                <span class="teacher-role" data-bn="${escapeHTML(roleBn)}" data-en="${escapeHTML(roleEn)}">${escapeHTML(roleBn)}</span>
                             </div>
-                        `;
-                        homeTeachersGrid.insertAdjacentHTML("beforeend", cardHTML);
+                        `);
                     });
+
+                    if (window.setAcademyLanguage) {
+                        const savedLang = localStorage.getItem("academy-lang") || "bn";
+                        window.setAcademyLanguage(savedLang);
+                    }
                 } catch (err) {
                     console.error("Teacher Error:", err);
                     if (loader) loader.style.display = "none";
                 }
             }
 
-            // ===== 3. Optional: Load Students for Search (safe try/catch) =====
+            // শিক্ষার্থী সার্চ (ঐচ্ছিক)
             async function fetchStudentsForSearch() {
                 if (!window.db) return;
                 try {
@@ -857,12 +595,9 @@
                             });
                         }
                     });
-                } catch (e) {
-                    // students টেবিল না থাকলে চুপচাপ ইগনোর করবে
-                }
+                } catch (e) {}
             }
 
-            // সব ডেটা লোড করে শেষে ভাষা সেট করা
             fetchHomeNotices()
                 .then(() => fetchHomeTeachers())
                 .then(() => fetchStudentsForSearch())
